@@ -625,7 +625,7 @@ body.fx1p-pad{padding-bottom:84px}
       ['كموني','#8B7A4E','t/cumin-white','t/cumin-chair','t/cumin-studio','t/cumin-sole']];
     BS.sizes=['41','42','43','44','45']; BS.kg=[]; BS.pieces=[{c:3,s:-1},{c:0,s:-1}]; BS.sel=BS.pieces[0]; BS.sq=1;
     BS.name='شبشب جلد طبيعي بصباع'; BS.p1='900'; BS.o1='1200'; BS.p2='1800'; BS.o2='2400'; BS.ph='اختار مقاسك';
-    BS.gal={}; BS.colors.forEach(function(c){BS.gal[c[0]]=['v/hero',c[4],c[5],c[3],'t/det-stitch','t/det-grain','t/det-buckle'].join(' ');});
+    BS.gal={}; BS.colors.forEach(function(c){BS.gal[c[0]]=[c[4],c[5],c[3],'t/det-stitch','t/det-grain','t/det-buckle'].join(' ');});
   }
   function bsImg(id,w){if(id.indexOf('t/')===0)return TOEB+id.slice(2)+(w<=300?'-s':'')+'.webp';if(id==='v/hero')return TOEB+'hero-poster.webp';return 'https://lh3.googleusercontent.com/d/'+id+'=w'+w;}
   function bsStock(){
