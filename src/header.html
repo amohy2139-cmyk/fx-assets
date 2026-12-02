@@ -805,7 +805,7 @@ body.fx1p-pad{padding-bottom:84px}
   }
   /* ===== صفحة إتمام الطلب ===== */
   var CO={name:'باندل 5 قطع بانتي قطن Adjustable',price:'499',old:'830',img:'https://lh3.googleusercontent.com/d/1cj4V8lsdPvJmzx4i9eXbaWXp0knNOcWK=w300'};
-  function prodKey(){if(/stridewear/.test(location.hostname)){try{if(sessionStorage.getItem('fxProd')==='toe')return 'toe';}catch(e){}return 'slipper';}try{return sessionStorage.getItem('fxProd')||'bundle';}catch(e){return 'bundle';}}
+  function prodKey(){if(/stridewear|resha-?wear/i.test(location.hostname)){try{if(sessionStorage.getItem('fxProd')==='toe')return 'toe';}catch(e){}return 'slipper';}try{return sessionStorage.getItem('fxProd')||'bundle';}catch(e){return 'bundle';}}
   function cartInfo(){
     var box=document.querySelector('.checkout_cart_items_container');if(!box)return [];
     var li=[].slice.call(box.querySelectorAll('.checkout_cart_item'));
@@ -949,7 +949,7 @@ body.fx1p-pad{padding-bottom:84px}
     if(!document.querySelector('.fx')){var b=document.querySelector('.fx-sticky');if(b)b.remove();}
   }
   /* الصفحة الرئيسية → صفحة الباندل (طول ما هو المنتج الوحيد) */
-  var STRIDE=/stridewear/.test(location.hostname);
+  var STRIDE=/stridewear|resha-?wear/i.test(location.hostname);
   if(STRIDE)document.documentElement.classList.add('fx-sw');
   var HOME_TO=STRIDE?'/products/leather-slipper-men':'/products/adjustable-cotton-bundle-5';
   function homeRedirect(){ if(location.pathname==='/'||location.pathname===''){ location.replace(HOME_TO+location.search); } }
@@ -991,7 +991,7 @@ body.fx1p-pad{padding-bottom:84px}
   function isGift(){var r=document.querySelector('.fx');if(r&&/^\/products\//.test(location.pathname))return r.getAttribute('data-product')==='bodysuit';try{return sessionStorage.getItem('fxProd')==='bodysuit';}catch(e){return false;}}
   function conv(t){ if(!t||!/[؀-ۿ]/.test(t))return t; var o=t; RX.forEach(function(r){o=o.replace(r[0],r[1]);}); if(isGift())RXG.forEach(function(r){o=o.replace(r[0],r[1]);}); return o; }
   function aud(){
-    if(/stridewear/.test(location.hostname))return 'him';
+    if(/stridewear|resha-?wear/i.test(location.hostname))return 'him';
     var r=document.querySelector('.fx');
     if(r&&/^\/products\//.test(location.pathname)){ var a=r.getAttribute('data-aud')||''; try{sessionStorage.setItem('fxAud',a);}catch(e){} return a; }
     try{ return /^(bodysuit|slipper)$/.test(sessionStorage.getItem('fxProd')||'') ? (sessionStorage.getItem('fxAud')||'') : ''; }catch(e){ return ''; }
