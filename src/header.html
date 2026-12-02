@@ -366,7 +366,15 @@ body:has(.fx-b) .p_details_container>:not(:has(.fx-b)){display:none!important}
 .fx-b .bs-track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;direction:ltr;overscroll-behavior-x:contain}
 .fx-b .bs-track::-webkit-scrollbar{display:none}
 .fx-b .bs-slide{flex:0 0 100%;margin:0;scroll-snap-align:center;height:100%}
-.fx-b .bs-slide img{width:100%;height:100%;object-fit:contain}
+.fx-b .bs-slide img,.fx-b .bs-slide video{width:100%;height:100%;object-fit:contain;display:block}
+.fx-toe .bs-slide video{object-fit:cover}
+.fx-toe .bs-thumbs .vt{position:relative}.fx-toe .bs-thumbs .vt::after{content:"▶";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:16px;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.fx-toe .tp-proof{display:grid;gap:12px}
+.fx-toe .tp-proof figure{margin:0;display:grid;grid-template-columns:44% 1fr;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px;overflow:hidden}
+.fx-toe .tp-proof img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;display:block}
+.fx-toe .tp-proof figcaption b{display:block;font:800 17px/1.35 Alexandria;color:var(--ink);margin-bottom:4px}
+.fx-toe .tp-proof figcaption span{display:block;font:500 14px/1.6 "IBM Plex Sans Arabic";color:var(--ink-2)}
+.fx-toe .tp-proof figcaption em{font-style:normal;display:inline-block;margin-top:6px;font:700 12px/1 Alexandria;color:#7A4416;background:#F3E8D8;border-radius:99px;padding:5px 9px}
 .fx-b .bs-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 16px -6px rgba(0,0,0,.35);z-index:2}
 .fx-b .bs-nav svg{width:22px;height:22px}
 .fx-b .bs-nav.nx{right:10px}.fx-b .bs-nav.pv{left:10px}
@@ -552,9 +560,9 @@ body.fx1p-pad{padding-bottom:84px}
   }
   function init(root){
     root.dataset.ready='1';
-    var pr=root.dataset.product,isS=pr==='slipper',isB=pr==='bodysuit'||isS, ord=isB?bsOrder:goOrder;
-    if(isS)slCfg();
-    try{sessionStorage.setItem('fxProd',isS?'slipper':isB?'bodysuit':'bundle');sessionStorage.setItem('fxCamp',root.dataset.camp||'');}catch(e){}
+    var pr=root.dataset.product,isT=pr==='toe',isS=pr==='slipper'||isT,isB=pr==='bodysuit'||isS, ord=isB?bsOrder:goOrder;
+    if(isT)toeCfg();else if(isS)slCfg();
+    try{sessionStorage.setItem('fxProd',isT?'toe':isS?'slipper':isB?'bodysuit':'bundle');sessionStorage.setItem('fxCamp',root.dataset.camp||'');}catch(e){}
     if(isB)bsInit(root); else root.querySelectorAll('[data-order]').forEach(function(a){a.addEventListener('click',goOrder)});
 
     var r=root.querySelector('.fx-range'),kg=root.querySelector('[data-kg]'),bands=root.querySelectorAll('.strap .band');
@@ -605,7 +613,21 @@ body.fx1p-pad{padding-bottom:84px}
     BS.name='شبشب جلد طبيعي'; BS.p1='900'; BS.o1='1200'; BS.p2='1800'; BS.o2='2400'; BS.ph='اختار مقاسك';
     BS.gal={}; BS.colors.forEach(function(c){BS.gal[c[0]]=[c[4],c[3],c[2]].join(' ')+' '+SLG.det;});
   }
-  function bsImg(id,w){return 'https://lh3.googleusercontent.com/d/'+id+'=w'+w;}
+  /* ===== شبشب الصباع (كود 111): الصور على jsDelivr مضغوطة WebP — ترتيب الألوان = ترتيب الـ variations في إيزي أوردر ===== */
+  var TOEB='https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/toe/';
+  function toeCfg(){
+    if(BS.toe)return; BS.toe=1; BS.sl=1;
+    // [name, hex, swatch(white), rail(real-life), studio, sole]
+    BS.colors=[['أسود','#151515','t/black-white','t/black-chair','t/black-studio','t/black-sole'],
+      ['رصاصي','#6E7175','t/grey-white','t/grey-chair','t/grey-studio','t/grey-sole'],
+      ['بني','#4A2C20','t/brown-white','t/brown-chair','t/brown-studio','t/brown-sole'],
+      ['بيج','#D9CCB4','t/beige-white','t/beige-chair','t/beige-studio','t/beige-sole'],
+      ['كموني','#8B7A4E','t/cumin-white','t/cumin-chair','t/cumin-studio','t/cumin-sole']];
+    BS.sizes=['41','42','43','44','45']; BS.kg=[]; BS.pieces=[{c:3,s:-1},{c:0,s:-1}]; BS.sel=BS.pieces[0]; BS.sq=1;
+    BS.name='شبشب جلد طبيعي بصباع'; BS.p1='900'; BS.o1='1200'; BS.p2='1800'; BS.o2='2400'; BS.ph='اختار مقاسك';
+    BS.gal={}; BS.colors.forEach(function(c){BS.gal[c[0]]=['v/hero',c[4],c[5],c[3],'t/det-stitch','t/det-grain','t/det-buckle'].join(' ');});
+  }
+  function bsImg(id,w){if(id.indexOf('t/')===0)return TOEB+id.slice(2)+(w<=300?'-s':'')+'.webp';if(id==='v/hero')return TOEB+'hero-poster.webp';return 'https://lh3.googleusercontent.com/d/'+id+'=w'+w;}
   function bsStock(){
     if(BS.stock)return BS.stock; var m={};
     try{var p=JSON.parse(document.getElementById('__NEXT_DATA__').textContent).props.pageProps.product;
@@ -670,14 +692,15 @@ body.fx1p-pad{padding-bottom:84px}
       var tr=m.querySelector('[data-track]');
       function go(d){var w=tr.clientWidth,n=tr.children.length,i=Math.round(tr.scrollLeft/w)+d;i=(i+n)%n;tr.scrollTo({left:i*w,behavior:'smooth'});}
       m.querySelector('.nx').addEventListener('click',function(){go(1);});m.querySelector('.pv').addEventListener('click',function(){go(-1);});
-      tr.addEventListener('scroll',function(){var i=Math.round(tr.scrollLeft/tr.clientWidth),n=tr.children.length;m.querySelector('[data-count]').textContent=(i+1)+' / '+n;th.querySelectorAll('button').forEach(function(b,j){b.setAttribute('aria-current',j===i?'true':'false');});},{passive:true});
+      tr.addEventListener('scroll',function(){var i=Math.round(tr.scrollLeft/tr.clientWidth),n=tr.children.length;m.querySelector('[data-count]').textContent=(i+1)+' / '+n;th.querySelectorAll('button').forEach(function(b,j){b.setAttribute('aria-current',j===i?'true':'false');});var tg=m.querySelector('[data-tag]');if(tg)tg.style.visibility=(tr.children[i]&&tr.children[i].querySelector('video'))?'hidden':'';},{passive:true});
     }
     if(m.dataset.color===name)return; m.dataset.color=name;
     var ids=(BS.gal[name]||'').split(' ').filter(Boolean),tr=m.querySelector('[data-track]'),th=root.querySelector('[data-thumbs]');
-    tr.innerHTML=ids.map(function(id,i){return '<figure class="bs-slide"><img src="'+bsImg(id,1000)+'" alt="'+BS.name+' '+name+' – صورة '+(i+1)+'" width="'+(BS.sq?1000:750)+'" height="1000"'+(i?' loading="lazy"':' fetchpriority="high"')+'></figure>';}).join('');
-    th.innerHTML=ids.map(function(id,i){return '<button type="button" aria-label="صورة '+(i+1)+'" aria-current="'+(i?'false':'true')+'"><img src="'+bsImg(id,160)+'" alt="" width="60" height="80" loading="lazy"></button>';}).join('');
+    tr.innerHTML=ids.map(function(id,i){if(id==='v/hero')return '<figure class="bs-slide"><video src="'+TOEB+'hero.mp4" poster="'+TOEB+'hero-poster.webp" muted autoplay loop playsinline preload="auto" width="1000" height="1000" aria-label="فيديو '+BS.name+'"></video></figure>';return '<figure class="bs-slide"><img src="'+bsImg(id,1000)+'" alt="'+BS.name+' '+name+' – صورة '+(i+1)+'" width="'+(BS.sq?1000:750)+'" height="1000"'+(i?' loading="lazy"':' fetchpriority="high"')+'></figure>';}).join('');
+    th.innerHTML=ids.map(function(id,i){return '<button type="button"'+(id==='v/hero'?' class="vt"':'')+' aria-label="'+(id==='v/hero'?'فيديو':'صورة '+(i+1))+'" aria-current="'+(i?'false':'true')+'"><img src="'+bsImg(id,160)+'" alt="" width="60" height="80" loading="lazy"></button>';}).join('');
+    var vd=tr.querySelector('video');if(vd){vd.muted=true;var pl=vd.play();if(pl&&pl.catch)pl.catch(function(){});}
     th.querySelectorAll('button').forEach(function(b,i){b.addEventListener('click',function(){tr.scrollTo({left:i*tr.clientWidth,behavior:'smooth'});});});
-    tr.scrollLeft=0; m.querySelector('[data-count]').textContent='1 / '+ids.length; m.querySelector('[data-tag]').textContent=name;
+    var st=(m.dataset.shown&&ids[0]&&ids[0].indexOf('v/')===0&&ids.length>1)?1:0;m.dataset.shown='1';tr.scrollLeft=st*tr.clientWidth; m.querySelector('[data-count]').textContent=(st+1)+' / '+ids.length; m.querySelector('[data-tag]').textContent=name;m.querySelector('[data-tag]').style.visibility=st?'':(ids[0]&&ids[0].indexOf('v/')===0?'hidden':'');th.querySelectorAll('button').forEach(function(b,j){b.setAttribute('aria-current',j===st?'true':'false');});
   }
   function bsOffers(root){var offs=root.querySelector('[data-offers]');if(!offs||offerCards().length<2)return false;if(!offs.hidden)return true;offs.hidden=false;
       offs.querySelectorAll('.bs-off').forEach(function(b){b.addEventListener('click',function(){BS.qty=+b.dataset.qty;if(BS.qty===1)bsAct(root,0);bsRender(root);bsSync();});});
@@ -724,9 +747,10 @@ body.fx1p-pad{padding-bottom:84px}
   /* ===== حملات بتواريخ حقيقية (توقيت القاهرة) — بعد آخر حملة كل حاجة بتختفي لوحدها ===== */
   var CAMPAIGNS=[
     {key:'1111',  title:'عروض <b>11.11</b> بدأت', ribbon:'عرض 11.11', tag:'سعر 11.11', start:'2026-11-01T00:00:00+02:00', end:'2026-11-11T23:59:59+02:00'},
-    {key:'bf',    title:'عروض <b>البلاك فرايداي</b> بدأت', ribbon:'بلاك فرايداي', tag:'سعر البلاك فرايداي', start:'2026-11-12T00:00:00+02:00', end:'2026-11-30T23:59:59+02:00'}
+    {key:'bf',    title:'عروض <b>البلاك فرايداي</b> بدأت', ribbon:'بلاك فرايداي', tag:'سعر البلاك فرايداي', start:'2026-11-12T00:00:00+02:00', end:'2026-11-30T23:59:59+02:00'},
+    {key:'win', scoped:1, title:'عروض <b>الشتا</b> بدأت', ribbon:'عرض الشتا', tag:'سعر عرض الشتا', start:'2026-12-01T00:00:00+02:00', end:'2026-12-15T23:59:59+02:00'}
   ];
-  function activeCamp(){var n=Date.now(),r=document.querySelector('.fx[data-camp]'),k=r?r.dataset.camp:(document.querySelector('.fx')?'':(function(){try{return sessionStorage.getItem('fxCamp')||'';}catch(e){return '';}})());for(var i=0;i<CAMPAIGNS.length;i++){var c=CAMPAIGNS[i];if(k?(c.key===k&&n<=Date.parse(c.end)):(n>=Date.parse(c.start)&&n<=Date.parse(c.end)))return c;}return null;}
+  function activeCamp(){var n=Date.now(),r=document.querySelector('.fx[data-camp]'),k=r?r.dataset.camp:(document.querySelector('.fx')?'':(function(){try{return sessionStorage.getItem('fxCamp')||'';}catch(e){return '';}})());for(var i=0;i<CAMPAIGNS.length;i++){var c=CAMPAIGNS[i];if(k?(c.key===k&&n<=Date.parse(c.end)):(!c.scoped&&n>=Date.parse(c.start)&&n<=Date.parse(c.end)))return c;}return null;}
   function pad(n){return (n<10?'0':'')+n;}
   function parts(ms){var s=Math.max(0,Math.floor(ms/1000));return {d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60};}
   function endLabel(c){try{return new Date(Date.parse(c.end)).toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',timeZone:'Africa/Cairo'});}catch(e){return '';}}
@@ -758,7 +782,7 @@ body.fx1p-pad{padding-bottom:84px}
   }
   /* ===== صفحة إتمام الطلب ===== */
   var CO={name:'باندل 5 قطع بانتي قطن Adjustable',price:'499',old:'830',img:'https://lh3.googleusercontent.com/d/1cj4V8lsdPvJmzx4i9eXbaWXp0knNOcWK=w300'};
-  function prodKey(){if(/stridewear/.test(location.hostname))return 'slipper';try{return sessionStorage.getItem('fxProd')||'bundle';}catch(e){return 'bundle';}}
+  function prodKey(){if(/stridewear/.test(location.hostname)){try{if(sessionStorage.getItem('fxProd')==='toe')return 'toe';}catch(e){}return 'slipper';}try{return sessionStorage.getItem('fxProd')||'bundle';}catch(e){return 'bundle';}}
   function cartInfo(){
     var box=document.querySelector('.checkout_cart_items_container');if(!box)return [];
     var li=[].slice.call(box.querySelectorAll('.checkout_cart_item'));
@@ -773,6 +797,8 @@ body.fx1p-pad{padding-bottom:84px}
   var SLIMG={'أسود':'1yaMdGloylu6osjf3RLMO38lhWE-j0ogT','بني':'1qqam9K34qqcpSJ3RMMDSwfBZSpzJHvru','هافان':'1Vqdl1HQNfmvzKf2cCDHbS4MVf47VMkDk','رصاصي':'12mFRJ4BEmgSV3jrQf0ZW9SjQgk9KzgfY','بيج':'1Sfm07uw4jzXbab0ygSEHyVX5oLPNZhGt'};
   function cartImgs(){
     [].forEach.call(document.querySelectorAll('.checkout_cart_item'),function(l){
+      var t3=l.querySelector('a[href*="toe"]');if(t3){var im3=t3.querySelector('img');if(!im3)return;var tx3=l.textContent,k3=null,TM={'أسود':'black','رصاصي':'grey','بني':'brown','بيج':'beige','كموني':'cumin'};for(var c3 in TM){if(tx3.indexOf(c3)>-1){k3=TM[c3];break;}}
+        if(k3){var u3=TOEB+k3+'-studio-s.webp';if(im3.getAttribute('src')!==u3){im3.setAttribute('src',u3);im3.removeAttribute('srcset');}}return;}
       var s2=l.querySelector('a[href*="slipper"]');if(s2){var im2=s2.querySelector('img');if(!im2)return;var t2=l.textContent,id2=null;for(var k2 in SLIMG){if(t2.indexOf(k2)>-1){id2=SLIMG[k2];break;}}
         if(id2){var u2='https://lh3.googleusercontent.com/d/'+id2+'=w300';if(im2.getAttribute('src')!==u2){im2.setAttribute('src',u2);im2.removeAttribute('srcset');}}return;}
       var a=l.querySelector('a[href*="lace-halter-bodysuit"]');if(!a)return;var im=a.querySelector('img');if(!im)return;
@@ -785,7 +811,9 @@ body.fx1p-pad{padding-bottom:84px}
     var it=cartInfo();
     if(!it.length)return null;
     if(it.length>1)return {multi:true,sig:it.map(function(x){return x.sl+':'+x.q}).join('|')};
-    var x=it[0],sig=x.sl+':'+x.q,isBody=/bodysuit|بودي/.test(x.sl+' '+x.nm),isSl=/slipper|شبشب/.test(x.sl+' '+x.nm);
+    var x=it[0],sig=x.sl+':'+x.q,isBody=/bodysuit|بودي/.test(x.sl+' '+x.nm),isToe=/toe|صباع/.test(x.sl+' '+x.nm),isSl=!isToe&&/slipper|شبشب/.test(x.sl+' '+x.nm);
+    if(isToe){try{sessionStorage.setItem('fxProd','toe');}catch(e){}var tl={};try{tl=JSON.parse(sessionStorage.getItem('fxSel')||'{}');}catch(e){}var t0=(tl.pieces||[])[0];
+      return {sig:sig,name:'شبشب جلد طبيعي بصباع'+(x.q>1?' × '+x.q:''),sub:t0&&tl.sl?t0.c+(t0.s?' · مقاس '+t0.s:''):'',price:String(900*x.q),old:String(1200*x.q),img:(t0&&tl.sl&&t0.img)||TOEB+'beige-studio-s.webp'};}
     try{sessionStorage.setItem('fxProd',isSl?'slipper':isBody?'bodysuit':'bundle');}catch(e){}
     if(isSl){var sl={};try{sl=JSON.parse(sessionStorage.getItem('fxSel')||'{}');}catch(e){}var p0=(sl.pieces||[])[0];
       return {sig:sig,name:'شبشب جلد طبيعي رجالي'+(x.q>1?' × '+x.q:''),sub:p0&&sl.sl?p0.c+(p0.s?' · مقاس '+p0.s:''):'',price:String(900*x.q),old:String(1200*x.q),img:(p0&&sl.sl&&p0.img)||'https://lh3.googleusercontent.com/d/1Vqdl1HQNfmvzKf2cCDHbS4MVf47VMkDk=w300'};}
@@ -853,7 +881,7 @@ body.fx1p-pad{padding-bottom:84px}
       eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'};
     function sv(k){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+I[k]+'</svg>';}
     b.innerHTML='<div class="hd"><div class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>'+
-      '<h1>طلبك وصلنا بنجاح!</h1><div class="sub">'+(prodKey()==='slipper'?'شكراً إنك اختارت الشبشب الجلد الطبيعي':prodKey()==='bodysuit'?'شكراً إنك اختارتي البودي الدانتيل':'شكراً إنك اختارتي باندل الـ5 قطع')+'</div></div>'+
+      '<h1>طلبك وصلنا بنجاح!</h1><div class="sub">'+(prodKey()==='slipper'||prodKey()==='toe'?'شكراً إنك اختارت الشبشب الجلد الطبيعي':prodKey()==='bodysuit'?'شكراً إنك اختارتي البودي الدانتيل':'شكراً إنك اختارتي باندل الـ5 قطع')+'</div></div>'+
       '<div class="call" role="note"><span class="ic">'+sv('phone')+'</span><div><b>هنكلمك خلال 24 ساعة نأكد الطلب</b>'+
       '<p>رُدّي على المكالمة <strong>حتى لو الرقم غريب</strong>، من غير التأكيد مش هنقدر نشحن الأوردر.</p></div></div>'+
       '<div class="steps"><h2>اللي هيحصل دلوقتي</h2><ol>'+
