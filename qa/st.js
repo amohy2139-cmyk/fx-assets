@@ -1,0 +1,11 @@
+const {chromium}=require('playwright');const fs=require('fs');
+(async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:2});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,40)));
+await ctx.route(/(cdn\.jsdelivr\.net\/gh\/amohy2139-cmyk\/fx-assets@main|fx-store\.pages\.dev)\/fx\.(css|js)/,r=>{const f=r.request().url().includes('.css')?'fx.css':'fx.js';r.fulfill({status:200,contentType:f.endsWith('css')?'text/css':'application/javascript',body:fs.readFileSync('/home/claude/easyorders-pan6/fx-assets/'+f)});});
+await p.goto(process.argv[2]||'https://stridewear.myeasyorders.com/products/leather-slipper',{waitUntil:'networkidle',timeout:90000});await p.waitForTimeout(2500);
+const on=()=>p.evaluate(()=>{const s=document.querySelector('.fx1p-st');return s?s.classList.contains('on'):'none'});
+console.log('top',await on());await p.screenshot({path:'st0.png'});
+await p.evaluate(()=>scrollTo(0,500));await p.waitForTimeout(600);console.log('500',await on());await p.screenshot({path:'st1.png'});
+await p.evaluate(()=>document.querySelector('.fx1p-st button').click());await p.waitForTimeout(1500);console.log('after click',await on(),await p.evaluate(()=>[document.activeElement.name,Math.round(document.querySelector('.product_form_checkout').getBoundingClientRect().top)]));
+await p.evaluate(()=>scrollTo(0,document.body.scrollHeight));await p.waitForTimeout(600);console.log('bottom',await on());
+await p.waitForTimeout(3000);await p.evaluate(()=>scrollTo(0,0));await p.waitForTimeout(400);await p.screenshot({path:'st2.png',clip:{x:0,y:0,width:390,height:60}});
+console.log(errs);await b.close();})();

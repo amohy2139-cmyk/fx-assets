@@ -1,0 +1,13 @@
+const {chromium}=require('playwright');const fs=require('fs');
+(async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await ctx.route(/(cdn\.jsdelivr\.net\/gh\/amohy2139-cmyk\/fx-assets@main|fx-store\.pages\.dev)\/fx\.(css|js)/,r=>{const f=r.request().url().includes('.css')?'fx.css':'fx.js';r.fulfill({status:200,contentType:f.endsWith('css')?'text/css':'application/javascript',body:fs.readFileSync('/home/claude/easyorders-pan6/fx-assets/'+f)});});
+const posts=[];p.on('request',q=>{if(q.method()==='POST'&&/challenges|orders/.test(q.url()))posts.push(q.url().slice(0,60))});
+await p.goto('https://stridewear.myeasyorders.com/products/leather-slipper',{waitUntil:'networkidle',timeout:90000});await p.waitForTimeout(2000);
+await p.fill('.product_form_checkout [name=full_name]','تست');await p.fill('.product_form_checkout [name=phone]','01000000000');await p.fill('.product_form_checkout [name=address]','شارع تجريبي');
+console.log('class:',await p.evaluate(()=>document.documentElement.className));
+const f=await p.$('.product_form_checkout');await f.screenshot({path:'g3.png'});
+await p.click('.form_checkout_btn');await p.waitForTimeout(1500);
+console.log('after submit:',await p.evaluate(()=>[document.documentElement.className,document.querySelector('.fx-gov-msg')?.textContent]),'posts',posts);await f.screenshot({path:'g4.png'});
+await p.selectOption('.product_form_checkout select[name=government]',{index:5});await p.waitForTimeout(500);
+console.log('after pick:',await p.evaluate(()=>[document.documentElement.className,document.querySelector('.product_form_checkout select[name=government]').selectedOptions[0].textContent]));
+await p.click('.form_checkout_btn');await p.waitForTimeout(3000);console.log('posts after pick',posts,JSON.stringify(errs));await b.close();})();

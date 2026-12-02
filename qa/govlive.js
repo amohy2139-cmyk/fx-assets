@@ -1,0 +1,12 @@
+const {chromium}=require('playwright');const fs=require('fs');const U=process.argv[2];
+(async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,60)));
+const posts=[];p.on('request',q=>{if(q.method()==='POST'&&/challenges|orders/.test(q.url()))posts.push(q.url().slice(0,50))});
+await p.goto(U,{waitUntil:'commit'});await p.waitForSelector('.fx[data-ready]',{timeout:60000});await p.waitForTimeout(2000);
+if(await p.$('.bs-sizes button'))await p.click('.bs-sizes button:nth-child(3)');await p.waitForTimeout(400);await p.click('[data-order]');await p.waitForURL(/checkout/,{timeout:30000});await p.waitForTimeout(3500);
+await p.fill('[name=full_name]','تست');await p.fill('[name=phone]','01000000000');await p.fill('[name=address]','شارع تجريبي');
+console.log('need class:',await p.evaluate(()=>document.documentElement.className));await p.screenshot({path:'g1.png'});
+await p.click('#checkout-form .checkout_button>button');await p.waitForTimeout(1500);
+console.log('after submit:',await p.evaluate(()=>[document.documentElement.className,document.querySelector('.fx-gov-msg')?.textContent]),'posts',posts.length);await p.screenshot({path:'g2.png'});
+await p.selectOption('select[name=government]',{index:5});await p.waitForTimeout(500);
+console.log('after pick:',await p.evaluate(()=>[document.documentElement.className.includes('fx-gov'),document.querySelector('select[name=government]').selectedOptions[0].textContent]));
+await p.click('#checkout-form .checkout_button>button');await p.waitForTimeout(2500);console.log('posts after pick',posts.length,JSON.stringify(errs));await b.close();})();

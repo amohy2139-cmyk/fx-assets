@@ -1,0 +1,15 @@
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://api.github.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>.fx{opacity:0}html.fx-on .fx{opacity:1;transition:opacity .25s}</style>
+<script>(function(){var R='https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@',d=document,h=d.documentElement,on=function(){h.classList.add('fx-on')};setTimeout(on,6000);
+function go(v){var S=[R+v+'/','https://fx-store.pages.dev/'];
+function load(f,i){if(i>=S.length){on();return;}var css=/css$/.test(f),e=d.createElement(css?'link':'script'),t=setTimeout(function(){e.onload=e.onerror=null;e.remove();load(f,i+1)},4000);
+e.onload=function(){clearTimeout(t);if(css)on();};e.onerror=function(){clearTimeout(t);e.remove();load(f,i+1)};
+if(css){e.rel='stylesheet';e.href=S[i]+f;}else{e.src=S[i]+f;}d.head.appendChild(e);}
+load('fx.css',0);load('fx.js',0);}
+var k='fxv',c=null;try{c=JSON.parse(localStorage.getItem(k)||'null');}catch(e){}
+if(c&&Date.now()-c.t<6e5){go(c.v);return;}
+var done=false,fin=function(v){if(done)return;done=true;go(v);};setTimeout(function(){fin(c?c.v:'main')},1200);
+fetch('https://api.github.com/repos/amohy2139-cmyk/fx-assets/commits/main',{headers:{Accept:'application/vnd.github.sha'}}).then(function(r){return r.ok?r.text():null}).then(function(s){if(s&&/^[0-9a-f]{40}$/.test(s.trim())){s=s.trim();try{localStorage.setItem(k,JSON.stringify({v:s,t:Date.now()}));}catch(e){}fin(s);}else fin(c?c.v:'main');}).catch(function(){fin(c?c.v:'main')});})();</script>

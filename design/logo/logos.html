@@ -1,0 +1,44 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+body{--ink:#1C1917;--acc:#7A4416;--gold:#C8913A}
+body.dark{--ink:#FAF8F5;--acc:#D9A35B;--gold:#E3B66A;background:#1C1917}
+.wm{font-weight:900;font-size:86px;letter-spacing:2px;color:var(--ink);line-height:1;direction:ltr}
+.wm i{font-style:normal;font-weight:500;color:var(--acc)}
+.tag{font-weight:700;font-size:20px;letter-spacing:7px;color:var(--acc);direction:ltr;margin-top:10px}
+.col{display:flex;flex-direction:column}
+/* A: stride mark */
+#A svg{width:118px;height:118px}
+/* B: wordmark with motion */
+#B .wm{font-style:italic;transform:skewX(-8deg)}
+/* C: stitched badge */
+#C .badge{width:150px;height:150px;border-radius:30px;background:var(--acc);display:grid;place-items:center;position:relative}
+#C .badge::after{content:"";position:absolute;inset:9px;border:3px dashed rgba(255,255,255,.75);border-radius:22px}
+#C .badge b{font-weight:900;font-size:58px;color:#fff;direction:ltr;letter-spacing:-2px}
+body.dark #C .badge b{color:#1C1917}
+body.dark #C .badge::after{border-color:rgba(28,25,23,.6)}
+#D .col{align-items:center}
+/* D: arabic lockup */
+#D .ar{font-weight:900;font-size:84px;color:var(--ink);line-height:1.1}
+#D .ar span{color:var(--acc)}
+#D .en{font-weight:700;font-size:22px;letter-spacing:9px;color:var(--acc);direction:ltr;text-align:center;margin-top:30px}
+</style></head><body>
+<div class="l" id="A"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="58" fill="var(--acc)"/>
+<path d="M78 36c-6-6-30-8-34 5-5 15 34 13 32 30-2 16-28 16-38 7" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
+<path d="M22 50h12M16 62h12M22 74h10" stroke="var(--gold)" stroke-width="5" stroke-linecap="round"/></svg>
+<div class="col"><div class="wm">STRIDE<i>WEAR</i></div><div class="tag">MEN'S FOOTWEAR · EGYPT</div></div></div>
+<br>
+<div class="l" id="B"><svg width="110" height="70" viewBox="0 0 110 70"><path d="M8 18h40M0 35h52M8 52h40" stroke="var(--gold)" stroke-width="8" stroke-linecap="round"/><path d="M58 60L84 10h22L80 60z" fill="var(--acc)"/></svg>
+<div class="wm">STRIDE<i>WEAR</i></div></div>
+<br>
+<div class="l" id="C"><div class="badge"><b>SW</b></div><div class="col"><div class="wm" style="font-size:72px">STRIDEWEAR</div><div class="tag">GENUINE LEATHER · HANDMADE</div></div></div>
+<br>
+<div class="l" id="D"><svg viewBox="0 0 120 120" style="width:118px;height:118px"><circle cx="60" cy="60" r="58" fill="var(--acc)"/>
+<path d="M78 36c-6-6-30-8-34 5-5 15 34 13 32 30-2 16-28 16-38 7" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/></svg>
+<div class="col"><div class="ar">سترايد <span>وير</span></div><div class="en">STRIDEWEAR</div></div></div>
+<br><div class="l" id="IA" style="padding:0"><svg viewBox="0 0 120 120" style="width:512px;height:512px"><circle cx="60" cy="60" r="60" fill="var(--acc)"/>
+<path d="M78 36c-6-6-30-8-34 5-5 15 34 13 32 30-2 16-28 16-38 7" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
+<path d="M22 50h12M16 62h12M22 74h10" stroke="var(--gold)" stroke-width="5" stroke-linecap="round"/></svg></div>
+<div class="l" id="IC" style="padding:0"><div class="badge" style="width:512px;height:512px;border-radius:100px;background:var(--acc);display:grid;place-items:center;position:relative"><b style="font-weight:900;font-size:165px;color:#fff;direction:ltr;letter-spacing:-4px">SW</b><i style="position:absolute;inset:30px;border:9px dashed rgba(255,255,255,.75);border-radius:74px"></i></div></div>
+<div class="l" id="AN" style="padding:20px 30px"><svg viewBox="0 0 120 120" style="width:96px;height:96px"><circle cx="60" cy="60" r="58" fill="var(--acc)"/>
+<path d="M78 36c-6-6-30-8-34 5-5 15 34 13 32 30-2 16-28 16-38 7" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
+<path d="M22 50h12M16 62h12M22 74h10" stroke="var(--gold)" stroke-width="5" stroke-linecap="round"/></svg><div class="wm" style="font-size:80px">STRIDE<i>WEAR</i></div></div>
+</body></html>
