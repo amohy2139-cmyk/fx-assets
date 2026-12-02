@@ -11,7 +11,7 @@ Read this before any work on Ahmed's EasyOrders stores, landings, or ad videos.
 | Store | Audience | Store id | Home redirects to |
 |---|---|---|---|
 | **bejama** (`bejama.myeasyorders.com`) | women's products (and gifts for men to buy) | `5d2e0da3-2e92-4874-b9a6-0c9fffaf56b8` | `/products/adjustable-cotton-bundle-5` |
-| **stridewear** (`stridewear.myeasyorders.com`) | men's products | `f5cac5a8-a452-4724-978f-72875eebd5d1` | `/products/leather-slipper-men` |
+| **stridewear**, brand **RESHAWEAR** (`www.resha-wear.com` custom domain + `stridewear.myeasyorders.com`) | men's products | `f5cac5a8-a452-4724-978f-72875eebd5d1` | `/products/leather-slipper-men` |
 
 Shipping:
 - stridewear: 27 governorates at a flat 80 EGP.
@@ -46,7 +46,7 @@ EO allows custom **header code** in Dashboard → Settings → header code, plus
    - Why v2: jsDelivr `@main` edges served stale and mixed versions for hours, and the purge API throttles. Pinning by sha fixes it.
 
 Main modules inside `header.html`:
-- **Host awareness:** `STRIDE=/stridewear/.test(location.hostname)` → adds `html.fx-sw` (leather checkout theme). It also hides demo `/collections/` nav, footer categories and mobile-menu categories, and sets `HOME_TO`.
+- **Host awareness:** `STRIDE=/stridewear|resha-?wear/i.test(location.hostname)` (any new domain for the men's store MUST be added to this regex in all 3 places: STRIDE, prodKey, aud) → adds `html.fx-sw` (leather checkout theme). It also hides demo `/collections/` nav, footer categories and mobile-menu categories, and sets `HOME_TO`.
 - **BS buy box (premium):**
   - `BS` config: colors `[name, hex, swatch, rail, studio]`, sizes, kg ranges, pieces/offers, prices p1/o1/p2/o2.
   - Syncs the custom picker to EO's hidden native variation buttons (`.image_variation`, `.radio_container`) and clicks EO's `.checkout_btn`.
@@ -127,6 +127,10 @@ Notes:
 - Repo: `github.com/amohy2139-cmyk/fx-assets` (public; served by jsDelivr). In a new cloud session, attach it with `add_repo` (access `push`), then clone. Commits are authored as `amohy2139-cmyk`.
 - Cloudflare Pages deploy needs `CLOUDFLARE_API_TOKEN` (never print it). It is optional, since the fallback only matters if jsDelivr fails.
 - Nothing secret is in the repo. EO and Vendoor keys live in n8n credentials only. Ahmed logs into dashboards himself; never type his passwords.
+
+## Branding
+- Men's store brand is **RESHAWEAR** (renamed from STRIDEWEAR on 2026-12-02). Logo and icon source: `design/logo/reshawear-logos.html` (Alexandria 900/500, leather brown #7A4416, gold #C8913A, R mark with speed lines).
+- Cloudflare Pages (`fx-store.pages.dev`) has not been redeployed since 2026-11-28, because the new containers have no CF token. bejama's old snippet still loads from it.
 
 ## Known gaps / open items (as of 2026-12-02)
 - bejama header code still needs the v2 snippet.
