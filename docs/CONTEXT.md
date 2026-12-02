@@ -24,6 +24,16 @@ Shipping:
 | Lace halter bodysuit (sold as a gift, `data-aud="him"`) | bejama `/products/lace-halter-bodysuit` | 1 piece 499 / 2 pieces 800 | premium `.fx` + BS buy box |
 | Men's genuine-leather slipper, Vendoor 5139, SKU `VND-5139` | stridewear `/products/leather-slipper-men` (id `ea227eee-8725-4b24-ba63-73e60c547e58`); bejama copy `e7f91c14-…` | 900 instead of 1200, incl. shipping | premium `.fx` + BS buy box |
 | Same slipper, simple version (A/B test of CVR vs confirmation rate) | stridewear `/products/leather-slipper` | 900 instead of 1200 | **one-page**: EO native form inside the product page |
+| Men's leather toe-loop slipper ("برادا صابع"), Vendoor code 111, SKU `VND-111` | stridewear `/products/leather-toe-slipper` (id `c8bf574d-4145-4f96-908f-7865cdaf71fd`) | 900 instead of 1200, incl. shipping; campaign `win` | premium `.fx` + BS buy box (`toeCfg()`), separate checkout page |
+
+Toe slipper details:
+- Colors in EO order: أسود, رصاصي, بني, بيج, كموني (default بيج).
+- Sizes 41–45, stock tracked per variant.
+- Images are self-hosted as WebP: `cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/toe/{color}-{studio|sole|chair|white}[-s].webp`, plus `det-*`, `group-*`, `hero.mp4` + `hero-poster.webp`.
+- Gallery slide 0 is a muted autoplay video (`v/hero`). Picking a color jumps to that color's studio slide.
+- Files: `landings/toe-slipper/{description.html,payload.json,create.json}`, QA `qa/toe.js`.
+- No social proof, and no brand name ("برادا") in the copy.
+- Headless Playwright Chromium can't play H.264, so the video shows its poster in QA. Real browsers play it.
 
 Slipper details:
 - Colors, in EO variation order: أسود, بني, هافان, رصاصي, بيج.
@@ -50,16 +60,21 @@ Main modules inside `header.html`:
 - **BS buy box (premium):**
   - `BS` config: colors `[name, hex, swatch, rail, studio]`, sizes, kg ranges, pieces/offers, prices p1/o1/p2/o2.
   - Syncs the custom picker to EO's hidden native variation buttons (`.image_variation`, `.radio_container`) and clicks EO's `.checkout_btn`.
-  - `slCfg()` reconfigures BS for the slipper. **Color order must equal the EO variation order.**
+  - `slCfg()` reconfigures BS for the slipper, and `toeCfg()` for the toe slipper (`data-product="toe"`). **Color order must equal the EO variation order.**
+  - The gallery supports a video slide id `v/...`. `t/...` ids map to the `img/toe/` WebP files.
 - **Campaigns:**
-  - `CAMPAIGNS` array: `1111` ended Nov 11; `bf` ended **2026-11-30 23:59**.
+  - `CAMPAIGNS` array:
+    - `1111` ended Nov 11.
+    - `bf` ended **2026-11-30 23:59**.
+    - `win` (عروض الشتا) runs Dec 1–15 and is **scoped**.
   - `activeCamp()` → ribbon, countdown, price tag.
   - **Add a new campaign entry for the next promo**, otherwise countdowns and bars disappear.
+  - `scoped:1` entries only show on landings whose `data-camp` names them, plus their checkout via sessionStorage `fxCamp`. Unscoped entries show on every landing.
 - **himify / aud():**
   - Converts feminine Arabic UI words to masculine (`MAP`) when the audience is "him". This happens on stridewear always, or when the product has `data-aud="him"`.
   - The `GIFT` words (مقاسك→مقاسها) apply only to the bodysuit.
 - **checkout():**
-  - Restyles the EO checkout page (`#checkout-form`): order summary card `.fxco` from `CO`/`getCO()`/`prodKey()`.
+  - Restyles the EO checkout page (`#checkout-form`): order summary card `.fxco` from `CO`/`getCO()`/`prodKey()`. The toe slipper is matched before the slipper.
 - **govGuard():**
   - EO auto-selects the first governorate (Cairo).
   - We show a placeholder "اختار/اختاري المحافظة" and block submit until the user picks one.
@@ -80,13 +95,13 @@ Main modules inside `header.html`:
 
 How to call:
 - Run with `mcp__n8n__execute_workflow`, `executionMode:"manual"` (the stridewear gateway is not published), trigger node `"EO Request"`.
-- Body: `{method, path, payload}` or `{method, path, payloadUrl}`.
-- Read the result with `get_workflow_execution` (includeData).
+- Body: `{method, path, payload}` or `{method, path, payloadUrl}`. `payloadUrl` is raw GitHub JSON pinned to a commit sha.
+- Read the result with `get_workflow_execution` (includeData, node "EO WRITE").
 
 Behaviour notes:
 - `GET products/{id}` returns the full product JSON.
 - `POST products` creates a product. See `landings/*/create.json` for the payload shape: variations, variants with `variation_props`, `images`, `thumb`.
-- **PATCH requires the full payload.**
+- **PATCH requires the full payload** (`PATCH products/{id}` with `payload.json`).
 - **DELETE products returns 404.** Hide a product with `hidden:true` instead.
 - `GET orders/short/{n}` works.
 - Rate limit is 40/min.
@@ -119,7 +134,7 @@ Useful product flags:
    - mobile 390×844
    - check for no `pageerror`
    - screenshot
-   - test the old landings for regressions (bundle, bodysuit, both slippers, checkout and govGuard)
+   - test the old landings for regressions (bundle, bodysuit, both slippers, toe slipper, checkout and govGuard)
 4. `src/deploy.sh "message"`: commit and push. Live within about 10 minutes via the v2 snippet.
 5. Verify live (`qa/live4.js`-style).
 
@@ -135,8 +150,9 @@ Notes:
 ## Known gaps / open items (as of 2026-12-02)
 - bejama header code still needs the v2 snippet.
 - The Black Friday campaign ended Nov 30.
-  - The countdown bar is gone.
+  - The countdown bar is gone on the old landings (`win` is scoped to the toe slipper only).
   - Texts that still say "عرض البلاك فرايداي / 900 بدل 1200" (slipper landings, one-page CTA/box) need a new campaign or new copy.
 - stridewear slipper products are not exported from Vendoor, so orders won't reach Vendoor automatically. Ahmed must export product 5139 to stridewear or forward orders manually.
+- Same for the toe slipper (code 111): export it in Vendoor or forward its orders manually.
 - The status-sync n8n workflow `ftATnJ7qAvKzIbCQ` covers bejama only.
 - The bejama slipper copy is still live (Ahmed undecided).
