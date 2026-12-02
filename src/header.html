@@ -169,6 +169,14 @@
 .fx .camp .cd small{display:block;font:500 10px "IBM Plex Sans Arabic";color:#BFAE98;margin-top:3px}
 .fx .camp .end{font-size:12px;color:#CDBBA6;width:100%}
 .fx .ribbon{position:absolute;top:16px;right:-46px;transform:rotate(45deg);background:#0E0B0A;color:#E7C27D;font:800 13px Alexandria;padding:7px 52px;box-shadow:0 6px 14px rgba(0,0,0,.25);z-index:2;white-space:nowrap}
+.fx .camptk{background:#0E0B0A;color:#F5EBDD;overflow:hidden;white-space:nowrap;direction:ltr;border-top:1px solid #2A211C;font:600 13px/1.5 "IBM Plex Sans Arabic",sans-serif}
+.fx .camptk .tk{display:flex;width:max-content;direction:ltr;animation:fx1pMq 24s linear infinite}
+.fx .camptk .it{direction:rtl;padding:9px 20px;display:inline-flex;align-items:center;gap:6px}
+.fx .camptk .it+.it::before{content:"◆";color:#E7C27D;font-size:9px;margin-inline-end:20px}
+.fx .camptk b{color:#E7C27D;font-family:Alexandria,sans-serif;font-weight:800}
+.fx .camptk s{opacity:.6}
+.fx .camptk .t{display:inline-block;background:#E7C27D;color:#0E0B0A;border-radius:6px;padding:1px 7px;font:800 12.5px/1.6 Alexandria,sans-serif;direction:rtl;unicode-bidi:isolate;min-width:92px;text-align:center}
+@media (prefers-reduced-motion:reduce){.fx .camptk .tk{animation:none}}
 .fx .camp-tag{display:inline-flex;align-items:center;gap:6px;background:#0E0B0A;color:#E7C27D;font:700 13px Alexandria;padding:7px 12px;border-radius:99px;margin-inline-start:8px;vertical-align:middle}
 .fx-sticky .cdm{display:block;font:600 11px "IBM Plex Sans Arabic";color:#8C1D3B;margin-top:3px;direction:rtl}
 
@@ -755,7 +763,17 @@ body.fx1p-pad{padding-bottom:84px}
   function parts(ms){var s=Math.max(0,Math.floor(ms/1000));return {d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60};}
   function endLabel(c){try{return new Date(Date.parse(c.end)).toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',timeZone:'Africa/Cairo'});}catch(e){return '';}}
   function applyCamp(root){
-    var c=activeCamp(); if(!c||root.querySelector('.camp'))return;
+    var c=activeCamp(); if(!c||root.querySelector('.camp,.camptk'))return;
+    if(root.dataset.campStyle==='ticker'){
+      var tb=document.createElement('div');tb.className='camptk';tb.setAttribute('role','region');tb.setAttribute('aria-label','العرض الحالي');
+      var pr=root.dataset.price||'',od=(root.dataset.old||'').replace(/[^0-9]/g,''),sv=(+od&&+pr)?(od-pr):0;
+      var IT=['🔥 '+c.title.replace(' بدأت','')+' · العرض بيخلص خلال <span class="t" data-tkt></span>',(pr?'<b>'+pr+' ج</b> بدل <s>'+od+'</s>'+(sv?' · وفّر '+sv+' ج':''):''),'🚚 شحن مجاني لحد باب البيت','👀 عاينه قبل ما تدفع'].filter(Boolean),one=IT.map(function(x){return '<span class="it">'+x+'</span>';}).join('');
+      tb.innerHTML='<div class="tk">'+one+one+'</div>';
+      var st0=root.querySelector('.strip'); root.insertBefore(tb, st0?st0.nextSibling:root.firstChild);
+      var md=root.querySelector('.hero-media'); if(md){var rb0=document.createElement('div');rb0.className='ribbon';rb0.textContent=c.ribbon;md.appendChild(rb0);}
+      var tk0=function(){var t=p1Time(c);tb.querySelectorAll('[data-tkt]').forEach(function(x){x.textContent=t;});var sm=document.querySelector('.fx-sticky .cdm');if(sm)sm.textContent='العرض بيخلص خلال '+t;if(Date.now()>Date.parse(c.end)){clearInterval(iv0);location.reload();}};
+      var iv0=setInterval(tk0,1000);tk0();return;
+    }
     var bar=document.createElement('div');bar.className='camp';bar.setAttribute('role','region');bar.setAttribute('aria-label','العرض الحالي');
     bar.innerHTML='<div class="wrap"><span class="ttl">'+c.title+'، والعرض بيخلص خلال</span>'+
       '<span class="cd" aria-live="off"><span><i data-u="d">0</i><small>يوم</small></span><span><i data-u="h">00</i><small>ساعة</small></span><span><i data-u="m">00</i><small>دقيقة</small></span><span><i data-u="s">00</i><small>ثانية</small></span></span>'+
