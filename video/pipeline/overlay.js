@@ -93,8 +93,8 @@ const EV = {
 
   hook(t, [_, t0, t1, o]) {
     const a = win(t, t0, t1, 0.08, 0.15); if (a <= 0) return;
-    const g = ctx.createLinearGradient(0, 300, 0, 1000); g.addColorStop(0, 'rgba(14,12,11,0.75)'); g.addColorStop(1, 'rgba(14,12,11,0)');
-    ctx.globalAlpha = a; ctx.fillStyle = g; ctx.fillRect(0, 250, W, 800); ctx.globalAlpha = 1;
+    const g = ctx.createLinearGradient(0, 120, 0, 1050); g.addColorStop(0, 'rgba(14,12,11,0)'); g.addColorStop(0.3, 'rgba(14,12,11,0.72)'); g.addColorStop(0.6, 'rgba(14,12,11,0.55)'); g.addColorStop(1, 'rgba(14,12,11,0)');
+    ctx.globalAlpha = a; ctx.fillStyle = g; ctx.fillRect(0, 120, W, 930); ctx.globalAlpha = 1;
     o.lines.forEach((ln, i) => {
       const u = pop(t, t0 + 0.05 + i * 0.22, 0.34); if (u <= 0) return;
       let s = ln;
@@ -109,7 +109,7 @@ const EV = {
   stamp(t, [_, t0, t1, o]) {
     const a = win(t, t0, t1, 0.12, 0.15); if (a <= 0) return; const u = pop(t, t0, 0.34);
     ctx.save(); ctx.globalAlpha = a; ctx.translate(W / 2, 470); ctx.scale(u, u);
-    setArabic(ctx, { family: F, size: 70, weight: 800 }); const tw = Math.max(ctx.measureText(o.title).width, 360);
+    setArabic(ctx, { family: F, size: 70, weight: 800 }); const tw0 = ctx.measureText(o.title).width; setArabic(ctx, { family: F, size: 42, weight: 600 }); const tw = Math.max(tw0, ctx.measureText(o.sub).width, 360);
     const w = tw + 230, h = 230;
     shadow(40, 18, 0.4); ctx.fillStyle = 'rgba(250,248,245,0.97)'; rr(-w / 2, -h / 2, w, h, 40); ctx.fill(); noShadow();
     ctx.fillStyle = '#F3E8D8'; ctx.beginPath(); ctx.arc(w / 2 - 95, 0, 62, 0, 7); ctx.fill(); icon(o.icon, w / 2 - 95, 0, 66, C.leather, 2.4);
@@ -125,7 +125,7 @@ const EV = {
     ctx.save(); ctx.globalAlpha = a;
     const u1 = pop(t, t0, 0.32); ctx.save(); ctx.translate(W / 2, 520); ctx.scale(u1, u1); pill(o.a, 0, 0, { size: 58, bg: C.white, fg: C.ink }); ctx.restore();
     const u2 = pop(t, o.tb, 0.32);
-    if (u2 > 0) { ctx.save(); ctx.translate(W / 2, 700); ctx.scale(u2, u2); pill(o.b, 0, 0, { size: 66, bg: C.red, fg: '#fff', ico: 'loop' }); ctx.restore(); }
+    if (u2 > 0) { ctx.save(); ctx.translate(W / 2, 700); ctx.scale(u2, u2); pill(o.b, 0, 0, { size: o.b.length > 18 ? 56 : 66, bg: C.red, fg: '#fff', ico: 'loop' }); ctx.restore(); }
     ctx.restore();
   },
 
@@ -135,8 +135,8 @@ const EV = {
     const w = 820, h = 470;
     shadow(50, 22, 0.45); ctx.fillStyle = 'rgba(250,248,245,0.98)'; rr(-w / 2, -h / 2, w, h, 48); ctx.fill(); noShadow();
     // black friday badge
-    ctx.save(); ctx.translate(0, -h / 2); setArabic(ctx, { family: F, size: 44, weight: 800 }); const bw = ctx.measureText('عرض البلاك فرايداي').width + 80;
-    ctx.fillStyle = '#0E0B0A'; rr(-bw / 2, -40, bw, 80, 40); ctx.fill(); ctx.fillStyle = C.gold; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('عرض البلاك فرايداي', 0, 3); ctx.restore();
+    ctx.save(); ctx.translate(0, -h / 2); setArabic(ctx, { family: F, size: 44, weight: 800 }); const bw = ctx.measureText(o.badge || 'عرض لفترة محدودة').width + 80;
+    ctx.fillStyle = '#0E0B0A'; rr(-bw / 2, -40, bw, 80, 40); ctx.fill(); ctx.fillStyle = C.gold; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(o.badge || 'عرض لفترة محدودة', 0, 3); ctx.restore();
     // big price (counts down 1200 -> 900)
     const k = clamp01((t - t0 - 0.15) / 0.7), v = Math.round(lerp(1200, 900, easeOutCubic(k)));
     setArabic(ctx, { family: F, size: 210, weight: 900 }); ctx.textBaseline = 'middle'; ctx.textAlign = 'center';
@@ -209,7 +209,7 @@ const EV = {
     const a = win(t, t0, t1, 0.15, 0.2); if (a <= 0) return; ctx.save(); ctx.globalAlpha = a;
     const w = 900, x0 = W / 2 - w / 2, top = 330;
     shadow(40, 18, 0.4); ctx.fillStyle = 'rgba(250,248,245,0.96)'; rr(x0, top, w, 200 + o.rows.length * 165, 44); ctx.fill(); noShadow();
-    text('الفرق في التفاصيل', W / 2, top + 78, { size: 56, color: C.leather, sh: false });
+    text(o.title || 'الفرق في التفاصيل', W / 2, top + 78, { size: 56, color: C.leather, sh: false });
     o.rows.forEach(([k, v, rt], i) => {
       const y = top + 215 + i * 165, live = t >= rt, u = pop(t, rt, 0.3), cur = t >= rt && (i === o.rows.length - 1 || t < o.rows[i + 1][2]);
       if (cur) { ctx.fillStyle = '#F3E8D8'; rr(x0 + 24, y - 72, w - 48, 144, 26); ctx.fill(); }
@@ -261,7 +261,7 @@ const EV = {
 
 export async function init(v) {
   P = await (await fetch(`/plan/v${v}.json`)).json();
-  for (const w of [500, 600, 700, 800, 900]) await loadFont(F, `/assets/fonts/Alexandria-${w === 600 ? 700 : w}.ttf`, { weight: String(w) });
+  await loadFont(F, '/assets/fonts/Alexandria.ttf', { weight: '100 900' });
   await document.fonts.ready;
   ctx = document.getElementById('c').getContext('2d');
 }

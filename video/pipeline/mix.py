@@ -17,9 +17,9 @@ for e in P['ev']:
     if typ == 'check': cues += [('pop2', r[2], 0.6) for r in e[3]['rows']]
     if typ == 'colors': cues += [('tick', t0 + 0.15 + k * 0.1, 0.4) for k in range(5)]
 cues = [c for c in cues if c[1] < END]
-ins = ['-i', P['vo'], '-stream_loop', '-1', '-i', 'in/music/m1.mp3']
+ins = ['-i', P['vo'], '-stream_loop', '-1', '-i', P.get('music', 'in/music/m1.mp3')]
 fl = ["[0:a]aresample=48000,aformat=channel_layouts=stereo,highpass=f=70,acompressor=threshold=-20dB:ratio=3:attack=5:release=80,apad=pad_dur=4,asplit=2[vo][sc]",
-      f"[1:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{END},volume=0.18,afade=t=out:st={END - 1.2}:d=1.2[mu0]",
+      f"[1:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{END},volume={P.get('mvol',0.18)},afade=t=out:st={END - 1.2}:d=1.2[mu0]",
       "[mu0][sc]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=350[mu]"]
 for i, (name, t, g) in enumerate(cues):
     ins += ['-i', f'assets/sfx/{name}.wav']; ms = int(t * 1000)
