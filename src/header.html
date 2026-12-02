@@ -170,6 +170,11 @@
 .fx .camp .end{font-size:12px;color:#CDBBA6;width:100%}
 .fx .ribbon{position:absolute;top:16px;right:-46px;transform:rotate(45deg);background:#0E0B0A;color:#E7C27D;font:800 13px Alexandria;padding:7px 52px;box-shadow:0 6px 14px rgba(0,0,0,.25);z-index:2;white-space:nowrap}
 .fx .camptk{background:#0E0B0A;color:#F5EBDD;overflow:hidden;white-space:nowrap;direction:ltr;border-top:1px solid #2A211C;font:600 13px/1.5 "IBM Plex Sans Arabic",sans-serif}
+.fx.fx-tk{overflow:clip}
+.fx .camptk{position:sticky;top:0;z-index:60;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+@keyframes fxnudge{0%,78%,100%{transform:none}81%{transform:translateX(-4px) rotate(-1.5deg)}84%{transform:translateX(4px) rotate(1.5deg)}87%{transform:translateX(-3px) rotate(-1deg)}90%{transform:translateX(3px) rotate(1deg)}93%{transform:translateX(-1px)}}
+.fx-toe .hero [data-order],.fx-toe .final .btn,.fx-sticky.toe a{animation:fxnudge 3.2s ease-in-out 1.5s infinite;will-change:transform}
+@media (prefers-reduced-motion:reduce){.fx-toe .hero [data-order],.fx-toe .final .btn,.fx-sticky.toe a{animation:none}}
 .fx .camptk .tk{display:flex;width:max-content;direction:ltr;animation:fx1pMq 24s linear infinite}
 .fx .camptk .it{direction:rtl;padding:9px 20px;display:inline-flex;align-items:center;gap:6px}
 .fx .camptk .it+.it::before{content:"◆";color:#E7C27D;font-size:9px;margin-inline-end:20px}
@@ -594,7 +599,7 @@ body.fx1p-pad{padding-bottom:84px}
     if(!bar){bar=document.createElement('div');bar.className='fx-sticky';document.body.appendChild(bar);}
     var oldEl=root.querySelector('.hero .price s'),oldP=oldEl?oldEl.textContent.trim():'';
     bar.innerHTML='<div class="p"><span class="now">'+(root.dataset.price||'')+' ج</span>'+(oldP?'<s>'+oldP+'</s>':'')+'<small>'+(root.dataset.sticky||'5 قطع · شحن مجاني · الدفع عند الاستلام')+'</small></div><a href="#fx-order" role="button">'+(isS?'اطلب دلوقتي':isB?'اطلبي دلوقتي':'اطلبي الباندل دلوقتي')+'</a>';
-    bar.querySelector('a').addEventListener('click',ord); bar.classList.toggle('sl',isS);
+    bar.querySelector('a').addEventListener('click',ord); bar.classList.toggle('sl',isS);bar.classList.toggle('toe',isT);
     if(activeCamp()){var pp=bar.querySelector('.p');var cm=document.createElement('span');cm.className='cdm';pp.appendChild(cm);}
     applyCamp(root);
   }
@@ -768,7 +773,7 @@ body.fx1p-pad{padding-bottom:84px}
       var tb=document.createElement('div');tb.className='camptk';tb.setAttribute('role','region');tb.setAttribute('aria-label','العرض الحالي');
       var pr=root.dataset.price||'',od=(root.dataset.old||'').replace(/[^0-9]/g,''),sv=(+od&&+pr)?(od-pr):0;
       var IT=['🔥 '+c.title.replace(' بدأت','')+' · العرض بيخلص خلال <span class="t" data-tkt></span>',(pr?'<b>'+pr+' ج</b> بدل <s>'+od+'</s>'+(sv?' · وفّر '+sv+' ج':''):''),'🚚 شحن مجاني لحد باب البيت','👀 عاينه قبل ما تدفع'].filter(Boolean),one=IT.map(function(x){return '<span class="it">'+x+'</span>';}).join('');
-      tb.innerHTML='<div class="tk">'+one+one+'</div>';
+      tb.innerHTML='<div class="tk">'+one+one+'</div>';root.classList.add('fx-tk');
       var st0=root.querySelector('.strip'); root.insertBefore(tb, st0?st0.nextSibling:root.firstChild);
       var md=root.querySelector('.hero-media'); if(md){var rb0=document.createElement('div');rb0.className='ribbon';rb0.textContent=c.ribbon;md.appendChild(rb0);}
       var tk0=function(){var t=p1Time(c);tb.querySelectorAll('[data-tkt]').forEach(function(x){x.textContent=t;});var sm=document.querySelector('.fx-sticky .cdm');if(sm)sm.textContent='العرض بيخلص خلال '+t;if(Date.now()>Date.parse(c.end)){clearInterval(iv0);location.reload();}};
