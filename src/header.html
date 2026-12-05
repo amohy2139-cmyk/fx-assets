@@ -560,6 +560,39 @@ body:has(.product_form_checkout) div:has(>.checkout_btn){display:none!important}
 body.fx1p-pad{padding-bottom:84px}
 .product_form_checkout .form_checkout_btn{animation:fx1pPulse 2.2s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.fx1p-bar .tk,.fx1p-st button,.fx1p-st button::after,.product_form_checkout .form_checkout_btn{animation:none}}
+/* ===== الصفحة الرئيسية لمتجر الرجالي (لينك البايو) ===== */
+html.fx-home main>*:not(.fxh){display:none!important}
+html.fx-home main{min-height:60vh}
+.fxh{direction:rtl;font-family:"IBM Plex Sans Arabic",sans-serif;color:#1C1917;max-width:560px;margin:0 auto;padding:12px 14px 28px}
+.fxh *{box-sizing:border-box}
+.fxh-hero{position:relative;border-radius:22px;overflow:hidden;background:#1C1917;aspect-ratio:4/5;display:block;text-decoration:none}
+.fxh-hero .im{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.fxh-hero .im img{width:100%;height:100%;object-fit:cover;display:block}
+.fxh-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,17,16,.15) 0,rgba(20,17,16,0) 30%,rgba(20,17,16,.55) 58%,rgba(20,17,16,.92) 100%)}
+.fxh-hero .tx{position:absolute;z-index:1;inset:auto 18px 20px 18px;color:#FAF8F5}
+.fxh-hero .k{display:inline-block;background:#C8913A;color:#1C1917;font:700 12px/1 "IBM Plex Sans Arabic",sans-serif;border-radius:99px;padding:6px 11px;margin-bottom:10px}
+.fxh-hero h1{font:800 30px/1.25 Alexandria,sans-serif;margin:0 0 8px;color:#fff}
+.fxh-hero h1 b{color:#E3B66A;font-weight:800}
+.fxh-hero p{margin:0 0 14px;font-size:14.5px;line-height:1.6;color:#EDE4D8}
+.fxh-hero .bt{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#1C1917;font:800 15px/1 Alexandria,sans-serif;border-radius:14px;padding:13px 18px}
+.fxh-trust{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0 22px}
+.fxh-trust div{background:#F6F0E8;border-radius:14px;padding:10px 4px;text-align:center;font:600 11.5px/1.35 "IBM Plex Sans Arabic",sans-serif;color:#5A3A1E}
+.fxh-trust i{display:block;font-style:normal;font-size:18px;margin-bottom:4px}
+.fxh h2{font:800 21px/1.3 Alexandria,sans-serif;margin:0 0 12px}
+.fxh-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fxh-card{display:flex;flex-direction:column;background:#fff;border:1px solid #EEE6DB;border-radius:18px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 10px 24px -18px rgba(60,35,15,.5)}
+.fxh-card .ph{position:relative;aspect-ratio:1/1;background:#F4EEE6}
+.fxh-card .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.fxh-card .sv{position:absolute;top:8px;right:8px;background:#1C1917;color:#E3B66A;font:700 11px/1 "IBM Plex Sans Arabic",sans-serif;border-radius:99px;padding:5px 8px}
+.fxh-card .bd{padding:10px 11px 12px;display:flex;flex-direction:column;gap:5px;flex:1}
+.fxh-card h3{font:700 14.5px/1.4 Alexandria,sans-serif;margin:0}
+.fxh-card .mt{font-size:12px;color:#7A6A5C}
+.fxh-card .pr{display:flex;align-items:baseline;gap:6px;margin-top:auto}
+.fxh-card .pr b{font:800 19px/1 Alexandria,sans-serif;color:#7A4416}
+.fxh-card .pr s{font-size:12.5px;color:#9A8F87}
+.fxh-card .go{margin-top:8px;background:#7A4416;color:#fff;text-align:center;border-radius:12px;padding:10px 6px;font:800 13.5px/1 Alexandria,sans-serif}
+.fxh-note{margin:20px 0 0;text-align:center;font-size:13px;color:#7A6A5C}
+@media (min-width:700px){.fxh{max-width:900px}.fxh-hero{aspect-ratio:16/8}.fxh-grid{gap:18px}}
 .fx-gov-msg{color:#D92D20;font:600 13px "IBM Plex Sans Arabic",sans-serif;margin:6px 4px 0}
 </style>
 <script>
@@ -942,6 +975,7 @@ body.fx1p-pad{padding-bottom:84px}
     if(vg&&!vg.parentNode.dataset.p1){vg.parentNode.dataset.p1='1';vg.parentNode.addEventListener('click',function(){setTimeout(p1Color,60);setTimeout(p1Color,300);});setTimeout(p1Color,300);}
   }
   function scan(){
+    if(STRIDE&&isHome())homePage();
     onePage();
     checkout();
     thanks();
@@ -952,7 +986,26 @@ body.fx1p-pad{padding-bottom:84px}
   var STRIDE=/stridewear|resha-?wear/i.test(location.hostname);
   if(STRIDE)document.documentElement.classList.add('fx-sw');
   var HOME_TO=STRIDE?'/products/leather-slipper-men':'/products/adjustable-cotton-bundle-5';
-  function homeRedirect(){ if(location.pathname==='/'||location.pathname===''){ location.replace(HOME_TO+location.search); } }
+  var FXH=[
+    {u:'/products/leather-toe-slipper',n:'شبشب صباع جلد طبيعي',m:'5 ألوان · مقاسات 41–45',img:'https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/toe/beige-studio.webp'},
+    {u:'/products/leather-slipper-men',n:'شبشب جلد طبيعي بنعل بروتان',m:'5 ألوان · مقاسات 41–45',img:'https://lh3.googleusercontent.com/d/1Vqdl1HQNfmvzKf2cCDHbS4MVf47VMkDk=w800'}
+  ],fxhOk=false;
+  function isHome(){return location.pathname==='/'||location.pathname==='';}
+  function homePage(){
+    if(!STRIDE)return;var h=document.documentElement;
+    if(!isHome()){h.classList.remove('fx-home');return;}
+    h.classList.add('fx-home');if(!fxhOk)return;
+    var mn=document.querySelector('main');if(!mn||mn.querySelector('.fxh'))return;
+    var cards=FXH.map(function(p){return '<a class="fxh-card" href="'+p.u+'"><div class="ph"><img src="'+p.img+'" alt="'+p.n+'" loading="lazy"><span class="sv">وفّر 300 ج</span></div><div class="bd"><h3>'+p.n+'</h3><div class="mt">'+p.m+'</div><div class="pr"><b>900 ج</b><s>1200 ج</s></div><div class="go">اطلب دلوقتي</div></div></a>';}).join('');
+    var w=document.createElement('div');w.className='fxh';
+    w.innerHTML='<a class="fxh-hero" href="#fxh-list"><div class="im"><img src="https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/toe/group-chair.webp" alt=""><img src="https://lh3.googleusercontent.com/d/1yaMdGloylu6osjf3RLMO38lhWE-j0ogT=w800" alt=""></div><div class="tx"><span class="k">جلد طبيعي 100% · خياطة إيد</span><h1>شباشب جلد <b>تعيش معاك سنين</b></h1><p>بـ 900 جنيه بدل 1200، والشحن مجاني لحد باب البيت. تعاين قبل ما تدفع.</p><span class="bt">شوف الموديلات ↓</span></div></a>'+
+      '<div class="fxh-trust"><div><i>🐄</i>جلد طبيعي</div><div><i>🚚</i>شحن مجاني</div><div><i>💵</i>الدفع عند الاستلام</div><div><i>👀</i>معاينة قبل الدفع</div></div>'+
+      '<h2 id="fxh-list">موديلاتنا</h2><div class="fxh-grid">'+cards+'</div><p class="fxh-note">مقاسك مش متأكد منه؟ اطلب وإحنا نكلمك نأكد المقاس قبل الشحن.</p>';
+    mn.insertBefore(w,mn.firstChild);
+    var hr=w.querySelector('.fxh-hero');hr.addEventListener('click',function(e){e.preventDefault();var t=document.getElementById('fxh-list');if(t)t.scrollIntoView({behavior:'smooth',block:'start'});});
+  }
+  (function(){if(!STRIDE)return;var go=function(){setTimeout(function(){fxhOk=true;homePage();},400);};if(document.readyState==='complete')go();else window.addEventListener('load',go);})();
+  function homeRedirect(){ if(STRIDE){homePage();return;} if(isHome()){ location.replace(HOME_TO+location.search); } }
   homeRedirect();
   ['pushState','replaceState'].forEach(function(m){var o=history[m];history[m]=function(){var r=o.apply(this,arguments);setTimeout(homeRedirect,0);return r;};});
   window.addEventListener('popstate',homeRedirect);
