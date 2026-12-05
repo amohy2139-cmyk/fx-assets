@@ -11,7 +11,7 @@ Read this before any work on Ahmed's EasyOrders stores, landings, or ad videos.
 | Store | Audience | Store id | Home redirects to |
 |---|---|---|---|
 | **bejama** (`bejama.myeasyorders.com`) | women's products (and gifts for men to buy) | `5d2e0da3-2e92-4874-b9a6-0c9fffaf56b8` | `/products/adjustable-cotton-bundle-5` |
-| **stridewear**, brand **RESHAWEAR** (`www.resha-wear.com` custom domain + `stridewear.myeasyorders.com`) | men's products | `f5cac5a8-a452-4724-978f-72875eebd5d1` | `/products/leather-slipper-men` |
+| **stridewear**, brand **RESHAWEAR** (`www.resha-wear.com` custom domain + `stridewear.myeasyorders.com`) | men's products | `f5cac5a8-a452-4724-978f-72875eebd5d1` | no redirect: custom home page (bio link) |
 
 Shipping:
 - stridewear: 27 governorates at a flat 80 EGP.
@@ -81,6 +81,12 @@ Main modules inside `header.html`:
   - Works on `#checkout-form` and on the one-page `.product_form_checkout`. React resets `value=''`, so it is CSS plus a capture-phase click guard.
   - EO also has a store setting `disable_auto_select_city` (competitor uses it); not enabled yet.
 - **thanks():** custom thank-you page.
+- **homePage():** on the men's store, `/` no longer redirects.
+  - It renders `.fxh` inside `main` (EO's own home content is hidden): a banner, trust chips, and 2 product cards from the `FXH` array (toe slipper + leather slipper, 900/1200).
+  - It inserts after `load` + 400 ms.
+  - The one-page slipper is intentionally not listed.
+  - To add a product to the store home, add it to `FXH`.
+  - bejama still redirects home → bundle.
 - **onePage():** only on pages with `.product_form_checkout` and no `.fx`.
   - Hides EO's top `.checkout_btn`.
   - Adds a marquee offer bar `.fx1p-bar` with countdown, savings chips, a black offer box above the form, a 2-line pulsing CTA, and a sticky CTA `.fx1p-st` that hides when the form is on screen.
