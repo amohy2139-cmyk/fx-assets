@@ -621,6 +621,7 @@ html.fx-home main{min-height:60vh}
 @keyframes fxcpPulse{0%,100%{transform:none}50%{transform:scale(1.025)}}
 .fxcp-n{display:block;margin:10px auto 0;background:none;border:0;color:#8F7F77;font:500 13.5px "IBM Plex Sans Arabic",sans-serif;text-decoration:underline;cursor:pointer;min-height:36px}
 .fxcp button:focus-visible{outline:3px solid #C8913A;outline-offset:2px}
+html.fxcp-on .product_form_checkout .form_checkout_btn::before{content:"اطلب دلوقتي بـ 850 بدل 1200"}
 .fxcp-badge{display:flex;align-items:center;gap:8px;background:#E9F5EA;color:#1F6B33;border:1px solid #BFE0C6;border-radius:14px;padding:10px 12px;margin:0 0 12px;font:700 14px/1.4 Alexandria,sans-serif;direction:rtl}
 html.fxcp-lock,html.fxcp-lock body{overflow:hidden!important}
 @media (prefers-reduced-motion:reduce){.fxcp,.fxcp-s,.fxcp-st{transition:none}.fxcp-b,.fxcp.torn .fxcp-c{animation:none}}
@@ -1176,6 +1177,14 @@ html.fxcp-lock,html.fxcp-lock body{overflow:hidden!important}
   function keep(){if(!claimed())return;var pt=page();if(pt!=='checkout'&&pt!=='onepage')return;var G=store();if(!G)return;
     var s=G.getState(),has=s.codes.some(function(c){return c.toLowerCase()===CP.code.toLowerCase();}),sub=total();
     if(!has)apply();else if(sub&&s.discount!==Math.min(CP.off,sub))apply(null,true);else badge();}
+  /* after claiming: show the discounted price on the landing's own buttons (EO re-renders them, so re-paint) */
+  function paint(){if(!claimed()||AB!=='B')return;document.documentElement.classList.add('fxcp-on');
+    [].forEach.call(document.querySelectorAll('.fx [data-cta-price],.fx-sticky .now,.fx1p-st .m'),function(el){if(el.dataset.fxcp===el.textContent)return;
+      var tn=[].filter.call(el.childNodes,function(n){return n.nodeType===3&&/[\d٠-٩]/.test(n.nodeValue);})[0];if(!tn)return;
+      var m=tn.nodeValue.match(/[\d٠-٩]+/),o=num(m[0]);if(!o)return;tn.nodeValue=tn.nodeValue.replace(m[0],o-CP.off);
+      if(el.hasAttribute('data-cta-price')){var sx=document.createElement('s');sx.style.cssText='opacity:.65;font-weight:500;margin-inline-end:4px';sx.textContent=o;el.insertBefore(sx,el.firstChild);}
+      el.dataset.fxcp=el.textContent;});}
+  setInterval(paint,500);
   /* ---- popup ---- */
   function show(why){
     if(!eligible())return;var pr=price()||0;shown=true;trig=why;st.s=Date.now();st.x=1;save();try{sessionStorage.setItem(SS,'1');}catch(e){}
@@ -1199,10 +1208,12 @@ html.fxcp-lock,html.fxcp-lock body{overflow:hidden!important}
       setTimeout(function(){ov.classList.add('done');cta.style.animation='none';
         if(pt==='onepage'||pt==='checkout'){cta.textContent='كمّل الطلب'+(nw?' بـ'+nw+' ج':'');apply();}
         else cta.textContent='اطلب دلوقتي'+(nw?' بـ'+nw+' ج':'');
+        paint();
       },350);}
     function go(){close();var pt=page();
       if(pt==='onepage'||pt==='checkout'){var f=document.getElementById('checkout-form')||document.querySelector('.product_form_checkout');if(f){f.scrollIntoView({behavior:'smooth',block:'start'});var n=f.querySelector('[name=full_name]');if(n)setTimeout(function(){try{n.focus({preventScroll:true});}catch(e){}},700);}}
-      else{var b=[].filter.call(document.querySelectorAll('.fx .btn,.fx button'),function(x){return /اطلب|اختار/.test(x.textContent)&&x.offsetParent;})[0];if(b)b.scrollIntoView({behavior:'smooth',block:'center'});}}
+      else{var o=document.querySelector('.fx [data-order]');if(o){o.click();return;}/* premium landing: same as its own CTA → checkout (or asks for the size first) */
+        var b=[].filter.call(document.querySelectorAll('.fx .btn,.fx button'),function(x){return /اطلب|اختار/.test(x.textContent)&&x.offsetParent;})[0];if(b)b.scrollIntoView({behavior:'smooth',block:'center'});}}
     cta.addEventListener('click',function(){if(ov.classList.contains('done'))go();else claim();});
     ov.querySelector('.fxcp-tk').addEventListener('click',claim);
     ov.querySelector('.fxcp-tk').addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();claim();}});
