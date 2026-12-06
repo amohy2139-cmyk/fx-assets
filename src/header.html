@@ -1240,8 +1240,12 @@ html.fxcp-lock,html.fxcp-lock body{overflow:hidden!important}
   setTimeout(function(){if(shown)return;if(typing()||!page())tickRetry();else tryShow('timer');},CP.timer);
   function tickRetry(){var iv=setInterval(function(){if(shown){clearInterval(iv);return;}if(!typing()&&page()){clearInterval(iv);tryShow('timer');}},5000);}
   /* keep applied coupon on form pages + log purchases per A/B group on the thank-you page */
+  /* count a purchase once per order, and only for visitors who were in the test before ordering
+     (a reopened/restored thank-you tab of an old order has no assignment → not counted) */
   function thanksLog(){var c=document.querySelector('.thanks_container');if(!c)return;var k='fxCpnP'+location.pathname+location.search;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}
-    trig='';trk('purchase',{exposed:st.x?1:0,claimed:claimed()?1:0});}
+    var oid=(location.search.match(/order_id=([\w-]+)/)||[])[1]||'';st.o=st.o||[];if(oid&&st.o.indexOf(oid)>=0)return;
+    if(!st.a)return;if(oid){st.o.push(oid);st.o=st.o.slice(-10);save();}
+    trig='';trk('purchase',{exposed:st.x?1:0,claimed:claimed()?1:0,order_id:oid});}
   function assign(){if(st.a||!page())return;st.a=Date.now();save();trk('assigned');}
   setTimeout(assign,1500);
   /* page views (also on Next.js client navigation) + checkout reached */
