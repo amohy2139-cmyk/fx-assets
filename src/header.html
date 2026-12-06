@@ -1179,10 +1179,10 @@ html.fxcp-lock,html.fxcp-lock body{overflow:hidden!important}
     if(!has)apply();else if(sub&&s.discount!==Math.min(CP.off,sub))apply(null,true);else badge();}
   /* after claiming: show the discounted price on the landing's own buttons (EO re-renders them, so re-paint) */
   function paint(){if(!claimed()||AB!=='B')return;document.documentElement.classList.add('fxcp-on');
-    [].forEach.call(document.querySelectorAll('.fx [data-cta-price],.fx-sticky .now,.fx1p-st .m'),function(el){if(el.dataset.fxcp===el.textContent)return;
+    [].forEach.call(document.querySelectorAll('.fx [data-cta-price],.fx-sticky .now,.fx1p-st .m,.fx .price b,.fx .price .save'),function(el){if(el.dataset.fxcp===el.textContent)return;
       var tn=[].filter.call(el.childNodes,function(n){return n.nodeType===3&&/[\d٠-٩]/.test(n.nodeValue);})[0];if(!tn)return;
-      var m=tn.nodeValue.match(/[\d٠-٩]+/),o=num(m[0]);if(!o)return;tn.nodeValue=tn.nodeValue.replace(m[0],o-CP.off);
-      if(el.hasAttribute('data-cta-price')){var sx=document.createElement('s');sx.style.cssText='opacity:.65;font-weight:500;margin-inline-end:4px';sx.textContent=o;el.insertBefore(sx,el.firstChild);}
+      var m=tn.nodeValue.match(/[\d٠-٩]+/),o=num(m[0]);if(!o)return;tn.nodeValue=tn.nodeValue.replace(m[0],el.classList.contains('save')?o+CP.off:o-CP.off);
+      if(el.hasAttribute('data-cta-price')){var sx=document.createElement('s');sx.style.cssText='opacity:.65;font-weight:500';sx.textContent=o;el.insertBefore(document.createTextNode(' '),el.firstChild);el.insertBefore(sx,el.firstChild);}
       el.dataset.fxcp=el.textContent;});}
   setInterval(paint,500);
   /* ---- popup ---- */
