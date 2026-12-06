@@ -1124,8 +1124,19 @@ html.fxcp-lock,html.fxcp-lock body{overflow:hidden!important}
   function claimed(){return st.c&&Date.now()-st.c<7*864e5;}
   function eligible(){if(claimed()||shown)return false;try{if(sessionStorage.getItem(SS))return false;}catch(e){}if(st.s&&Date.now()-st.s<CP.coolDays*864e5)return false;return !!page();}
   /* ---- tracking ---- */
+  /* ---- Mixpanel (live A/B dashboard): direct HTTP ingestion, no SDK, no server ---- */
+  var MPT='095d0d87c7264fe73ea47901e3001966';
+  if(!st.d){st.d='fx-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);save();}
+  function mp(name,x){if(!MPT)return;try{var p={token:MPT,distinct_id:st.d,time:Date.now(),$insert_id:Math.random().toString(36).slice(2)+Date.now().toString(36),ab_group:AB,page_type:page()||'thanks',path:location.pathname,store:'reshawear',$current_url:location.href,referrer:document.referrer||''};
+    try{var u=new URLSearchParams(location.search);['utm_source','utm_medium','utm_campaign','utm_content','ttclid','fbclid'].forEach(function(k){var v=u.get(k);if(v)p[k]=v;});}catch(e){}
+    if(x)for(var k in x)p[k]=x[k];
+    var body='data='+encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify([{event:name,properties:p}])))));
+    var url='https://api-js.mixpanel.com/track/?ip=1';
+    if(!(navigator.sendBeacon&&navigator.sendBeacon(url,new Blob([body],{type:'application/x-www-form-urlencoded'}))))fetch(url,{method:'POST',body:body,headers:{'Content-Type':'application/x-www-form-urlencoded'},keepalive:true}).catch(function(){});}catch(e){}}
   function trk(ev,x){var d={event:'fx_coupon_'+ev,coupon_code:CP.code,coupon_value:CP.off,ab_group:AB,popup_trigger:trig,page_type:page()};if(x)for(var k in x)d[k]=x[k];
     try{(window.dataLayer=window.dataLayer||[]).push(d);}catch(e){}
+    var mn={holdout:'Popup Would Show',shown:'Popup Shown',claim:'Coupon Claimed',applied:'Coupon Applied',dismiss:'Popup Dismissed',apply_fail:'Coupon Apply Fail',purchase:'Purchase'}[ev];
+    if(mn){var mx={trigger:trig};if(x)for(var q in x)mx[q]=x[q];mp(mn,mx);}
     var nm={assigned:'CouponTestAssigned',holdout:'CouponTestHoldout',shown:'CouponPopupShown',claim:'CouponClaimed',applied:'CouponApplied',dismiss:'CouponDismissed',apply_fail:'CouponApplyFail',purchase:'CouponTestPurchase'}[ev];
     var pp={coupon:CP.code,ab_group:AB,trigger:trig};if(x)for(var j in x)pp[j]=x[j];
     try{if(window.fbq&&nm)fbq('trackCustom',nm,pp);}catch(e){}
@@ -1221,6 +1232,12 @@ html.fxcp-lock,html.fxcp-lock body{overflow:hidden!important}
     trig='';trk('purchase',{exposed:st.x?1:0,claimed:claimed()?1:0});}
   function assign(){if(st.a||!page())return;st.a=Date.now();save();trk('assigned');}
   setTimeout(assign,1500);
+  /* page views (also on Next.js client navigation) + checkout reached */
+  var lastPath='',coSent={};
+  function pv(){var pt=page();if(!pt||location.pathname===lastPath)return;lastPath=location.pathname;mp('Page View',{});
+    if(pt==='checkout'&&!coSent[lastPath]){coSent[lastPath]=1;mp('Checkout Reached',{via:'checkout_page'});}
+    if(pt==='onepage'){var f=document.querySelector('.product_form_checkout');if(f&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(en){if(en[0].isIntersecting&&!coSent[location.pathname]){coSent[location.pathname]=1;mp('Checkout Reached',{via:'onepage_form'});io.disconnect();}},{threshold:.35});io.observe(f);}}}
+  setTimeout(pv,1200);setInterval(pv,1000);
   setInterval(function(){keep();thanksLog();assign();},2500);
   window.fxCoupon={show:function(){shown=false;try{sessionStorage.removeItem(SS);}catch(e){}var g=st.g;st={g:g};save();show('manual');},state:function(){return st;},group:function(){return AB;},apply:apply};
 })();
