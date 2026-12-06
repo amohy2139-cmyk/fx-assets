@@ -6,15 +6,18 @@
   try{st=JSON.parse(localStorage.getItem(LS)||'{}');}catch(e){}
   function save(){try{localStorage.setItem(LS,JSON.stringify(st));}catch(e){}}
   var t0=Date.now(),shown=false,armed=false,trig='';
+  /* A/B: A = control (no popup, we only log when it WOULD have shown), B = popup. Sticky per browser. ?fxab=A|B forces a group for QA */
+  var AB=(function(){var q=(location.search.match(/[?&]fxab=([AB])/)||[])[1];if(q){st.g=q;}if(st.g!=='A'&&st.g!=='B')st.g=Math.random()<.5?'A':'B';save();return st.g;})();
   function page(){var p=location.pathname;if(/^\/thanks|\/thank/i.test(p)||document.querySelector('.thanks_container'))return '';if(document.getElementById('checkout-form'))return 'checkout';if(/^\/products\//.test(p))return document.querySelector('.product_form_checkout')?'onepage':'product';return '';}
   function claimed(){return st.c&&Date.now()-st.c<7*864e5;}
   function eligible(){if(claimed()||shown)return false;try{if(sessionStorage.getItem(SS))return false;}catch(e){}if(st.s&&Date.now()-st.s<CP.coolDays*864e5)return false;return !!page();}
   /* ---- tracking ---- */
-  function trk(ev,x){var d={event:'fx_coupon_'+ev,coupon_code:CP.code,coupon_value:CP.off,popup_trigger:trig,page_type:page()};if(x)for(var k in x)d[k]=x[k];
+  function trk(ev,x){var d={event:'fx_coupon_'+ev,coupon_code:CP.code,coupon_value:CP.off,ab_group:AB,popup_trigger:trig,page_type:page()};if(x)for(var k in x)d[k]=x[k];
     try{(window.dataLayer=window.dataLayer||[]).push(d);}catch(e){}
-    var nm={shown:'CouponPopupShown',claim:'CouponClaimed',applied:'CouponApplied',dismiss:'CouponDismissed',apply_fail:'CouponApplyFail'}[ev];
-    try{if(window.fbq&&nm)fbq('trackCustom',nm,{coupon:CP.code,trigger:trig});}catch(e){}
-    try{if(window.ttq&&nm&&ev!=='dismiss')ttq.track(nm,{content_id:CP.code,description:trig});}catch(e){}
+    var nm={assigned:'CouponTestAssigned',holdout:'CouponTestHoldout',shown:'CouponPopupShown',claim:'CouponClaimed',applied:'CouponApplied',dismiss:'CouponDismissed',apply_fail:'CouponApplyFail',purchase:'CouponTestPurchase'}[ev];
+    var pp={coupon:CP.code,ab_group:AB,trigger:trig};if(x)for(var j in x)pp[j]=x[j];
+    try{if(window.fbq&&nm)fbq('trackCustom',nm,pp);}catch(e){}
+    try{if(window.ttq&&nm&&/^(assigned|holdout|shown|claim|purchase)$/.test(ev))ttq.track(nm,{content_id:CP.code+'_'+AB,content_type:'product',description:AB+'|'+trig});}catch(e){}
   }
   /* ---- EO internals: coupon store + API client (ids change between EO builds, so find them by shape) ---- */
   var REQ=null,MG=null,MA=null;
@@ -52,7 +55,8 @@
     if(!has)apply();else if(sub&&s.discount!==Math.min(CP.off,sub))apply(null,true);else badge();}
   /* ---- popup ---- */
   function show(why){
-    if(!eligible())return;var pr=price()||0;shown=true;trig=why;st.s=Date.now();save();try{sessionStorage.setItem(SS,'1');}catch(e){}
+    if(!eligible())return;var pr=price()||0;shown=true;trig=why;st.s=Date.now();st.x=1;save();try{sessionStorage.setItem(SS,'1');}catch(e){}
+    if(AB==='A'){trk('holdout');return;}
     var nw=pr?pr-CP.off:0,ov=document.createElement('div');ov.className='fxcp';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','خصم '+CP.off+' جنيه');
     ov.innerHTML='<div class="fxcp-s"><button type="button" class="fxcp-x" aria-label="اقفل">×</button>'+
       '<div class="fxcp-k">استنى ثانية</div><div class="fxcp-h">متمشيش وسايب '+CP.off+' جنيه على الأرض</div>'+
@@ -100,7 +104,11 @@
   /* 5) timer fallback, never while typing in the form */
   setTimeout(function(){if(shown)return;if(typing()||!page())tickRetry();else tryShow('timer');},CP.timer);
   function tickRetry(){var iv=setInterval(function(){if(shown){clearInterval(iv);return;}if(!typing()&&page()){clearInterval(iv);tryShow('timer');}},5000);}
-  /* keep applied coupon on form pages */
-  setInterval(keep,2500);
-  window.fxCoupon={show:function(){shown=false;try{sessionStorage.removeItem(SS);}catch(e){}st={};save();show('manual');},state:function(){return st;},apply:apply};
+  /* keep applied coupon on form pages + log purchases per A/B group on the thank-you page */
+  function thanksLog(){var c=document.querySelector('.thanks_container');if(!c)return;var k='fxCpnP'+location.pathname+location.search;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}
+    trig='';trk('purchase',{exposed:st.x?1:0,claimed:claimed()?1:0});}
+  function assign(){if(st.a||!page())return;st.a=Date.now();save();trk('assigned');}
+  setTimeout(assign,1500);
+  setInterval(function(){keep();thanksLog();assign();},2500);
+  window.fxCoupon={show:function(){shown=false;try{sessionStorage.removeItem(SS);}catch(e){}var g=st.g;st={g:g};save();show('manual');},state:function(){return st;},group:function(){return AB;},apply:apply};
 })();
