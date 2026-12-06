@@ -1236,9 +1236,9 @@ html.fxcp-lock,html.fxcp-lock body{overflow:hidden!important}
   var lastPath='',coSent={};
   function pv(){var pt=page();if(!pt||location.pathname===lastPath)return;lastPath=location.pathname;mp('Page View',{});
     if(pt==='checkout'&&!coSent[lastPath]){coSent[lastPath]=1;mp('Checkout Reached',{via:'checkout_page'});}
-    if(pt==='onepage'){var f=document.querySelector('.product_form_checkout');if(f&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(en){if(en[0].isIntersecting&&!coSent[location.pathname]){coSent[location.pathname]=1;mp('Checkout Reached',{via:'onepage_form'});io.disconnect();}},{threshold:.35});io.observe(f);}}}
+    if(pt==='onepage'){var f=document.querySelector('.product_form_checkout');if(f&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(en){if(en[0].isIntersecting&&!coSent[location.pathname]){coSent[location.pathname]=1;mp('Checkout Reached',{via:'onepage_form'});io.disconnect();}},{threshold:.01});io.observe(f);}}}
   setTimeout(pv,1200);setInterval(pv,1000);
   setInterval(function(){keep();thanksLog();assign();},2500);
-  window.fxCoupon={show:function(){shown=false;try{sessionStorage.removeItem(SS);}catch(e){}var g=st.g;st={g:g};save();show('manual');},state:function(){return st;},group:function(){return AB;},apply:apply};
+  window.fxCoupon={show:function(){shown=false;try{sessionStorage.removeItem(SS);}catch(e){}var g=st.g,d=st.d;st={g:g,d:d};save();show('manual');},state:function(){return st;},group:function(){return AB;},apply:apply};
 })();
 </script>
