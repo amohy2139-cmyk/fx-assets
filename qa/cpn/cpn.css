@@ -1,0 +1,30 @@
+/* ===== بوب أب كوبون الخروج (التذكرة الجلد) ===== */
+.fxcp{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:flex-end;justify-content:center;background:rgba(20,12,6,.62);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);opacity:0;transition:opacity .3s;direction:rtl;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif}
+.fxcp.on{opacity:1}
+.fxcp *{box-sizing:border-box}
+.fxcp-s{position:relative;width:100%;max-width:440px;background:#FBF6F0;color:#2B1D1A;border-radius:26px 26px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .45s cubic-bezier(.2,.9,.25,1.12);text-align:right}
+.fxcp.on .fxcp-s{transform:none}
+@media (min-width:700px){.fxcp{align-items:center}.fxcp-s{border-radius:26px;transform:translateY(30px) scale(.96)}}
+.fxcp-x{position:absolute;top:12px;left:12px;width:36px;height:36px;border-radius:50%;border:0;background:#EFE4D6;color:#5A4A44;font:400 22px/36px system-ui;cursor:pointer;padding:0}
+.fxcp-k{font:700 13px "IBM Plex Sans Arabic",sans-serif;color:#C8913A}
+.fxcp-h{font:800 24px/1.25 Alexandria,sans-serif;margin:4px 0 6px;color:#2B1D1A;padding-left:36px}
+.fxcp-p{font-size:14.5px;line-height:1.6;color:#5A4A44;margin:0 0 14px}
+.fxcp-tk{display:flex;border-radius:16px;overflow:hidden;margin-bottom:14px;filter:drop-shadow(0 10px 14px rgba(74,40,12,.25));cursor:pointer;user-select:none;-webkit-user-select:none}
+.fxcp-m{flex:1;background:linear-gradient(135deg,#8a4f1c,#5c3010);color:#fff;padding:14px 16px;position:relative}
+.fxcp-m small{display:block;font-size:12.5px;opacity:.88}
+.fxcp-m b{display:block;font:800 42px/1.05 Alexandria,sans-serif;color:#F2C786}
+.fxcp-c{display:none;width:max-content;margin-top:8px;font:800 17px/1 Alexandria,sans-serif;letter-spacing:2px;background:#FBF6F0;color:#5c3010;border-radius:8px;padding:6px 10px}
+.fxcp-st{width:100px;flex:none;background:#C8913A;color:#3b220a;display:flex;align-items:center;justify-content:center;text-align:center;font:800 15px/1.35 Alexandria,sans-serif;border-right:3px dashed #FBF6F0;transition:transform .6s cubic-bezier(.3,.6,.3,1),opacity .6s;transform-origin:left top}
+.fxcp.torn .fxcp-st{transform:translate(-30px,60px) rotate(-28deg);opacity:0}
+.fxcp.torn .fxcp-c{display:block;animation:fxcpPop .4s .3s both}
+@keyframes fxcpPop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.fxcp-ok{display:none;align-items:center;gap:8px;background:#E9F5EA;color:#1F6B33;border-radius:12px;padding:10px 12px;font:700 14px/1.4 Alexandria,sans-serif;margin-bottom:12px}
+.fxcp.done .fxcp-ok{display:flex}
+.fxcp.done .fxcp-n{display:none}
+.fxcp-b{display:block;width:100%;min-height:56px;border:0;border-radius:16px;background:#7A4416;color:#fff;font:700 17px Alexandria,sans-serif;cursor:pointer;box-shadow:0 14px 26px -14px rgba(122,68,22,.9);animation:fxcpPulse 2.2s 1.2s infinite}
+@keyframes fxcpPulse{0%,100%{transform:none}50%{transform:scale(1.025)}}
+.fxcp-n{display:block;margin:10px auto 0;background:none;border:0;color:#8F7F77;font:500 13.5px "IBM Plex Sans Arabic",sans-serif;text-decoration:underline;cursor:pointer;min-height:36px}
+.fxcp button:focus-visible{outline:3px solid #C8913A;outline-offset:2px}
+.fxcp-badge{display:flex;align-items:center;gap:8px;background:#E9F5EA;color:#1F6B33;border:1px solid #BFE0C6;border-radius:14px;padding:10px 12px;margin:0 0 12px;font:700 14px/1.4 Alexandria,sans-serif;direction:rtl}
+html.fxcp-lock,html.fxcp-lock body{overflow:hidden!important}
+@media (prefers-reduced-motion:reduce){.fxcp,.fxcp-s,.fxcp-st{transition:none}.fxcp-b,.fxcp.torn .fxcp-c{animation:none}}
