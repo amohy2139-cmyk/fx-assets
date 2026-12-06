@@ -976,6 +976,7 @@ html.fx-home main{min-height:60vh}
   }
   function scan(){
     if(STRIDE&&isHome())homePage();
+    if(STRIDE)swNav();
     onePage();
     checkout();
     thanks();
@@ -1004,7 +1005,18 @@ html.fx-home main{min-height:60vh}
     mn.insertBefore(w,mn.firstChild);
     var hr=w.querySelector('.fxh-hero');hr.addEventListener('click',function(e){e.preventDefault();var t=document.getElementById('fxh-list');if(t)t.scrollIntoView({behavior:'smooth',block:'start'});});
   }
-  (function(){if(!STRIDE)return;var go=function(){setTimeout(function(){fxhOk=true;homePage();},400);};if(document.readyState==='complete')go();else window.addEventListener('load',go);})();
+  (function(){if(!STRIDE)return;var go=function(){setTimeout(function(){fxhOk=true;homePage();swNav();},400);};if(document.readyState==='complete')go();else window.addEventListener('load',go);})();
+  function swNav(){
+    if(!STRIDE||!fxhOk)return;
+    [].forEach.call(document.querySelectorAll('a[href="/pages/shipping-policy"]'),function(ref){
+      var box=ref.parentNode;while(box&&box.querySelectorAll('a[href^="/pages/"]').length<2&&box!==document.body)box=box.parentNode;
+      if(!box||box===document.body||box.dataset.fxnav)return;box.dataset.fxnav='1';
+      var item=ref;while(item.parentNode!==box)item=item.parentNode;
+      [['/','الرئيسية'],['/products/leather-toe-slipper','شبشب صباع جلد'],['/products/leather-slipper-men','شبشب جلد بنعل بروتان']].reverse().forEach(function(l){
+        var c=item.cloneNode(true),a=c.tagName==='A'?c:c.querySelector('a');if(!a)return;a.setAttribute('href',l[0]);a.textContent=l[1];c.classList&&c.classList.add('fx-navx');box.insertBefore(c,box.firstChild);
+      });
+    });
+  }
   function homeRedirect(){ if(STRIDE){homePage();return;} if(isHome()){ location.replace(HOME_TO+location.search); } }
   homeRedirect();
   ['pushState','replaceState'].forEach(function(m){var o=history[m];history[m]=function(){var r=o.apply(this,arguments);setTimeout(homeRedirect,0);return r;};});
@@ -1019,6 +1031,7 @@ html.fx-home main{min-height:60vh}
   function onLogo(e){
     var a=e.target&&e.target.closest&&e.target.closest('a[href="/"],a[href="'+location.origin+'/"]');
     if(!a)return;
+    if(/stridewear|resha-?wear/i.test(location.hostname))return; /* متجر الرجالي عنده هوم بيدج: اللوجو يروح لها */
     var onProd=/^\/products\//.test(location.pathname)&&document.querySelector('.fx');
     var target=null;
     if(!onProd){

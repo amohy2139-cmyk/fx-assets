@@ -56,7 +56,7 @@ EO allows custom **header code** in Dashboard → Settings → header code, plus
    - Why v2: jsDelivr `@main` edges served stale and mixed versions for hours, and the purge API throttles. Pinning by sha fixes it.
 
 Main modules inside `header.html`:
-- **Host awareness:** `STRIDE=/stridewear|resha-?wear/i.test(location.hostname)` (any new domain for the men's store MUST be added to this regex in all 3 places: STRIDE, prodKey, aud) → adds `html.fx-sw` (leather checkout theme). It also hides demo `/collections/` nav, footer categories and mobile-menu categories, and sets `HOME_TO`.
+- **Host awareness:** `STRIDE=/stridewear|resha-?wear/i.test(location.hostname)` (any new domain for the men's store MUST be added to this regex in all 4 places: STRIDE, prodKey, aud, the onLogo handler) → adds `html.fx-sw` (leather checkout theme). It also hides demo `/collections/` nav, footer categories and mobile-menu categories, and sets `HOME_TO`.
 - **BS buy box (premium):**
   - `BS` config: colors `[name, hex, swatch, rail, studio]`, sizes, kg ranges, pieces/offers, prices p1/o1/p2/o2.
   - Syncs the custom picker to EO's hidden native variation buttons (`.image_variation`, `.radio_container`) and clicks EO's `.checkout_btn`.
@@ -87,6 +87,10 @@ Main modules inside `header.html`:
   - The one-page slipper is intentionally not listed.
   - To add a product to the store home, add it to `FXH`.
   - bejama still redirects home → bundle.
+- **Men's store navigation:**
+  - The logo goes to `/`. The old "logo scrolls to top on landing" handler is skipped on the men's store; it still applies on bejama.
+  - `swNav()` prepends الرئيسية + the 2 product links (`.fx-navx`) to the desktop nav, the mobile menu and the footer pages list.
+- **sitemap.xml:** EO returns "make sure the sitemap plugin is active". Ahmed has to enable the sitemap plugin in the EO dashboard.
 - **onePage():** only on pages with `.product_form_checkout` and no `.fx`.
   - Hides EO's top `.checkout_btn`.
   - Adds a marquee offer bar `.fx1p-bar` with countdown, savings chips, a black offer box above the form, a 2-line pulsing CTA, and a sticky CTA `.fx1p-st` that hides when the form is on screen.
