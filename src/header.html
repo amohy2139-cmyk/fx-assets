@@ -1118,12 +1118,12 @@ html.fxcp-lock,html.fxcp-lock body{overflow:hidden!important}
   var LS='fxCpn',SS='fxCpnS',st={};
   try{st=JSON.parse(localStorage.getItem(LS)||'{}');}catch(e){}
   function save(){try{localStorage.setItem(LS,JSON.stringify(st));}catch(e){}}
-  var t0=Date.now(),shown=false,armed=false,trig='';
+  var t0=Date.now(),shown=false,armed=false,trig='',ordering=false;/* never interrupt someone who is already ordering */
   /* A/B: A = control (no popup, we only log when it WOULD have shown), B = popup. Sticky per browser. ?fxab=A|B forces a group for QA */
   var AB=(function(){var q=(location.search.match(/[?&]fxab=([AB])/)||[])[1];if(q){st.g=q;}if(st.g!=='A'&&st.g!=='B')st.g=Math.random()<.5?'A':'B';save();return st.g;})();
   function page(){var p=location.pathname;if(/^\/thanks|\/thank/i.test(p)||document.querySelector('.thanks_container'))return '';if(document.getElementById('checkout-form'))return 'checkout';if(/^\/products\//.test(p))return document.querySelector('.product_form_checkout')?'onepage':'product';return '';}
   function claimed(){return st.c&&Date.now()-st.c<7*864e5;}
-  function eligible(){if(claimed()||shown)return false;try{if(sessionStorage.getItem(SS))return false;}catch(e){}if(st.s&&Date.now()-st.s<CP.coolDays*864e5)return false;return !!page();}
+  function eligible(){if(claimed()||shown)return false;try{if(sessionStorage.getItem(SS))return false;}catch(e){}if(st.s&&Date.now()-st.s<CP.coolDays*864e5)return false;if(ordering)return false;var pt=page();return pt==='product'||pt==='onepage';}
   /* ---- tracking ---- */
   /* ---- Mixpanel (live A/B dashboard): direct HTTP ingestion, no SDK, no server ---- */
   var MPT='095d0d87c7264fe73ea47901e3001966';
@@ -1220,8 +1220,9 @@ html.fxcp-lock,html.fxcp-lock body{overflow:hidden!important}
     ov.querySelector('.fxcp-tk').addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();claim();}});
     ov.querySelector('.fxcp-x').addEventListener('click',function(){close(ov.classList.contains('done')?'':'x');if(ov.classList.contains('done'))go();});
     ov.querySelector('.fxcp-n').addEventListener('click',function(){close(ov.classList.contains('done')?'':'no');});
-    ov.addEventListener('click',function(e){if(e.target===ov)close(ov.classList.contains('done')?'':'backdrop');});
+    var shownAt=Date.now();ov.addEventListener('click',function(e){if(e.target===ov&&Date.now()-shownAt>2000)close(ov.classList.contains('done')?'':'backdrop');});
   }
+  document.addEventListener('focusin',function(e){if(e.target&&e.target.closest&&e.target.closest('.product_form_checkout,#checkout-form'))ordering=true;},true);
   function typing(){var a=document.activeElement;return a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);}
   function tryShow(why){if(Date.now()-t0<CP.minStay&&why!=='timer')return;show(why);}
   /* ---- triggers ---- */
@@ -1266,7 +1267,7 @@ html.fxcp-lock,html.fxcp-lock body{overflow:hidden!important}
       else if(t.closest('.fx [data-sizes] button')||(e.isTrusted&&t.closest('.p_details_container .button_variation')))once('size','Size Selected');
       else if(t.closest('.fx [data-order],.fx-sticky a,.product_form_checkout .form_checkout_btn,.product_form_checkout button[type=submit],.fx1p-st button')){
         var miss=document.querySelector('.fx')&&!document.querySelector('.fx [data-sizes] [aria-checked="true"]');
-        mp('Order Click',{size_missing:miss?1:0,where:t.closest('.fx-sticky,.fx1p-st')?'sticky':'main'});}
+        if(!miss)ordering=true;mp('Order Click',{size_missing:miss?1:0,where:t.closest('.fx-sticky,.fx1p-st')?'sticky':'main'});}
     },true);
   })();
   setInterval(function(){keep();thanksLog();assign();},2500);
