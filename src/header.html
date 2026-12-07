@@ -1254,6 +1254,20 @@ html.fxcp-lock,html.fxcp-lock body{overflow:hidden!important}
     if(pt==='checkout'&&!coSent[lastPath]){coSent[lastPath]=1;mp('Checkout Reached',{via:'checkout_page'});}
     if(pt==='onepage'){var f=document.querySelector('.product_form_checkout');if(f&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(en){if(en[0].isIntersecting&&!coSent[location.pathname]){coSent[location.pathname]=1;mp('Checkout Reached',{via:'onepage_form'});io.disconnect();}},{threshold:.01});io.observe(f);}}}
   setTimeout(pv,1200);setInterval(pv,1000);
+  /* micro-funnel (Mixpanel only): where do product-page visitors drop before ordering? */
+  (function(){var sent={};function once(k,n,x){if(sent[k])return;sent[k]=1;mp(n,x||{});}
+    function isProd(){var pt=page();return pt==='product'||pt==='onepage';}
+    [10,30,60].forEach(function(t){setTimeout(function(){if(isProd()&&document.visibilityState==='visible')once('t'+t,'Time On Page',{seconds:t});},t*1000);});
+    addEventListener('scroll',function(){if(!isProd())return;var h=document.documentElement.scrollHeight-innerHeight;if(h<=0)return;var r=scrollY/h;
+      if(r>=.25)once('s25','Scroll Depth',{depth:25});if(r>=.5)once('s50','Scroll Depth',{depth:50});if(r>=.9)once('s90','Scroll Depth',{depth:90});},{passive:true});
+    document.addEventListener('click',function(e){if(!isProd())return;var t=e.target;if(!t||!t.closest)return;
+      if(t.closest('.fx [data-colors] button,.p_details_container .image_variation'))once('col','Color Selected');
+      else if(t.closest('.fx [data-sizes] button,.p_details_container .button_variation'))once('size','Size Selected');
+      else if(t.closest('.fx [data-order],.fx-sticky a,.product_form_checkout .form_checkout_btn,.product_form_checkout button[type=submit],.fx1p-st button')){
+        var miss=document.querySelector('.fx')&&!document.querySelector('.fx [data-sizes] [aria-checked="true"]');
+        mp('Order Click',{size_missing:miss?1:0,where:t.closest('.fx-sticky,.fx1p-st')?'sticky':'main'});}
+    },true);
+  })();
   setInterval(function(){keep();thanksLog();assign();},2500);
   window.fxCoupon={show:function(){shown=false;try{sessionStorage.removeItem(SS);}catch(e){}var g=st.g,d=st.d;st={g:g,d:d};save();show('manual');},state:function(){return st;},group:function(){return AB;},apply:apply};
 })();
