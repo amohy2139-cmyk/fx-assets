@@ -1261,8 +1261,9 @@ html.fxcp-lock,html.fxcp-lock body{overflow:hidden!important}
     addEventListener('scroll',function(){if(!isProd())return;var h=document.documentElement.scrollHeight-innerHeight;if(h<=0)return;var r=scrollY/h;
       if(r>=.25)once('s25','Scroll Depth',{depth:25});if(r>=.5)once('s50','Scroll Depth',{depth:50});if(r>=.9)once('s90','Scroll Depth',{depth:90});},{passive:true});
     document.addEventListener('click',function(e){if(!isProd())return;var t=e.target;if(!t||!t.closest)return;
-      if(t.closest('.fx [data-colors] button,.p_details_container .image_variation'))once('col','Color Selected');
-      else if(t.closest('.fx [data-sizes] button,.p_details_container .button_variation'))once('size','Size Selected');
+      /* EO's native variation buttons are also clicked by our own sync code: count them only for real taps */
+      if(t.closest('.fx [data-colors] button')||(e.isTrusted&&t.closest('.p_details_container .image_variation')))once('col','Color Selected');
+      else if(t.closest('.fx [data-sizes] button')||(e.isTrusted&&t.closest('.p_details_container .button_variation')))once('size','Size Selected');
       else if(t.closest('.fx [data-order],.fx-sticky a,.product_form_checkout .form_checkout_btn,.product_form_checkout button[type=submit],.fx1p-st button')){
         var miss=document.querySelector('.fx')&&!document.querySelector('.fx [data-sizes] [aria-checked="true"]');
         mp('Order Click',{size_missing:miss?1:0,where:t.closest('.fx-sticky,.fx1p-st')?'sticky':'main'});}
