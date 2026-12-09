@@ -125,7 +125,7 @@ const EV = {
     ctx.save(); ctx.globalAlpha = a;
     const u1 = pop(t, t0, 0.32); ctx.save(); ctx.translate(W / 2, 520); ctx.scale(u1, u1); pill(o.a, 0, 0, { size: 58, bg: C.white, fg: C.ink }); ctx.restore();
     const u2 = pop(t, o.tb, 0.32);
-    if (u2 > 0) { ctx.save(); ctx.translate(W / 2, 700); ctx.scale(u2, u2); pill(o.b, 0, 0, { size: o.b.length > 18 ? 56 : 66, bg: C.red, fg: '#fff', ico: 'loop' }); ctx.restore(); }
+    if (u2 > 0) { ctx.save(); ctx.translate(W / 2, 700); ctx.scale(u2, u2); pill(o.b, 0, 0, { size: o.b.length > 18 ? 56 : 66, bg: o.good ? C.leather : C.red, fg: '#fff', ico: o.good ? 'check' : 'loop' }); ctx.restore(); }
     ctx.restore();
   },
 
