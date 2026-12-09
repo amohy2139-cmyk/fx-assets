@@ -1114,6 +1114,7 @@ html.fxcp-lock,html.fxcp-lock body{overflow:hidden!important}
 /* ===== بوب أب كوبون الخروج: exit-intent + تايمر، بيطبق الكوبون أوتوماتيك على فورم إيزي أوردر ===== */
 (function(){
   var CP={code:'A50',off:50,timer:40000,minStay:6000,coolDays:3,host:/stridewear|resha-?wear/i};
+  var OFF=true;/* 2026-12-09: popup + A/B stopped (Ahmed). No popup, no coupon auto-apply, no discounted prices. Mixpanel funnel tracking stays */
   if(!CP.host.test(location.hostname))return;
   var LS='fxCpn',SS='fxCpnS',st={};
   try{st=JSON.parse(localStorage.getItem(LS)||'{}');}catch(e){}
@@ -1123,7 +1124,7 @@ html.fxcp-lock,html.fxcp-lock body{overflow:hidden!important}
   var AB=(function(){var q=(location.search.match(/[?&]fxab=([AB])/)||[])[1];if(q){st.g=q;}if(st.g!=='A'&&st.g!=='B')st.g=Math.random()<.5?'A':'B';save();return st.g;})();
   function page(){var p=location.pathname;if(/^\/thanks|\/thank/i.test(p)||document.querySelector('.thanks_container'))return '';if(document.getElementById('checkout-form'))return 'checkout';if(/^\/products\//.test(p))return document.querySelector('.product_form_checkout')?'onepage':'product';return '';}
   function claimed(){return st.c&&Date.now()-st.c<7*864e5;}
-  function eligible(){if(claimed()||shown)return false;try{if(sessionStorage.getItem(SS))return false;}catch(e){}if(st.s&&Date.now()-st.s<CP.coolDays*864e5)return false;if(ordering)return false;var pt=page();return pt==='product'||pt==='onepage';}
+  function eligible(){if(OFF)return false;if(claimed()||shown)return false;try{if(sessionStorage.getItem(SS))return false;}catch(e){}if(st.s&&Date.now()-st.s<CP.coolDays*864e5)return false;if(ordering)return false;var pt=page();return pt==='product'||pt==='onepage';}
   /* ---- tracking ---- */
   /* ---- Mixpanel (live A/B dashboard): direct HTTP ingestion, no SDK, no server ---- */
   var MPT='095d0d87c7264fe73ea47901e3001966';
@@ -1174,11 +1175,11 @@ html.fxcp-lock,html.fxcp-lock body{overflow:hidden!important}
     var anchor=f.querySelector('.checkout_button')||f.querySelector('button[type=submit]');
     if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(b,anchor);else f.appendChild(b);}
   /* keep the code applied: EO can reset the coupon store when the form re-renders */
-  function keep(){if(!claimed())return;var pt=page();if(pt!=='checkout'&&pt!=='onepage')return;var G=store();if(!G)return;
+  function keep(){if(OFF)return;if(!claimed())return;var pt=page();if(pt!=='checkout'&&pt!=='onepage')return;var G=store();if(!G)return;
     var s=G.getState(),has=s.codes.some(function(c){return c.toLowerCase()===CP.code.toLowerCase();}),sub=total();
     if(!has)apply();else if(sub&&s.discount!==Math.min(CP.off,sub))apply(null,true);else badge();}
   /* after claiming: show the discounted price on the landing's own buttons (EO re-renders them, so re-paint) */
-  function paint(){if(!claimed()||AB!=='B')return;document.documentElement.classList.add('fxcp-on');
+  function paint(){if(OFF)return;if(!claimed()||AB!=='B')return;document.documentElement.classList.add('fxcp-on');
     [].forEach.call(document.querySelectorAll('.fx [data-cta-price],.fx-sticky .now,.fx1p-st .m,.fx .price b,.fx .price .save,.fx1p-save .a,.fxco .pr b,.fxco .pr .sv'),function(el){if(el.dataset.fxcp===el.textContent)return;
       if(el.closest('.fxco')&&!document.querySelector('[data-invoice="invoice-order-discount"]'))return;/* checkout card: only once EO really shows the discount */
       var tn=[].filter.call(el.childNodes,function(n){return n.nodeType===3&&/[\d٠-٩]/.test(n.nodeValue);})[0];if(!tn)return;
