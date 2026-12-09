@@ -1,0 +1,23 @@
+@font-face{font-family:A;src:url(../slipper/Alexandria-900.ttf);font-weight:900}
+@font-face{font-family:A;src:url(../slipper/Alexandria-800.ttf);font-weight:800}
+@font-face{font-family:A;src:url(../slipper/Alexandria-700.ttf);font-weight:700}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden}
+body{font-family:A,sans-serif;direction:rtl;position:relative;color:#fff;background:#1C1917}
+.bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,12,11,.85) 0,rgba(14,12,11,.55) 26%,rgba(14,12,11,0) 42%,rgba(14,12,11,0) 58%,rgba(14,12,11,.75) 72%,rgba(14,12,11,.92) 100%)}
+.c{text-align:center}
+.top{position:absolute;top:250px;width:100%}
+.bot{position:absolute;bottom:290px;width:100%}
+.h{white-space:nowrap;font-weight:900;font-size:100px;line-height:1.22;text-shadow:0 6px 30px rgba(0,0,0,.55)}
+.h span{color:#E3B66A}
+.badge{display:inline-block;background:#0E0B0A;color:#E3B66A;font-weight:800;font-size:40px;padding:14px 34px;border-radius:999px;margin-bottom:26px;border:2px solid rgba(227,182,106,.45)}
+.card{display:inline-block;background:#FAF8F5;border-radius:44px;padding:26px 56px 30px;box-shadow:0 30px 60px -25px rgba(0,0,0,.7);color:#1C1917}
+.price{display:inline-flex;align-items:baseline;gap:22px}
+.price b{font-weight:900;font-size:150px;line-height:1;color:#7A4416}
+.price b small{font-size:56px;margin-right:10px;color:#1C1917}
+.price s{font-weight:800;font-size:60px;color:#8A817C;text-decoration-thickness:6px;text-decoration-color:#E5484D}
+.ship{display:block;margin-top:8px;font-weight:800;font-size:40px;color:#1F7A53}
+.chips{margin-top:28px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap;padding:0 40px}
+.chip{background:rgba(250,248,245,.95);color:#1C1917;font-weight:800;font-size:38px;padding:14px 28px;border-radius:999px;display:inline-flex;gap:10px;align-items:center}
+.chip i{font-style:normal;color:#1F7A53}
+.red{display:inline-block;background:#E5484D;color:#fff;font-weight:900;font-size:64px;padding:16px 44px;border-radius:999px;margin-top:30px;box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
