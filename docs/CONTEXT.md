@@ -24,6 +24,7 @@ Shipping:
 | Lace halter bodysuit (sold as a gift, `data-aud="him"`) | bejama `/products/lace-halter-bodysuit` | 1 piece 499 / 2 pieces 800 | premium `.fx` + BS buy box |
 | Men's genuine-leather slipper, Vendoor 5139, SKU `VND-5139` | stridewear `/products/leather-slipper-men` (id `ea227eee-8725-4b24-ba63-73e60c547e58`); bejama copy `e7f91c14-…` | 900 instead of 1200, incl. shipping | premium `.fx` + BS buy box |
 | Same slipper, simple version (A/B test of CVR vs confirmation rate) | stridewear `/products/leather-slipper` | 900 instead of 1200 | **one-page**: EO native form inside the product page |
+| Men's handmade leather slipper, Turkish PU sole, 4 colors (أسود, بني, بيج, رمادي), sizes 41–45 | stridewear `/products/handmade-leather-slipper` (id `91b58226-55d3-4b3d-af6a-47f7ccd2d632`) | 600 instead of 850, free shipping | **one-page**; images `img/hm/*.webp`; files `landings/handmade-slipper/`; no SKU/stock tracking yet |
 | Men's leather toe-loop slipper ("برادا صابع"), Vendoor code 111, SKU `VND-111` | stridewear `/products/leather-toe-slipper` (id `c8bf574d-4145-4f96-908f-7865cdaf71fd`) | 900 instead of 1200, incl. shipping; campaign `win` | premium `.fx` + BS buy box (`toeCfg()`), separate checkout page |
 
 Toe slipper details:
@@ -92,6 +93,7 @@ Main modules inside `header.html`:
   - `swNav()` prepends الرئيسية + the 2 product links (`.fx-navx`) to the desktop nav, the mobile menu and the footer pages list.
 - **sitemap.xml:** EO returns "make sure the sitemap plugin is active". Ahmed has to enable the sitemap plugin in the EO dashboard.
 - **onePage():** only on pages with `.product_form_checkout` and no `.fx`.
+  - Per-slug config in `OPC` (price, old price, box title, color→image map); unknown slugs fall back to `leather-slipper`. The in-form CTA text comes from CSS var `--fx1p-cta`, set from `OPC`. Add a new one-page product = add an `OPC` entry.
   - Hides EO's top `.checkout_btn`.
   - Adds a marquee offer bar `.fx1p-bar` with countdown, savings chips, a black offer box above the form, a 2-line pulsing CTA, and a sticky CTA `.fx1p-st` that hides when the form is on screen.
   - Syncs the gallery (Swiper `el.swiper.slideTo`) to the chosen color via the `P1` map.
