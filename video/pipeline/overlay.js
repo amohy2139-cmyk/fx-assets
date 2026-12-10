@@ -138,17 +138,17 @@ const EV = {
     ctx.save(); ctx.translate(0, -h / 2); setArabic(ctx, { family: F, size: 44, weight: 800 }); const bw = ctx.measureText(o.badge || 'عرض لفترة محدودة').width + 80;
     ctx.fillStyle = '#0E0B0A'; rr(-bw / 2, -40, bw, 80, 40); ctx.fill(); ctx.fillStyle = C.gold; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(o.badge || 'عرض لفترة محدودة', 0, 3); ctx.restore();
     // big price (counts down 1200 -> 900)
-    const k = clamp01((t - t0 - 0.15) / 0.7), v = Math.round(lerp(1200, 900, easeOutCubic(k)));
+    const PN = P.price || 900, PO = P.old || 1200, k = clamp01((t - t0 - 0.15) / 0.7), v = Math.round(lerp(PO, PN, easeOutCubic(k)));
     setArabic(ctx, { family: F, size: 210, weight: 900 }); ctx.textBaseline = 'middle'; ctx.textAlign = 'center';
-    const nw = ctx.measureText('900').width; setArabic(ctx, { family: F, size: 64, weight: 800 }); const jw = ctx.measureText('جنيه').width, gap = 28, tot = nw + gap + jw;
+    const nw = ctx.measureText(String(PN)).width; setArabic(ctx, { family: F, size: 64, weight: 800 }); const jw = ctx.measureText('جنيه').width, gap = 28, tot = nw + gap + jw;
     setArabic(ctx, { family: F, size: 210, weight: 900 }); ctx.textBaseline = 'middle'; ctx.textAlign = 'center';
     ctx.fillStyle = C.leather; ctx.fillText(String(v), tot / 2 - nw / 2, -40);
     text('جنيه', -tot / 2 + jw / 2, -2, { size: 64, color: C.ink, sh: false });
     // old price struck
     const os = easeOutCubic((t - t0 - 0.9) / 0.3);
-    if (os > 0) { ctx.globalAlpha = a * os; text('بدل 1200 جنيه', 0, 105, { size: 52, weight: 700, color: '#8A817C', sh: false });
+    if (os > 0) { ctx.globalAlpha = a * os; text(`بدل ${PO} جنيه`, 0, 105, { size: 52, weight: 700, color: '#8A817C', sh: false });
  ctx.globalAlpha = a; }
-    if (os > 0) { setArabic(ctx, { family: F, size: 52, weight: 700 }); const full = ctx.measureText('بدل 1200 جنيه').width, jn = ctx.measureText(' جنيه').width, nw = ctx.measureText('1200').width;
+    if (os > 0) { setArabic(ctx, { family: F, size: 52, weight: 700 }); const full = ctx.measureText(`بدل ${PO} جنيه`).width, jn = ctx.measureText(' جنيه').width, nw = ctx.measureText(String(PO)).width;
       const x1 = -full / 2 + jn, x0 = x1 + nw; ctx.strokeStyle = C.red; ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x0 + 6, 110); ctx.lineTo(x0 + 6 - (nw + 12) * os, 100); ctx.stroke(); }
     const bu = pop(t, t0 + 1.2, 0.3);
     if (bu > 0) { ctx.save(); ctx.translate(0, 190); ctx.scale(bu, bu); pill(o.sub, 0, 0, { size: 46, bg: '#E3F4EC', fg: '#1F7A53', ico: 'truck' }); ctx.restore(); }
@@ -230,11 +230,11 @@ const EV = {
     ctx.restore();
   },
 
-  colors(t, [_, t0, t1]) {
+  colors(t, [_, t0, t1, o = {}]) {
     const a = win(t, t0, t1, 0.15, 0.15); if (a <= 0) return; ctx.save(); ctx.globalAlpha = a;
-    const lu = pop(t, t0, 0.3); ctx.save(); ctx.translate(W / 2, 470); ctx.scale(lu, lu); text('اختار لونك ومقاسك', 0, 0, { size: 80 }); ctx.restore();
-    const cols = [['أسود', '#151515'], ['بني', '#4A2C20'], ['هافان', '#B5622B'], ['رصاصي', '#6E7175'], ['بيج', '#D9CCB4']];
-    cols.forEach(([n, hx], i) => { const u = pop(t, t0 + 0.15 + i * 0.1, 0.3); if (u <= 0) return; const x = W / 2 + (2 - i) * 185;
+    const lu = pop(t, t0, 0.3); ctx.save(); ctx.translate(W / 2, 470); ctx.scale(lu, lu); text(o.title || 'اختار لونك ومقاسك', 0, 0, { size: 80 }); ctx.restore();
+    const cols = P.colors || [['أسود', '#151515'], ['بني', '#4A2C20'], ['هافان', '#B5622B'], ['رصاصي', '#6E7175'], ['بيج', '#D9CCB4']], m = (cols.length - 1) / 2;
+    cols.forEach(([n, hx], i) => { const u = pop(t, t0 + 0.15 + i * 0.1, 0.3); if (u <= 0) return; const x = W / 2 + (m - i) * 185;
       ctx.save(); ctx.translate(x, 680); ctx.scale(u, u); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(0, 0, 66, 0, 7); ctx.fill(); ctx.fillStyle = hx; ctx.beginPath(); ctx.arc(0, 0, 56, 0, 7); ctx.fill();
       text(n, 0, 110, { size: 40, weight: 700 }); ctx.restore(); });
     ['41', '42', '43', '44', '45'].forEach((s, i) => { const u = pop(t, t0 + 0.6 + i * 0.08, 0.3); if (u <= 0) return; const x = W / 2 + (2 - i) * 170;
@@ -248,8 +248,8 @@ const EV = {
     ctx.save(); ctx.globalAlpha = a;
     let u = pop(t, t0 + 0.05, 0.35); ctx.save(); ctx.translate(W / 2, 560); ctx.scale(u, u); text('اطلب دلوقتي', 0, 0, { size: 130, color: C.white }); ctx.restore();
     u = pop(t, t0 + 0.2, 0.35); ctx.save(); ctx.translate(W / 2, 735); ctx.scale(u, u);
-    setArabic(ctx, { family: F, size: 72, weight: 900 }); text('900 جنيه بدل 1200', 0, 0, { size: 72, color: C.gold }); ctx.restore();
-    u = pop(t, t0 + 0.3, 0.35); ctx.save(); ctx.translate(W / 2, 845); ctx.scale(u, u); text('شامل الشحن لحد باب البيت', 0, 0, { size: 48, weight: 600, color: '#EDE6DC' }); ctx.restore();
+    setArabic(ctx, { family: F, size: 72, weight: 900 }); text(`${P.price || 900} جنيه بدل ${P.old || 1200}`, 0, 0, { size: 72, color: C.gold }); ctx.restore();
+    u = pop(t, t0 + 0.3, 0.35); ctx.save(); ctx.translate(W / 2, 845); ctx.scale(u, u); text(P.shipLine || 'شامل الشحن لحد باب البيت', 0, 0, { size: 48, weight: 600, color: '#EDE6DC' }); ctx.restore();
     [['cash', 'الدفع عند الاستلام'], ['eye', 'عاين قبل ما تدفع']].forEach(([ic, s], i) => { const v = pop(t, t0 + 0.45 + i * 0.12, 0.3); if (v <= 0) return;
       ctx.save(); ctx.translate(W / 2 + (i ? -230 : 230), 990); ctx.scale(v, v); pill(s, 0, 0, { size: 38, bg: 'rgba(250,248,245,0.95)', fg: C.ink, ico: ic, icoColor: '#1F7A53' }); ctx.restore(); });
     const bu = pop(t, t0 + 0.7, 0.4); if (bu > 0) { const pulse = 1 + 0.04 * Math.sin((t - t0) * 7);
@@ -261,7 +261,8 @@ const EV = {
 
 export async function init(v) {
   P = await (await fetch(`/plan/v${v}.json`)).json();
-  await loadFont(F, '/assets/fonts/Alexandria.ttf', { weight: '100 900' });
+  try { await loadFont(F, '/assets/fonts/Alexandria.ttf', { weight: '100 900' }); }
+  catch { for (const sub of ['arabic', 'latin']) await loadFont(F, `/assets/fonts/alexandria-${sub}-wght-normal.woff2`, { weight: '100 900' }); }
   await document.fonts.ready;
   ctx = document.getElementById('c').getContext('2d');
 }
