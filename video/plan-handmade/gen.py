@@ -216,6 +216,28 @@ V[10] = dict(vo='in/s4.mp3', music='in/music/m_up.mp3', end=END, grade=CLEAN, sh
      ['price', s(35), e(43), dict(sub=SHIP)],
      ['end', s(47), END, {}]])
 
+
+# V11 = AI clips + approved V22 VO (Mawardy fix take; replaces V7 whose new VO misread "بستمية")
+s, e, END = mk('s1')
+V[11] = dict(vo='in/s1.mp3', music='in/music/m_up.mp3', end=END, grade=CLEAN, shots=[
+  [0, s(8), 'v', 'aiA', 0.0, 0.9],
+  [s(8), s(16), 'v', 'aiB', 0.0, 0.9],
+  [s(16), s(20), 'v', 'aiD', 0.0, 0.9],
+  [s(20), s(24), 'v', 'aiD', 1.6, 0.9],
+  [s(24), s(30), 'v', 'aiC', 0.0, 0.9],
+  [s(30), s(35), 'v', 'aiC', 2.4, 0.9],
+  [s(35), s(40), 'v', 'aiA', 2.5, 0.9],
+  [s(40), END, 'v', 'aiE', 0.0, 0.9]],
+ caps=[[s(30), e(34), 'الشحن علينا لحد باب البيت', 'علينا'],
+       [s(35), e(39), 'وتعاينه بإيدك قبل ما تدفع', 'قبل ما تدفع']],
+ ev=[['hook', 0, e(9), dict(lines=['شبشب جلد هاند ميد…', 'بـ 600 جنيه؟!'], gold=1)],
+     ['price', s(10), e(15), dict(sub=SHIP)],
+     ['stamp', s(16), e(19), dict(icon='shield', title='جلد طبيعي', sub='درجة أولى')],
+     ['stamp', s(20), e(23), dict(icon='stitch', title='خياطة إيد', sub='بخيوط مستوردة')],
+     ['stamp', s(24), e(29), dict(icon='layers', title='نعل بروتان تركي', sub='مش بيهبط مهما مشيت')],
+     ['deadline', s(40), e(43), dict(text='العرض لفترة محدودة')],
+     ['end', s(44), END, {}]])
+
 for k, v in V.items():
     d = dict(BASE); d.update(v)
     for sh in d['shots']:
