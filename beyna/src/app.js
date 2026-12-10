@@ -19,7 +19,11 @@
     lock:'<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
     phone:'<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/>',
     file:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 14h8M8 17h5"/>',
-    bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>'
+    bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+    chk:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    bag:'<path d="M6 8h12l-1 12H7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+    gift:'<rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v8h14v-8M12 8v13"/><path d="M12 8c-2-4-6-4-6-1.5S10 8 12 8zm0 0c2-4 6-4 6-1.5S14 8 12 8z"/>',
+    arr:'<path d="M15 6l-6 6 6 6"/>'
   };
   function sv(k){return '<svg viewBox="0 0 24 24" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">'+I[k]+'</svg>';}
   function faqHtml(list){return '<div class="bn-faq">'+list.map(function(q){return '<details><summary>'+esc(q[0])+'</summary><p>'+esc(q[1])+'</p></details>';}).join('')+'</div>';}
@@ -65,7 +69,7 @@
   function buyBtns(){
     var pd=D.querySelector('.p_details_container');if(!pd)return {};
     var bs=[].filter.call(pd.querySelectorAll('button'),function(b){return b.textContent.trim().length>3&&!b.closest('.cart-item-quantity-counter');});
-    var cart=null,buy=null;bs.forEach(function(b){if(/السلة/.test(b.textContent))cart=cart||b;else buy=buy||b;});
+    var cart=null,buy=null;bs.forEach(function(b){if(/سل[ةه]|cart/i.test(b.textContent))cart=cart||b;else buy=buy||b;});
     return {buy:buy,cart:cart};
   }
   function landing(k){
@@ -97,9 +101,17 @@
     if(btn.cart&&!btn.cart.classList.contains('bn-btn-cart'))btn.cart.classList.add('bn-btn-cart');
     var box=btn.buy&&btn.buy.parentNode;
     if(box&&!D.querySelector('.bn-pnote')){
-      var n=D.createElement('div');n.className='bn-pnote';n.innerHTML=sv('bolt')+'<div><b>منتج رقمي، مفيش شحن.</b> أول ما الدفع يتأكد، لينك التحميل يوصلكم على الواتساب والإيميل.</div>';
+      box.classList.add('bn-bbx');
+      var h1=D.querySelector('.p_details_container h1.product_name'),top=h1&&h1.closest('.relative.flex.flex-col');
+      if(top&&!D.querySelector('.bn-eyb')){var e=D.createElement('div');e.className='bn-eyb';e.innerHTML='<span class="t">'+esc(p.bundle?'الأوفر · 3 ألعاب':p.tag)+'</span><span>PDF تفاعلي</span>';top.insertBefore(e,top.firstChild);
+        var sp=D.getElementById('sale-price'),row=sp&&sp.parentNode;if(row&&p.old>p.price){var sv1=D.createElement('span');sv1.className='bn-save';sv1.textContent='وفّر '+money(p.old-p.price);row.appendChild(sv1);}
+        var ch=D.createElement('div');ch.className='bn-chips';ch.innerHTML=(p.bundle?BN.order.map(function(x){return '<span>'+esc(P[x].short)+'</span>';}):(p.stats||[]).slice(0,3).map(function(x){return '<span><b>'+esc(x[0])+'</b> '+esc(x[1])+'</span>';})).join('');top.appendChild(ch);
+        var bl=(p.benefits||[]).slice(0,3);if(bl.length){var ul=D.createElement('ul');ul.className='bn-bl';ul.innerHTML=bl.map(function(x){return '<li>'+sv('chk')+esc(x)+'</li>';}).join('');top.appendChild(ul);}}
+      var n=D.createElement('div');n.className='bn-pnote';n.innerHTML='<span>'+sv('bolt')+'<b>يوصلك فوراً</b><i>واتساب وإيميل</i></span><span>'+sv('lock')+'<b>دفع آمن</b><i>كارت أو محفظة</i></span><span>'+sv('phone')+'<b>موبايل وطباعة</b><i>من غير شحن</i></span>';
       box.parentNode.insertBefore(n,box.nextSibling);
-      if(!p.bundle){var u=D.createElement('a');u.className='bn-pup';u.href=url('fc')+'?bn=buy';u.innerHTML='<img src="'+img(P.fc.cover,1)+'" alt=""><div>خدوا التلات ألعاب بـ <b>'+money(P.fc.price)+'</b> بدل '+money(sum())+'</div><span class="ar">الباقة ←</span>';n.parentNode.insertBefore(u,n.nextSibling);}
+      if(!p.bundle){var sav=sum()-P.fc.price,u=D.createElement('a');u.className='bn-pup';u.href=url('fc')+'?bn=buy';
+        u.innerHTML='<div class="cv">'+BN.order.map(function(x){return '<img src="'+img(P[x].cover,1)+'" alt="">';}).join('')+'</div><div class="tx"><em>'+sv('gift')+'عرض الباقة · وفّروا '+money(sav)+'</em><b>التلات ألعاب بـ '+money(P.fc.price)+'</b><s>بدل '+money(sum())+'</s></div><span class="ar">'+sv('arr')+'</span>';
+        n.parentNode.insertBefore(u,n.nextSibling);}
     }
     var ph=D.querySelector('.ql-editor .bn[data-p]');
     if(!ph&&TEST){var q=D.querySelector('.ql-editor');if(q){q.innerHTML='<div class="bn" data-p="'+k+'"></div>';ph=q.firstChild;}}
