@@ -29,7 +29,7 @@ html.bn-on .bn-d,html.bn-on .product_name,html.bn-on h1,html.bn-on h2,html.bn-on
 @media (prefers-reduced-motion:reduce){.bn *,.bn-st{transition:none!important;animation:none!important}}
 
 /* ---------- الهيدر والفوتر ---------- */
-html.bn-on .default_header{background:var(--cream)!important;border-bottom:1px solid var(--line)}
+html.bn-on .default_header,html.bn-on .default_header_container,html.bn-on .default_header .bg-white,html.bn-on div.sticky:has(>.default_header),html.bn-on div.sticky:has(.default_header_container){background:var(--cream)!important;box-shadow:none!important}html.bn-on div.sticky:has(.default_header_container){border-bottom:1px solid var(--line)}html.bn-on .default_header{border-bottom:0}
 .bn-logo{font-family:var(--fd)!important;font-size:30px;font-weight:700;color:var(--burg);text-decoration:none;line-height:1;display:inline-flex;align-items:center;gap:8px}
 .bn-logo i{width:10px;height:10px;border-radius:50%;background:var(--gold);display:inline-block}
 html.bn-on footer{background:var(--ink)!important;color:var(--cream)!important}
