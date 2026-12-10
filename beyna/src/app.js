@@ -10,7 +10,8 @@
   function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function path(){return decodeURIComponent(location.pathname.replace(/\/+$/,''))||'/';}
   function keyOf(slug){for(var k in P)if(P[k].slug===slug)return k;return null;}
-  function curKey(){var m=path().match(/^\/products\/([^\/?#]+)/);return m?keyOf(m[1]):null;}
+  var TEST=window.BN_TEST&&P[window.BN_TEST]?window.BN_TEST:null; /* وضع التجربة: يشتغل على أي متجر من الكونسول بس، ومحدش غيرك بيشوفه */
+  function curKey(){var m=path().match(/^\/products\/([^\/?#]+)/);return m?(keyOf(m[1])||TEST):null;}
   function url(k){return '/products/'+P[k].slug;}
   function sum(){return BN.order.reduce(function(a,k){return a+P[k].price;},0);}
   var I={
@@ -101,6 +102,7 @@
       if(!p.bundle){var u=D.createElement('a');u.className='bn-pup';u.href=url('fc')+'?bn=buy';u.innerHTML='<img src="'+img(P.fc.cover,1)+'" alt=""><div>خدوا التلات ألعاب بـ <b>'+money(P.fc.price)+'</b> بدل '+money(sum())+'</div><span class="ar">الباقة ←</span>';n.parentNode.insertBefore(u,n.nextSibling);}
     }
     var ph=D.querySelector('.ql-editor .bn[data-p]');
+    if(!ph&&TEST){var q=D.querySelector('.ql-editor');if(q){q.innerHTML='<div class="bn" data-p="'+k+'"></div>';ph=q.firstChild;}}
     if(ph&&!ph.dataset.ok){ph.dataset.ok='1';var l=D.createElement('div');l.className='bnl th-'+p.theme;l.innerHTML=landing(k);ph.appendChild(l);var fb=ph.querySelector('.fb');if(fb)fb.style.display='none';
       [].forEach.call(l.querySelectorAll('[data-bn-buy]'),function(x){x.addEventListener('click',function(){var b=buyBtns().buy;if(b)b.click();});});}
     if(!D.querySelector('.bn-st')&&btn.buy){
@@ -114,7 +116,7 @@
 
   /* ================= السلة (الدرج) ================= */
   var swapping=false;
-  function cartItems(){return [].map.call(D.querySelectorAll('li.cart-item'),function(li){var t=(li.querySelector('h3')||{}).textContent||'',k=null;for(var x in P)if(t.indexOf(P[x].name)>-1||t.indexOf(P[x].short)>-1&&!P[x].bundle&&!/الباقة/.test(t))k=x;if(/الباقة/.test(t))k='fc';return {li:li,k:k};});}
+  function cartItems(){return [].map.call(D.querySelectorAll('li.cart-item'),function(li){var t=(li.querySelector('h3')||{}).textContent||'',k=null;for(var x in P)if(t.indexOf(P[x].name)>-1||t.indexOf(P[x].short)>-1&&!P[x].bundle&&!/الباقة/.test(t))k=x;if(/الباقة/.test(t))k='fc';if(!k&&TEST)k=TEST==='fc'?'n30':TEST;return {li:li,k:k};});}
   function cart(){
     var its=cartItems();if(!its.length)return;
     var ul=its[0].li.parentNode,wrap=ul.closest('.flow-root')||ul.parentNode;
