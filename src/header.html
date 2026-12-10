@@ -540,7 +540,7 @@ body:has(.product_form_checkout) div:has(>.checkout_btn){display:none!important}
 .product_form_checkout>p:first-of-type{font-size:0!important}
 .product_form_checkout>p:first-of-type::before{content:"اكتب بياناتك ونكلمك نأكد الأوردر";font:800 17px/1.4 Alexandria,sans-serif;color:#141110}
 .product_form_checkout .form_checkout_btn{font-size:0!important;flex-direction:column;gap:3px!important;min-height:62px;padding:10px 12px!important;line-height:1.2!important;border-radius:16px!important;box-shadow:0 14px 28px -14px rgba(122,68,22,.85)}
-.product_form_checkout .form_checkout_btn::before{content:"اطلب دلوقتي بـ 900 بدل 1200";font:800 17px/1.3 Alexandria,sans-serif;color:#fff}
+.product_form_checkout .form_checkout_btn::before{content:var(--fx1p-cta,"اطلب دلوقتي بـ 900 بدل 1200");font:800 17px/1.3 Alexandria,sans-serif;color:#fff}
 .product_form_checkout .form_checkout_btn::after{content:"شحن مجاني · الدفع عند الاستلام · لفترة محدودة";font:500 12px/1.3 "IBM Plex Sans Arabic",sans-serif;color:#F3E2C9}
 .product_form_checkout .form_checkout_btn>*{display:none}
 .fx1p-bar{padding:0!important;white-space:nowrap;overflow:hidden;direction:ltr!important;text-align:left!important}
@@ -988,6 +988,7 @@ html.fxcp-lock,html.fxcp-lock body{overflow:hidden!important}
     'handmade-leather-slipper':{p:600,o:850,t:'عرض <b>لفترة محدودة</b>',bar:'🔥 عرض <b>لفترة محدودة</b>',n:'الشبشب',img:{'أسود':'img/hm/black-studio','بني':'img/hm/brown-studio','بيج':'img/hm/beige-studio','رمادي':'img/hm/gray-studio'}}
   };
   function opc(){var m=location.pathname.match(/^\/products\/([^\/?#]+)/);return OPC[m&&decodeURIComponent(m[1])]||OPC['leather-slipper'];}
+  try{var k0=opc();document.documentElement.style.setProperty('--fx1p-cta','"اطلب دلوقتي بـ '+k0.p+' بدل '+k0.o+'"');}catch(e){}
   var p1Iv=null,p1Ok=false;
   (function(){var go=function(){setTimeout(function(){p1Ok=true;onePage();},900);};if(document.readyState==='complete')go();else window.addEventListener('load',go);})();
   function p1Time(c){if(!c)return '';var p=parts(Date.parse(c.end)-Date.now());return (p.d?p.d+' يوم  ':'')+pad(p.h)+':'+pad(p.m)+':'+pad(p.s);}
