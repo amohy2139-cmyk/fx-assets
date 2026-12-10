@@ -213,3 +213,5 @@ html.bn-co #checkout-form .checkout_button button,html.bn-co .form_checkout_btn{
 .bnty .tip a{color:var(--burg);font-weight:700}
 
 .bnl a,.bnh a,.bn-pup{text-decoration:none!important}
+@media (min-width:768px){html.bn-prod .sphinx_product_images_grid{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:10px!important}html.bn-prod .sphinx_product_images_grid>button{width:auto!important;height:auto!important;aspect-ratio:1/1;border:2px solid transparent;opacity:.75;transition:opacity .2s,border-color .2s}html.bn-prod .sphinx_product_images_grid>button:hover{opacity:1;border-color:var(--gold)}html.bn-prod .p_gallery_container .mt-4{margin-top:12px!important}}
+html.bn-on div.sticky:has(.default_header_container){z-index:60!important}html.bn-on .default_header{padding-top:10px!important;padding-bottom:10px!important}html.bn-on .default_header_container>div.mt-4:empty,html.bn-on .default_header_container>div.mt-4{margin-top:0!important}@media (min-width:1024px){html.bn-prod .p_details_container,html.bn-prod .p_gallery_container{top:100px!important}}
