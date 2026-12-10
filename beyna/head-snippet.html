@@ -1,0 +1,10 @@
+<!-- بينا: الصقه في داشبورد إيزي أوردرز ← الإعدادات ← كود الهيدر (header code) -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>(function(){var R='https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@',d=document;
+function go(v){var c=d.createElement('link');c.rel='stylesheet';c.href=R+v+'/bn.css';d.head.appendChild(c);var s=d.createElement('script');s.src=R+v+'/bn.js';s.defer=true;s.onerror=function(){if(v!=='main'){var s2=d.createElement('script');s2.src=R+'main/bn.js';d.head.appendChild(s2);}};d.head.appendChild(s);}
+var k='bnv',c=null;try{c=JSON.parse(localStorage.getItem(k)||'null');}catch(e){}
+if(c&&Date.now()-c.t<6e5){go(c.v);return;}
+var done=false,fin=function(v){if(done)return;done=true;go(v);};setTimeout(function(){fin(c?c.v:'main')},1200);
+fetch('https://api.github.com/repos/amohy2139-cmyk/fx-assets/commits/main',{headers:{Accept:'application/vnd.github.sha'}}).then(function(r){return r.ok?r.text():null}).then(function(s){s=s&&s.trim();if(s&&/^[0-9a-f]{40}$/.test(s)){try{localStorage.setItem(k,JSON.stringify({v:s,t:Date.now()}));}catch(e){}fin(s);}else fin(c?c.v:'main');}).catch(function(){fin(c?c.v:'main')});})();</script>

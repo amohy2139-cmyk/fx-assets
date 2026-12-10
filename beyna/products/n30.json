@@ -1,0 +1,34 @@
+{
+ "method": "POST",
+ "path": "products",
+ "payload": {
+  "name": "30 ليلة لتجديد الشغف",
+  "price": 299,
+  "sale_price": 199,
+  "slug": "30-nights",
+  "hidden": false,
+  "description": "<div class=\"bn\" data-p=\"n30\"><div class=\"fb\"><h2>كل ليلة حكاية جديدة بينكم لتجديد الشغف</h2><p>رحلة 30 ليلة بتبدأ بالخفيف وبتقرّبكم ليلة ورا ليلة. كل ليلة كارت جاهز: سؤال يقرّبكم، تحدي يضحّككم، تجربة تطلّعكم من الروتين، أو ظرف مقفول محدش فيكم عارف جواه إيه. مش محتاجين تخططوا لأي حاجة.</p><h3>هيوصلكم إيه؟</h3><ul><li>30 كارت: 9 أسئلة، 8 تحديات، 8 تجارب، و5 مفاجآت مقفولة</li><li>خريطة رحلة تفاعلية: تدوسوا على الليلة تروحوا لها على طول</li><li>5 وقفات بعد كل فصل تكتبوا فيها اللي حسيتوه</li><li>10 كوبونات حب وشهادة شغف في الآخر</li><li>ملف تفاعلي للموبايل + نسخة جاهزة للطباعة</li></ul><p><strong>تفاصيل الملف:</strong> PDF تفاعلي · 59 صفحة · بيشتغل على الموبايل والتابلت والكمبيوتر</p><p>منتج رقمي: لينك التحميل يوصلكم على الواتساب والإيميل بعد الدفع، ومفيش شحن.</p></div></div>",
+  "thumb": "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/bn/n30-01-cover.webp",
+  "images": [
+   "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/bn/n30-01-cover.webp",
+   "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/bn/n30-02-lifestyle.webp",
+   "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/bn/n30-03-map.webp",
+   "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/bn/n30-04-night-card.webp",
+   "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/bn/n30-05-envelopes.webp",
+   "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/bn/n30-06-coupons.webp",
+   "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/bn/n30-07-certificate.webp",
+   "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/bn/n30-08-lifestyle-2.webp"
+  ],
+  "track_stock": false,
+  "disable_orders_for_no_stock": false,
+  "is_free_shipping": true,
+  "buy_now_text": "اشتريها دلوقتي · توصلك فوراً",
+  "is_one_page_checkout": false,
+  "is_checkout_before_description": false,
+  "is_skip_cart": false,
+  "is_quantity_hidden": true,
+  "hide_related_products": true,
+  "is_header_hidden": false,
+  "sku": "BEYNA-N30"
+ }
+}

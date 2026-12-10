@@ -1,0 +1,35 @@
+{
+ "method": "POST",
+ "path": "products",
+ "payload": {
+  "name": "أتحداك يا زوجي",
+  "price": 249,
+  "sale_price": 149,
+  "slug": "atahadak",
+  "hidden": false,
+  "description": "<div class=\"bn\" data-p=\"ath\"><div class=\"fb\"><h2>تفتكري هتغلبي جوزك؟ 60 تحدي بالنقط</h2><p>منافسة ودّية بينكم بالنقط، والخسران عليه الدلع! غزل، ضحك، ذكريات، تمثيل من غير كلام، مفاجآت، وجرأة وصراحة. كل تحدي ليه نقط، وفي الآخر فيه بطل بياخد الشهادة والكوبونات.</p><h3>هيوصلكم إيه؟</h3><ul><li>60 كارت تحدي: 10 في كل فئة</li><li>3 مستويات: 5 و10 و15 نقطة</li><li>لوحة تحديات تفاعلية وعجلة التحدي</li><li>3 ظروف غامضة + «الضربة القاضية» لو اتعادلتوا</li><li>لوحة نتايج، 15 كوبون جايزة، وشهادة البطولة</li><li>ملف تفاعلي للموبايل + نسخة جاهزة للطباعة</li></ul><p><strong>تفاصيل الملف:</strong> PDF تفاعلي · 102 صفحة · بيشتغل على الموبايل والتابلت والكمبيوتر</p><p>منتج رقمي: لينك التحميل يوصلكم على الواتساب والإيميل بعد الدفع، ومفيش شحن.</p></div></div>",
+  "thumb": "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/bn/ath-01-cover.webp",
+  "images": [
+   "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/bn/ath-01-cover.webp",
+   "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/bn/ath-02-lifestyle.webp",
+   "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/bn/ath-03-dashboard.webp",
+   "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/bn/ath-04-challenge-card.webp",
+   "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/bn/ath-05-wheel.webp",
+   "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/bn/ath-06-scoreboard.webp",
+   "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/bn/ath-07-coupons.webp",
+   "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/bn/ath-08-certificate.webp",
+   "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/bn/ath-09-lifestyle-2.webp"
+  ],
+  "track_stock": false,
+  "disable_orders_for_no_stock": false,
+  "is_free_shipping": true,
+  "buy_now_text": "اشتريها دلوقتي · توصلك فوراً",
+  "is_one_page_checkout": false,
+  "is_checkout_before_description": false,
+  "is_skip_cart": false,
+  "is_quantity_hidden": true,
+  "hide_related_products": true,
+  "is_header_hidden": false,
+  "sku": "BEYNA-ATH"
+ }
+}

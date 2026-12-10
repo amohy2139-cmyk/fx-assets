@@ -1,0 +1,16 @@
+import { chromium } from '/tmp/shots/node_modules/playwright-core/index.mjs';
+import fs from 'fs';
+const css=fs.readFileSync('../../bn.css','utf8'), js=fs.readFileSync('../../bn.js','utf8');
+const W=+(process.argv[2]||390);
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
+const p=await b.newPage({viewport:{width:W,height:W<600?844:900},deviceScaleFactor:W<600?2:1});
+const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.route(/fx-assets@[^/]+\/fx\.|fx-store\.pages\.dev|api\.github\.com/,r=>r.abort());
+await p.route(/cdn\.jsdelivr\.net\/gh\/amohy2139-cmyk\/fx-assets@main\/img\/bn\/(.+)$/,r=>r.fulfill({path:'../../img/bn/'+r.request().url().split('/img/bn/')[1],contentType:'image/webp'}));
+await p.addInitScript(({css,js})=>{document.addEventListener('DOMContentLoaded',()=>{const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap';document.head.appendChild(l);const s=document.createElement('style');s.textContent=css;document.head.appendChild(s);const sc=document.createElement('script');sc.textContent=js;document.head.appendChild(sc);});},{css,js});
+await p.goto('https://stridewear.myeasyorders.com/',{waitUntil:'networkidle',timeout:90000});
+await p.waitForTimeout(3500);
+for(let y=0;y<6000;y+=700){await p.evaluate(y=>scrollTo(0,y),y);await p.waitForTimeout(150);} await p.evaluate(()=>scrollTo(0,0));await p.waitForTimeout(800);
+console.log('home',W,await p.evaluate(()=>!!document.querySelector('.bnh')),'errors:',errs.slice(0,3));
+await p.screenshot({path:`/tmp/eo/h-${W}.png`});await p.screenshot({path:`/tmp/eo/h-${W}-full.png`,fullPage:true});
+await b.close();

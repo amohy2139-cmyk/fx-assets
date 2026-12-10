@@ -1,0 +1,32 @@
+{
+ "method": "POST",
+ "path": "products",
+ "payload": {
+  "name": "الباقة الكاملة",
+  "price": 497,
+  "sale_price": 349,
+  "slug": "full-collection",
+  "hidden": false,
+  "description": "<div class=\"bn\" data-p=\"fc\"><div class=\"fb\"><h2>3 تجارب… لسنة كاملة بينكم الباقة الكاملة</h2><p>رحلة الـ30 ليلة، ومنافسة «أتحداك»، وسهرة آخر ليلة في السنة. كل الملفات التفاعلية ونسخ الطباعة في طلب واحد، وبسعر أقل من لو اشتريتوهم لوحدهم.</p><h3>هيوصلكم إيه؟</h3><ul><li>30 ليلة لتجديد الشغف — 30 ليلة · 5 فصول · 5 ظروف مختومة</li><li>أتحداك يا زوجي — 60 تحدي · 6 فئات · 3 مستويات</li><li>آخر ليلة في السنة 2026–2027 — 50 سؤال وتحدي · 5 جولات · كبسولة زمن</li></ul><p><strong>تفاصيل الملف:</strong> 3 ملفات PDF تفاعلية · بتشتغل على الموبايل والتابلت والكمبيوتر</p><p>منتج رقمي: لينك التحميل يوصلكم على الواتساب والإيميل بعد الدفع، ومفيش شحن.</p></div></div>",
+  "thumb": "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/bn/fc-01-bundle.webp",
+  "images": [
+   "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/bn/fc-01-bundle.webp",
+   "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/bn/fc-02-30-nights.webp",
+   "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/bn/fc-03-atahadak.webp",
+   "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/bn/fc-04-last-night.webp",
+   "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/bn/fc-05-lifestyle.webp",
+   "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/bn/fc-06-lifestyle-2.webp"
+  ],
+  "track_stock": false,
+  "disable_orders_for_no_stock": false,
+  "is_free_shipping": true,
+  "buy_now_text": "اشتريها دلوقتي · توصلك فوراً",
+  "is_one_page_checkout": false,
+  "is_checkout_before_description": false,
+  "is_skip_cart": false,
+  "is_quantity_hidden": true,
+  "hide_related_products": true,
+  "is_header_hidden": false,
+  "sku": "BEYNA-FC"
+ }
+}

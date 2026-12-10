@@ -1,0 +1,21 @@
+// QA على صفحة منتج حقيقية من إيزي أوردرز (stridewear) لحد ما beyna يتفعّل: بنحقن bn.css/bn.js ونربط slug مؤقت
+import { chromium } from '/tmp/shots/node_modules/playwright-core/index.mjs';
+import fs from 'fs';
+const css=fs.readFileSync('../../bn.css','utf8'), js=fs.readFileSync('../../bn.js','utf8');
+const KEY=process.argv[2]||'ath', W=+(process.argv[3]||390);
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
+const p=await b.newPage({viewport:{width:W,height:W<600?844:900},deviceScaleFactor:W<600?2:1});
+const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.route(/fx-assets@[^/]+\/fx\.|fx-store\.pages\.dev|api\.github\.com/,r=>r.abort());
+await p.route(/cdn\.jsdelivr\.net\/gh\/amohy2139-cmyk\/fx-assets@main\/img\/bn\/(.+)$/,r=>{const f='../../img/bn/'+r.request().url().split('/img/bn/')[1];r.fulfill({path:f,contentType:'image/webp'});});
+await p.addInitScript(({css,js,KEY})=>{document.addEventListener('DOMContentLoaded',()=>{const s=document.createElement('style');s.textContent=css;document.head.appendChild(s);
+  const fix='BN.products.'+KEY+'.slug="leather-toe-slipper";';
+  const sc=document.createElement('script');sc.textContent=js.replace('var BN_IMG','var __x;var BN_IMG').replace(/(\}\s*;\s*\(function\(\)\{if\(window\.__bn\))/, '};'+fix+'(function(){if(window.__bn)');document.head.appendChild(sc);});
+  const iv=setInterval(()=>{const q=document.querySelector('.ql-editor');if(q&&!q.querySelector('.bn')){q.innerHTML='<div class="bn" data-p="'+KEY+'"><div class="fb">fallback</div></div>';}},200);setTimeout(()=>clearInterval(iv),6000);},{css,js,KEY});
+await p.goto('https://stridewear.myeasyorders.com/products/leather-toe-slipper',{waitUntil:'networkidle',timeout:90000});
+await p.waitForTimeout(4000);
+const info=await p.evaluate(()=>({bnl:!!document.querySelector('.bnl'),buy:!!document.querySelector('.bn-btn-buy'),note:!!document.querySelector('.bn-pnote'),up:!!document.querySelector('.bn-pup'),cls:document.documentElement.className}));
+console.log(KEY,W,JSON.stringify(info),'errors:',errs.slice(0,3));
+await p.screenshot({path:`/tmp/eo/p-${KEY}-${W}.png`});
+await p.screenshot({path:`/tmp/eo/p-${KEY}-${W}-full.png`,fullPage:true});
+await b.close();

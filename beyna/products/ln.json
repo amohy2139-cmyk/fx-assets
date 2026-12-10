@@ -1,0 +1,35 @@
+{
+ "method": "POST",
+ "path": "products",
+ "payload": {
+  "name": "آخر ليلة في السنة 2026–2027",
+  "price": 249,
+  "sale_price": 149,
+  "slug": "last-night-2026",
+  "hidden": false,
+  "description": "<div class=\"bn\" data-p=\"ln\"><div class=\"fb\"><h2>قبل ما السنة الجديدة تبدأ… عيشوا آخر ليلة بشكل مختلف</h2><p>سهرة راس سنة جاهزة: تودّعوا 2026 بالذكريات والاعترافات الحلوة، تتنافسوا على لقب «بطل آخر ليلة»، وتكتبوا أمنياتكم لـ2027 في كبسولة زمن تفتحوها بعد سنة.</p><h3>هيوصلكم إيه؟</h3><ul><li>5 جولات × 10 كروت، منهم جولتين بالنقط</li><li>3 ظروف غامضة + «ضربة نص الليل» لو اتعادلتوا</li><li>كبسولة زمن تفتحوها 31 ديسمبر 2027</li><li>«12 شهر بينّا»: تجربة لكل شهر في 2027</li><li>12 كوبون للسنة الجديدة + لوحة أمنيات 2027</li><li>آخر رسالة في السنة + شهادة ذكرياتنا</li></ul><p><strong>تفاصيل الملف:</strong> PDF تفاعلي · 102 صفحة · بيشتغل على الموبايل والتابلت والكمبيوتر</p><p>منتج رقمي: لينك التحميل يوصلكم على الواتساب والإيميل بعد الدفع، ومفيش شحن.</p></div></div>",
+  "thumb": "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/bn/ln-01-cover.webp",
+  "images": [
+   "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/bn/ln-01-cover.webp",
+   "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/bn/ln-02-lifestyle.webp",
+   "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/bn/ln-03-menu.webp",
+   "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/bn/ln-04-question-card.webp",
+   "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/bn/ln-05-challenge-card.webp",
+   "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/bn/ln-06-time-capsule.webp",
+   "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/bn/ln-07-12-months.webp",
+   "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/bn/ln-08-coupons.webp",
+   "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/bn/ln-09-lifestyle-2.webp"
+  ],
+  "track_stock": false,
+  "disable_orders_for_no_stock": false,
+  "is_free_shipping": true,
+  "buy_now_text": "اشتريها دلوقتي · توصلك فوراً",
+  "is_one_page_checkout": false,
+  "is_checkout_before_description": false,
+  "is_skip_cart": false,
+  "is_quantity_hidden": true,
+  "hide_related_products": true,
+  "is_header_hidden": false,
+  "sku": "BEYNA-LN"
+ }
+}
