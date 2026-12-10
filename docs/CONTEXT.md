@@ -168,3 +168,11 @@ Notes:
 - Same for the toe slipper (code 111): export it in Vendoor or forward its orders manually.
 - The status-sync n8n workflow `ftATnJ7qAvKzIbCQ` covers bejama only.
 - The bejama slipper copy is still live (Ahmed undecided).
+
+## بينا (beyna): digital couples games store (Dec 2026)
+- Separate code from fx.*: source `beyna/src/{data.js,app.js,bn.css}` → `beyna/build.sh` → `bn.css` / `bn.js` at repo root. Head snippet: `beyna/head-snippet.html` (loads bn.* pinned by sha). Content (copy, prices, images) lives only in `beyna/src/data.js`; `beyna/gen-products.js` builds the EO payloads in `beyna/products/`.
+- Pages: home (`.bnh` inside `main`, EO home hidden), product landing rendered from `<div class="bn" data-p="KEY">` in the description (`.fb` = SEO fallback), cart-drawer bundle upsell (`.bn-cu`, swaps single games for `full-collection`), checkout header, thanks page. `?bn=buy` on a product URL auto-clicks buy.
+- Console test mode: set `window.BN_TEST='ath'` then load bn.css/bn.js on any EO page.
+- Currently live on **bejama** (paused store, used for testing): products created 2026-12-10 — `atahadak` (53d2e661-bbba-4699-a992-779e5bc92e91), `30-nights`, `last-night-2026`, `full-collection`. Prices are placeholders (199/149/149, bundle 349 instead of 497); keep `data.js` in sync with EO prices.
+- beyna store itself: n8n gateway `AoecGQM7zOLsVJr5` (credential "EasyOrders API - beyna"); API returned "Store not active or has over due" until the store is activated.
+- EO digital products: `is_digital:true` via API fails with "invalid digital type" — set the product as digital and upload the PDF from the dashboard. PDFs never go in this repo (it is public via jsDelivr).
