@@ -982,23 +982,29 @@ html.fxcp-lock,html.fxcp-lock body{overflow:hidden!important}
   }
 
   /* ===== لاند الصفحة الواحدة: شريط العرض + صور الألوان ===== */
-  var P1={'أسود':'1yaMdGloylu6osjf3RLMO38lhWE-j0ogT','بني':'1qqam9K34qqcpSJ3RMMDSwfBZSpzJHvru','هافان':'1Vqdl1HQNfmvzKf2cCDHbS4MVf47VMkDk','رصاصي':'12mFRJ4BEmgSV3jrQf0ZW9SjQgk9KzgfY','بيج':'1Sfm07uw4jzXbab0ygSEHyVX5oLPNZhGt'},p1Iv=null,p1Ok=false;
+  /* إعدادات كل لاند صفحة واحدة حسب الـ slug (الافتراضي: شبشب 412) */
+  var OPC={
+    'leather-slipper':{p:900,o:1200,t:'عرض <b>البلاك فرايداي</b>',bar:'🔥 عرض <b>البلاك فرايداي</b>',n:'الشبشب',img:{'أسود':'1yaMdGloylu6osjf3RLMO38lhWE-j0ogT','بني':'1qqam9K34qqcpSJ3RMMDSwfBZSpzJHvru','هافان':'1Vqdl1HQNfmvzKf2cCDHbS4MVf47VMkDk','رصاصي':'12mFRJ4BEmgSV3jrQf0ZW9SjQgk9KzgfY','بيج':'1Sfm07uw4jzXbab0ygSEHyVX5oLPNZhGt'}},
+    'handmade-leather-slipper':{p:600,o:850,t:'عرض <b>لفترة محدودة</b>',bar:'🔥 عرض <b>لفترة محدودة</b>',n:'الشبشب',img:{'أسود':'img/hm/black-studio','بني':'img/hm/brown-studio','بيج':'img/hm/beige-studio','رمادي':'img/hm/gray-studio'}}
+  };
+  function opc(){var m=location.pathname.match(/^\/products\/([^\/?#]+)/);return OPC[m&&decodeURIComponent(m[1])]||OPC['leather-slipper'];}
+  var p1Iv=null,p1Ok=false;
   (function(){var go=function(){setTimeout(function(){p1Ok=true;onePage();},900);};if(document.readyState==='complete')go();else window.addEventListener('load',go);})();
   function p1Time(c){if(!c)return '';var p=parts(Date.parse(c.end)-Date.now());return (p.d?p.d+' يوم  ':'')+pad(p.h)+':'+pad(p.m)+':'+pad(p.s);}
   function p1Color(){
     var o=document.querySelector('.image_variation[aria-checked="true"] img');if(!o)return;
-    var id=P1[(o.getAttribute('alt')||'').trim()],sw=document.querySelector('.p_gallery_container .swiper');if(!id||!sw||!sw.swiper)return;
+    var id=opc().img[(o.getAttribute('alt')||'').trim()],sw=document.querySelector('.p_gallery_container .swiper');if(!id||!sw||!sw.swiper)return;
     var sl=sw.querySelectorAll('.swiper-slide');for(var i=1;i<sl.length;i++){var im=sl[i].querySelector('img');if(im&&im.src.indexOf(id)>-1){if(sw.swiper.activeIndex!==i)sw.swiper.slideTo(i);return;}}
   }
   function onePage(){
     if(!p1Ok)return;var f=document.querySelector('.product_form_checkout');if(!f||document.querySelector('.fx'))return;
-    var c=activeCamp();
-    if(c&&!document.querySelector('.fx1p-bar')){var hd=document.querySelector('header');if(hd){var bar=document.createElement('div');bar.className='fx1p-bar';var IT=['🔥 عرض <b>البلاك فرايداي</b> · ينتهي خلال <span class="t" data-p1t></span>','900 جنيه بدل <s>1200</s> · وفّر 300 جنيه','🚚 شحن مجاني لكل المحافظات لفترة محدودة','💵 الدفع عند الاستلام بعد المعاينة'],one=IT.map(function(x){return '<span class="it">'+x+'</span>';}).join('');bar.innerHTML='<div class="tk">'+one+one+'</div>';hd.parentNode.insertBefore(bar,hd);}}
+    var c=activeCamp(),k=opc(),sv0=k.o-k.p;
+    if(c&&!document.querySelector('.fx1p-bar')){var hd=document.querySelector('header');if(hd){var bar=document.createElement('div');bar.className='fx1p-bar';var IT=[k.bar+' · ينتهي خلال <span class="t" data-p1t></span>',k.p+' جنيه بدل <s>'+k.o+'</s> · وفّر '+sv0+' جنيه','🚚 شحن مجاني لكل المحافظات لفترة محدودة','💵 الدفع عند الاستلام بعد المعاينة'],one=IT.map(function(x){return '<span class="it">'+x+'</span>';}).join('');bar.innerHTML='<div class="tk">'+one+one+'</div>';hd.parentNode.insertBefore(bar,hd);}}
     var pr=document.getElementById('sale-price');
-    if(pr&&!document.querySelector('.fx1p-save')){var row=pr.closest('.flex.items-center.gap-7')||pr.parentNode.parentNode;var sv=document.createElement('div');sv.className='fx1p-save';sv.innerHTML='<span class="a">وفّرت 300 جنيه</span><span class="b">شحن مجاني لفترة محدودة</span>';row.insertAdjacentElement('afterend',sv);}
-    if(!f.querySelector('.fx1p-box')){var bx=document.createElement('div');bx.className='fx1p-box';bx.innerHTML='<div class="h"><span>عرض <b>البلاك فرايداي</b></span>'+(c?'<span class="t" data-p1t></span>':'')+'</div><ul><li>السعر 900 بدل <s>1200</s> جنيه</li><li>شحن مجاني لباب البيت بدل 80 جنيه</li><li>الدفع عند الاستلام بعد ما تعاين الشبشب</li></ul>';f.insertBefore(bx,f.firstChild);}
+    if(pr&&!document.querySelector('.fx1p-save')){var row=pr.closest('.flex.items-center.gap-7')||pr.parentNode.parentNode;var sv=document.createElement('div');sv.className='fx1p-save';sv.innerHTML='<span class="a">وفّرت '+sv0+' جنيه</span><span class="b">شحن مجاني لفترة محدودة</span>';row.insertAdjacentElement('afterend',sv);}
+    if(!f.querySelector('.fx1p-box')){var bx=document.createElement('div');bx.className='fx1p-box';bx.innerHTML='<div class="h"><span>'+k.t+'</span>'+(c?'<span class="t" data-p1t></span>':'')+'</div><ul><li>السعر '+k.p+' بدل <s>'+k.o+'</s> جنيه</li><li>شحن مجاني لباب البيت بدل 80 جنيه</li><li>الدفع عند الاستلام بعد ما تعاين '+k.n+'</li></ul>';f.insertBefore(bx,f.firstChild);}
     if(c&&!p1Iv){var tick=function(){var t=p1Time(c);[].forEach.call(document.querySelectorAll('[data-p1t]'),function(x){x.textContent=t;});};tick();p1Iv=setInterval(tick,1000);}
-    if(!document.querySelector('.fx1p-st')){var st=document.createElement('div');st.className='fx1p-st';st.innerHTML='<button type="button"><span class="m">اطلب دلوقتي بـ 900 <s>1200</s></span><span class="d">شحن مجاني · الدفع عند الاستلام · لفترة محدودة</span></button>';document.body.appendChild(st);document.body.classList.add('fx1p-pad');
+    if(!document.querySelector('.fx1p-st')){var st=document.createElement('div');st.className='fx1p-st';st.innerHTML='<button type="button"><span class="m">اطلب دلوقتي بـ '+k.p+' <s>'+k.o+'</s></span><span class="d">شحن مجاني · الدفع عند الاستلام · لفترة محدودة</span></button>';document.body.appendChild(st);document.body.classList.add('fx1p-pad');
       st.querySelector('button').addEventListener('click',function(){var ff=document.querySelector('.product_form_checkout');if(!ff)return;ff.scrollIntoView({behavior:'smooth',block:'start'});var n=ff.querySelector('[name=full_name]');if(n)setTimeout(function(){try{n.focus({preventScroll:true});}catch(e){}},700);});
       var vis=function(){var ff=document.querySelector('.product_form_checkout');if(!ff)return;var r=ff.getBoundingClientRect(),h=innerHeight;var ov=Math.min(r.bottom,h)-Math.max(r.top,0);st.classList.toggle('on',ov<h*.4&&scrollY>120);};
       addEventListener('scroll',vis,{passive:true});addEventListener('resize',vis);vis();}
