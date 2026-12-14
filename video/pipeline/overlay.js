@@ -151,7 +151,7 @@ const EV = {
     if (os > 0) { setArabic(ctx, { family: F, size: 52, weight: 700 }); const full = ctx.measureText(`بدل ${PO} جنيه`).width, jn = ctx.measureText(' جنيه').width, nw = ctx.measureText(String(PO)).width;
       const x1 = -full / 2 + jn, x0 = x1 + nw; ctx.strokeStyle = C.red; ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x0 + 6, 110); ctx.lineTo(x0 + 6 - (nw + 12) * os, 100); ctx.stroke(); }
     const bu = pop(t, t0 + 1.2, 0.3);
-    if (bu > 0) { ctx.save(); ctx.translate(0, 190); ctx.scale(bu, bu); pill(o.sub, 0, 0, { size: 46, bg: '#E3F4EC', fg: '#1F7A53', ico: 'truck' }); ctx.restore(); }
+    if (bu > 0) { ctx.save(); ctx.translate(0, 190); ctx.scale(bu, bu); pill(o.sub, 0, 0, { size: 46, bg: '#E3F4EC', fg: '#1F7A53', ico: o.ico || 'truck' }); ctx.restore(); }
     ctx.restore();
   },
 
@@ -246,21 +246,22 @@ const EV = {
     const a = clamp01((t - t0) / 0.3); if (a <= 0) return;
     ctx.fillStyle = `rgba(14,12,11,${0.62 * a})`; ctx.fillRect(0, 0, W, H);
     ctx.save(); ctx.globalAlpha = a;
-    let u = pop(t, t0 + 0.05, 0.35); ctx.save(); ctx.translate(W / 2, 560); ctx.scale(u, u); text('اطلب دلوقتي', 0, 0, { size: 130, color: C.white }); ctx.restore();
+    let u = pop(t, t0 + 0.05, 0.35); ctx.save(); ctx.translate(W / 2, 560); ctx.scale(u, u); text(P.endTitle || 'اطلب دلوقتي', 0, 0, { size: 130, color: C.white }); ctx.restore();
     u = pop(t, t0 + 0.2, 0.35); ctx.save(); ctx.translate(W / 2, 735); ctx.scale(u, u);
     setArabic(ctx, { family: F, size: 72, weight: 900 }); text(`${P.price || 900} جنيه بدل ${P.old || 1200}`, 0, 0, { size: 72, color: C.gold }); ctx.restore();
     u = pop(t, t0 + 0.3, 0.35); ctx.save(); ctx.translate(W / 2, 845); ctx.scale(u, u); text(P.shipLine || 'شامل الشحن لحد باب البيت', 0, 0, { size: 48, weight: 600, color: '#EDE6DC' }); ctx.restore();
-    [['cash', 'الدفع عند الاستلام'], ['eye', 'عاين قبل ما تدفع']].forEach(([ic, s], i) => { const v = pop(t, t0 + 0.45 + i * 0.12, 0.3); if (v <= 0) return;
+    (P.endPills || [['cash', 'الدفع عند الاستلام'], ['eye', 'عاين قبل ما تدفع']]).forEach(([ic, s], i) => { const v = pop(t, t0 + 0.45 + i * 0.12, 0.3); if (v <= 0) return;
       ctx.save(); ctx.translate(W / 2 + (i ? -230 : 230), 990); ctx.scale(v, v); pill(s, 0, 0, { size: 38, bg: 'rgba(250,248,245,0.95)', fg: C.ink, ico: ic, icoColor: '#1F7A53' }); ctx.restore(); });
     const bu = pop(t, t0 + 0.7, 0.4); if (bu > 0) { const pulse = 1 + 0.04 * Math.sin((t - t0) * 7);
       ctx.save(); ctx.translate(W / 2, 1180); ctx.scale(bu * pulse, bu * pulse); shadow(40, 16, 0.5); ctx.fillStyle = C.leather; rr(-330, -78, 660, 156, 78); ctx.fill(); noShadow();
-      text('اطلب من هنا', 50, 0, { size: 66, sh: false }); const ay = Math.sin((t - t0) * 8) * 10; icon('down', -210, ay, 66, '#fff', 3); ctx.restore(); }
+      text(P.endBtn || 'اطلب من هنا', 50, 0, { size: 66, sh: false }); const ay = Math.sin((t - t0) * 8) * 10; icon('down', -210, ay, 66, '#fff', 3); ctx.restore(); }
     ctx.restore();
   },
 };
 
 export async function init(v) {
   P = await (await fetch(`/plan/v${v}.json`)).json();
+  if (P.theme) Object.assign(C, P.theme);
   try { await loadFont(F, '/assets/fonts/Alexandria.ttf', { weight: '100 900' }); }
   catch { for (const sub of ['arabic', 'latin']) await loadFont(F, `/assets/fonts/alexandria-${sub}-wght-normal.woff2`, { weight: '100 900' }); }
   await document.fonts.ready;
