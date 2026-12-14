@@ -558,6 +558,18 @@ body:has(.product_form_checkout) div:has(>.checkout_btn){display:none!important}
 @keyframes fx1pPulse{0%,70%,100%{transform:scale(1)}78%{transform:scale(1.04)}86%{transform:scale(.98)}93%{transform:scale(1.02)}}
 @keyframes fx1pShine{0%,40%{left:-60%}100%{left:130%}}
 body.fx1p-pad{padding-bottom:84px}
+/* one-page: شحن مدفوع (fs:0) + صيغة المؤنث (f:1) + ثيم المكنسة (th:'uv') */
+html.fx1p-paid .product_form_checkout .form_checkout_btn::after{content:"الدفع عند الاستلام · بعد المعاينة"}
+html.fx1p-f .product_form_checkout>p:first-of-type::before{content:"اكتبي بياناتك ونكلمك نأكد الأوردر"}
+html.fx1p-uv .fx1p-bar,html.fx1p-uv .fx1p-box,html.fx1p-uv .fx1p-save .a{background:#0E3B43}
+html.fx1p-uv .fx1p-bar b,html.fx1p-uv .fx1p-box .h b,html.fx1p-uv .fx1p-box li::before,html.fx1p-uv .fx1p-save .a,html.fx1p-uv .fx1p-bar .it+.it::before{color:#7FE0CF}
+html.fx1p-uv .fx1p-bar .t,html.fx1p-uv .fx1p-box .t{background:#7FE0CF;color:#0E3B43}
+html.fx1p-uv .fx1p-save .b{background:#E3F4F1;color:#0E5C55}
+html.fx1p-uv .product_form_checkout>p:first-of-type::before{color:#0E3B43}
+html.fx1p-uv .product_form_checkout .form_checkout_btn{background:#12867A!important;box-shadow:0 14px 28px -14px rgba(14,92,85,.85)}
+html.fx1p-uv .product_form_checkout .form_checkout_btn::after,html.fx1p-uv .fx1p-st .d{color:#D6F3EE}
+html.fx1p-uv .fx1p-st button{background:#12867A;box-shadow:0 14px 28px -12px rgba(14,92,85,.9)}
+
 .product_form_checkout .form_checkout_btn{animation:fx1pPulse 2.2s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.fx1p-bar .tk,.fx1p-st button,.fx1p-st button::after,.product_form_checkout .form_checkout_btn{animation:none}}
 /* ===== الصفحة الرئيسية لمتجر الرجالي (لينك البايو) ===== */
@@ -673,6 +685,28 @@ html.fxcp-lock,html.fxcp-lock body{overflow:hidden!important}
 .fxg details[open] summary::before{content:"–"}
 .fxg details p{margin-top:6px;font-size:14px;color:#5B524A}
 .fxg .g-end{text-align:center;background:var(--gb)}.fxg .g-end p{margin:0 0 12px}
+/* ثيم المكنسة 3 في 1: .fxg.uv */
+.fxg.uv{--gn:#0E3B43;--gc:#12867A;--gg:#7FE0CF;--gb:#F1F8F7;color:#1F2B2D}
+.fxg.uv section{border-color:#DCEDEA}
+.fxg.uv .g-k{background:#0E3B43;color:#DFF7F2}
+.fxg.uv .g-tr span,.fxg.uv .g-chips span{border-color:#DCEDEA}
+.fxg.uv .g-cta{box-shadow:0 8px 20px rgba(14,59,67,.25)}
+.fxg.uv .g-hook{background:#0E3B43;border:0;color:#E6F4F1}
+.fxg.uv .g-hook h3{color:#fff}.fxg.uv .g-hook h3 b{color:#7FE0CF}
+.fxg.uv .g-hook p{color:#CFE6E2}
+.fxg.uv .g-hook .q{display:grid;gap:8px;margin:12px 0 0}
+.fxg.uv .g-hook .q span{display:block;background:rgba(255,255,255,.07);border-radius:12px;padding:9px 12px;font-size:14.5px;line-height:1.6}
+.fxg.uv .g-3{display:grid;gap:10px}
+.fxg.uv .g-3>div{display:flex;gap:12px;align-items:flex-start;background:var(--gb);border-radius:14px;padding:12px}
+.fxg.uv .g-3 i{font-style:normal;flex:none;width:42px;height:42px;border-radius:12px;background:#fff;display:grid;place-items:center;font-size:22px;box-shadow:0 2px 8px rgba(14,59,67,.08)}
+.fxg.uv .g-3 b{display:block;font:800 15.5px/1.4 Alexandria,sans-serif;color:var(--gn)}
+.fxg.uv .g-3 p{font-size:14px;line-height:1.65;color:#4A5A5C}
+.fxg.uv .g-fix{background:#E3F4F1;color:#0E5C55}
+.fxg.uv .g-box ul{grid-template-columns:1fr 1fr}
+.fxg.uv .g-box li{background:var(--gb);border-radius:12px;padding:9px 10px;font-size:14px;font-weight:600}
+.fxg.uv .g-box li::before{content:"✓";color:var(--gc);font-weight:800;margin-inline-end:6px}
+.fxg.uv .g-note{font-size:13px;color:#6B7A7C;margin-top:10px}
+
 </style>
 <script>
 (function(){
@@ -917,7 +951,7 @@ html.fxcp-lock,html.fxcp-lock body{overflow:hidden!important}
   }
   /* ===== صفحة إتمام الطلب ===== */
   var CO={name:'باندل 5 قطع بانتي قطن Adjustable',price:'499',old:'830',img:'https://lh3.googleusercontent.com/d/1cj4V8lsdPvJmzx4i9eXbaWXp0knNOcWK=w300'};
-  function prodKey(){if(/stridewear|resha-?wear/i.test(location.hostname)){try{var q=sessionStorage.getItem('fxProd');if(q==='toe'||q==='grinder')return q;}catch(e){}return 'slipper';}try{return sessionStorage.getItem('fxProd')||'bundle';}catch(e){return 'bundle';}}
+  function prodKey(){if(/stridewear|resha-?wear/i.test(location.hostname)){try{var q=sessionStorage.getItem('fxProd');if(q==='toe'||q==='grinder'||q==='uvvac')return q;}catch(e){}return 'slipper';}try{return sessionStorage.getItem('fxProd')||'bundle';}catch(e){return 'bundle';}}
   function cartInfo(){
     var box=document.querySelector('.checkout_cart_items_container');if(!box)return [];
     var li=[].slice.call(box.querySelectorAll('.checkout_cart_item'));
@@ -1016,15 +1050,15 @@ html.fxcp-lock,html.fxcp-lock body{overflow:hidden!important}
       eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'};
     function sv(k){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+I[k]+'</svg>';}
     b.innerHTML='<div class="hd"><div class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>'+
-      '<h1>طلبك وصلنا بنجاح!</h1><div class="sub">'+(prodKey()==='grinder'?'شكراً إنك اختارت المطحنة الكهربائية':prodKey()==='slipper'||prodKey()==='toe'?'شكراً إنك اختارت الشبشب الجلد الطبيعي':prodKey()==='bodysuit'?'شكراً إنك اختارتي البودي الدانتيل':'شكراً إنك اختارتي باندل الـ5 قطع')+'</div></div>'+
+      '<h1>طلبك وصلنا بنجاح!</h1><div class="sub">'+(prodKey()==='uvvac'?'شكراً إنك اختارتي مكنسة العتّة 3 في 1':prodKey()==='grinder'?'شكراً إنك اختارت المطحنة الكهربائية':prodKey()==='slipper'||prodKey()==='toe'?'شكراً إنك اختارت الشبشب الجلد الطبيعي':prodKey()==='bodysuit'?'شكراً إنك اختارتي البودي الدانتيل':'شكراً إنك اختارتي باندل الـ5 قطع')+'</div></div>'+
       '<div class="call" role="note"><span class="ic">'+sv('phone')+'</span><div><b>هنكلمك خلال 24 ساعة نأكد الطلب</b>'+
       '<p>رُدّي على المكالمة <strong>حتى لو الرقم غريب</strong>، من غير التأكيد مش هنقدر نشحن الأوردر.</p></div></div>'+
       '<div class="steps"><h2>اللي هيحصل دلوقتي</h2><ol>'+
       '<li class="now"><span class="n">1</span><div><div class="t">مكالمة التأكيد</div><div class="d">خلال 24 ساعة على رقمك</div></div></li>'+
-      (prodKey()==='grinder'?'<li><span class="n">2</span><div><div class="t">التجهيز والتغليف</div><div class="d">بنغلّفها كويس عشان توصلك سليمة</div></div></li>':'<li><span class="n">2</span><div><div class="t">التجهيز في تغليف سادة</div><div class="d">من غير أي اسم أو صورة على الكرتونة</div></div></li>')+
-      '<li><span class="n">3</span><div><div class="t">التوصيل لحد باب البيت</div><div class="d">'+(prodKey()==='grinder'?'خلال 2 لـ 4 أيام لكل المحافظات':'والشحن مجاني لكل المحافظات')+'</div></div></li>'+
+      (/^(grinder|uvvac)$/.test(prodKey())?'<li><span class="n">2</span><div><div class="t">التجهيز والتغليف</div><div class="d">بنغلّفها كويس عشان توصلك سليمة</div></div></li>':'<li><span class="n">2</span><div><div class="t">التجهيز في تغليف سادة</div><div class="d">من غير أي اسم أو صورة على الكرتونة</div></div></li>')+
+      '<li><span class="n">3</span><div><div class="t">التوصيل لحد باب البيت</div><div class="d">'+(/^(grinder|uvvac)$/.test(prodKey())?'خلال 2 لـ 4 أيام لكل المحافظات':'والشحن مجاني لكل المحافظات')+'</div></div></li>'+
       '<li><span class="n">4</span><div><div class="t">تعاينيه وبعدين تدفعي</div><div class="d">الدفع كاش عند الاستلام</div></div></li></ol></div>'+
-      '<div class="tr"><span>'+sv('truck')+(prodKey()==='grinder'?'توصيل لباب البيت':'شحن مجاني')+'</span><span>'+sv('box')+(prodKey()==='grinder'?'تغليف آمن':'تغليف سادة')+'</span><span>'+sv('eye')+'معاينة قبل الدفع</span></div>'+
+      '<div class="tr"><span>'+sv('truck')+(/^(grinder|uvvac)$/.test(prodKey())?'توصيل لباب البيت':'شحن مجاني')+'</span><span>'+sv('box')+(/^(grinder|uvvac)$/.test(prodKey())?'تغليف آمن':'تغليف سادة')+'</span><span>'+sv('eye')+'معاينة قبل الدفع</span></div>'+
       '<p class="tip">خلّي موبايلك مفتوح، وجهّزي المبلغ كاش يوم التوصيل</p>';
     c.insertBefore(b,tc);
   }
@@ -1034,10 +1068,13 @@ html.fxcp-lock,html.fxcp-lock body{overflow:hidden!important}
   var OPC={
     'leather-slipper':{p:900,o:1200,t:'عرض <b>البلاك فرايداي</b>',bar:'🔥 عرض <b>البلاك فرايداي</b>',n:'الشبشب',img:{'أسود':'1yaMdGloylu6osjf3RLMO38lhWE-j0ogT','بني':'1qqam9K34qqcpSJ3RMMDSwfBZSpzJHvru','هافان':'1Vqdl1HQNfmvzKf2cCDHbS4MVf47VMkDk','رصاصي':'12mFRJ4BEmgSV3jrQf0ZW9SjQgk9KzgfY','بيج':'1Sfm07uw4jzXbab0ygSEHyVX5oLPNZhGt'}},
     'handmade-leather-slipper':{p:600,o:850,t:'عرض <b>لفترة محدودة</b>',bar:'🔥 عرض <b>لفترة محدودة</b>',n:'الشبشب',img:{'أسود':'img/hm/black-studio','بني':'img/hm/brown-studio','بيج':'img/hm/beige-studio','رمادي':'img/hm/gray-studio'}},
-    'electric-coffee-grinder':{p:500,o:830,fs:0,t:'عرض <b>لفترة محدودة</b>',bar:'🔥 عرض <b>لفترة محدودة</b>',n:'المطحنة',k:'grinder',img:{}}
+    'electric-coffee-grinder':{p:500,o:830,fs:0,t:'عرض <b>لفترة محدودة</b>',bar:'🔥 عرض <b>لفترة محدودة</b>',n:'المطحنة',k:'grinder',img:{}},
+    'uv-mite-vacuum':{p:550,o:900,fs:0,f:1,th:'uv',t:'عرض <b>لفترة محدودة</b>',bar:'🔥 عرض <b>لفترة محدودة</b>',n:'المكنسة',k:'uvvac',img:{}}
   };
+  /* f:1 = لاند موجهة للستات: نصوص العرض بصيغة المؤنث */
+  function g1(k,m,f){return k&&k.f?f:m;}
   function opc(){var m=location.pathname.match(/^\/products\/([^\/?#]+)/);return OPC[m&&decodeURIComponent(m[1])]||OPC['leather-slipper'];}
-  try{var k0=opc();document.documentElement.style.setProperty('--fx1p-cta','"اطلب دلوقتي بـ '+k0.p+' بدل '+k0.o+'"');}catch(e){}
+  try{var k0=opc();document.documentElement.style.setProperty('--fx1p-cta','"'+g1(k0,'اطلب','اطلبي')+' دلوقتي بـ '+k0.p+' بدل '+k0.o+'"');var hc=document.documentElement.classList;if(/^\/products\//.test(location.pathname)){if(k0.fs===0)hc.add('fx1p-paid');if(k0.f)hc.add('fx1p-f');if(k0.th)hc.add('fx1p-'+k0.th);}}catch(e){}
   var p1Iv=null,p1Ok=false;
   (function(){var go=function(){setTimeout(function(){p1Ok=true;onePage();},900);};if(document.readyState==='complete')go();else window.addEventListener('load',go);})();
   function p1Time(c){if(!c)return '';var p=parts(Date.parse(c.end)-Date.now());return (p.d?p.d+' يوم  ':'')+pad(p.h)+':'+pad(p.m)+':'+pad(p.s);}
@@ -1051,12 +1088,12 @@ html.fxcp-lock,html.fxcp-lock body{overflow:hidden!important}
     var c=activeCamp(),k=opc(),sv0=k.o-k.p;
     if(k.k||STRIDE){try{sessionStorage.setItem('fxProd',k.k||'slipper');}catch(e){}}
     [].forEach.call(document.querySelectorAll('.fxg .g-cta:not([data-b])'),function(a){a.dataset.b='1';a.addEventListener('click',function(e){e.preventDefault();var ff=document.querySelector('.product_form_checkout');if(!ff)return;ff.scrollIntoView({behavior:'smooth',block:'start'});var n=ff.querySelector('[name=full_name]');if(n)setTimeout(function(){try{n.focus({preventScroll:true});}catch(x){}},700);});});
-    if(c&&!document.querySelector('.fx1p-bar')){var hd=document.querySelector('header');if(hd){var bar=document.createElement('div');bar.className='fx1p-bar';var IT=[k.bar+' · ينتهي خلال <span class="t" data-p1t></span>',k.p+' جنيه بدل <s>'+k.o+'</s> · وفّر '+sv0+' جنيه',(k.fs===0?'🚚 توصيل لكل محافظات مصر':'🚚 شحن مجاني لكل المحافظات لفترة محدودة'),'💵 الدفع عند الاستلام بعد المعاينة'],one=IT.map(function(x){return '<span class="it">'+x+'</span>';}).join('');bar.innerHTML='<div class="tk">'+one+one+'</div>';hd.parentNode.insertBefore(bar,hd);}}
+    if(c&&!document.querySelector('.fx1p-bar')){var hd=document.querySelector('header');if(hd){var bar=document.createElement('div');bar.className='fx1p-bar';var IT=[k.bar+' · ينتهي خلال <span class="t" data-p1t></span>',k.p+' جنيه بدل <s>'+k.o+'</s> · '+g1(k,'وفّر','وفّري')+' '+sv0+' جنيه',(k.fs===0?'🚚 توصيل لكل محافظات مصر':'🚚 شحن مجاني لكل المحافظات لفترة محدودة'),'💵 الدفع عند الاستلام بعد المعاينة'],one=IT.map(function(x){return '<span class="it">'+x+'</span>';}).join('');bar.innerHTML='<div class="tk">'+one+one+'</div>';hd.parentNode.insertBefore(bar,hd);}}
     var pr=document.getElementById('sale-price');
-    if(pr&&!document.querySelector('.fx1p-save')){var row=pr.closest('.flex.items-center.gap-7')||pr.parentNode.parentNode;var sv=document.createElement('div');sv.className='fx1p-save';sv.innerHTML='<span class="a">وفّرت '+sv0+' جنيه</span><span class="b">'+(k.fs===0?'الدفع عند الاستلام':'شحن مجاني لفترة محدودة')+'</span>';row.insertAdjacentElement('afterend',sv);}
-    if(!f.querySelector('.fx1p-box')){var bx=document.createElement('div');bx.className='fx1p-box';bx.innerHTML='<div class="h"><span>'+k.t+'</span>'+(c?'<span class="t" data-p1t></span>':'')+'</div><ul><li>السعر '+k.p+' بدل <s>'+k.o+'</s> جنيه</li><li>'+(k.fs===0?'توصيل لباب البيت في كل المحافظات':'شحن مجاني لباب البيت بدل 80 جنيه')+'</li><li>الدفع عند الاستلام بعد ما تعاين '+k.n+'</li></ul>';f.insertBefore(bx,f.firstChild);}
+    if(pr&&!document.querySelector('.fx1p-save')){var row=pr.closest('.flex.items-center.gap-7')||pr.parentNode.parentNode;var sv=document.createElement('div');sv.className='fx1p-save';sv.innerHTML='<span class="a">'+g1(k,'وفّرت','وفّرتي')+' '+sv0+' جنيه</span><span class="b">'+(k.fs===0?'الدفع عند الاستلام':'شحن مجاني لفترة محدودة')+'</span>';row.insertAdjacentElement('afterend',sv);}
+    if(!f.querySelector('.fx1p-box')){var bx=document.createElement('div');bx.className='fx1p-box';bx.innerHTML='<div class="h"><span>'+k.t+'</span>'+(c?'<span class="t" data-p1t></span>':'')+'</div><ul><li>السعر '+k.p+' بدل <s>'+k.o+'</s> جنيه</li><li>'+(k.fs===0?'توصيل لباب البيت في كل المحافظات':'شحن مجاني لباب البيت بدل 80 جنيه')+'</li><li>الدفع عند الاستلام بعد ما '+g1(k,'تعاين','تعايني')+' '+k.n+'</li></ul>';f.insertBefore(bx,f.firstChild);}
     if(c&&!p1Iv){var tick=function(){var t=p1Time(c);[].forEach.call(document.querySelectorAll('[data-p1t]'),function(x){x.textContent=t;});};tick();p1Iv=setInterval(tick,1000);}
-    if(!document.querySelector('.fx1p-st')){var st=document.createElement('div');st.className='fx1p-st';st.innerHTML='<button type="button"><span class="m">اطلب دلوقتي بـ '+k.p+' <s>'+k.o+'</s></span><span class="d">'+(k.fs===0?'الدفع عند الاستلام · عاين قبل ما تدفع':'شحن مجاني · الدفع عند الاستلام · لفترة محدودة')+'</span></button>';document.body.appendChild(st);document.body.classList.add('fx1p-pad');
+    if(!document.querySelector('.fx1p-st')){var st=document.createElement('div');st.className='fx1p-st';st.innerHTML='<button type="button"><span class="m">'+g1(k,'اطلب','اطلبي')+' دلوقتي بـ '+k.p+' <s>'+k.o+'</s></span><span class="d">'+(k.fs===0?g1(k,'الدفع عند الاستلام · عاين قبل ما تدفع','الدفع عند الاستلام · عايني قبل ما تدفعي'):'شحن مجاني · الدفع عند الاستلام · لفترة محدودة')+'</span></button>';document.body.appendChild(st);document.body.classList.add('fx1p-pad');
       st.querySelector('button').addEventListener('click',function(){var ff=document.querySelector('.product_form_checkout');if(!ff)return;ff.scrollIntoView({behavior:'smooth',block:'start'});var n=ff.querySelector('[name=full_name]');if(n)setTimeout(function(){try{n.focus({preventScroll:true});}catch(e){}},700);});
       var vis=function(){var ff=document.querySelector('.product_form_checkout');if(!ff)return;var r=ff.getBoundingClientRect(),h=innerHeight;var ov=Math.min(r.bottom,h)-Math.max(r.top,0);st.classList.toggle('on',ov<h*.4&&scrollY>120);};
       addEventListener('scroll',vis,{passive:true});addEventListener('resize',vis);vis();}
@@ -1146,7 +1183,7 @@ html.fxcp-lock,html.fxcp-lock body{overflow:hidden!important}
   function isGift(){var r=document.querySelector('.fx');if(r&&/^\/products\//.test(location.pathname))return r.getAttribute('data-product')==='bodysuit';try{return sessionStorage.getItem('fxProd')==='bodysuit';}catch(e){return false;}}
   function conv(t){ if(!t||!/[؀-ۿ]/.test(t))return t; var o=t; RX.forEach(function(r){o=o.replace(r[0],r[1]);}); if(isGift())RXG.forEach(function(r){o=o.replace(r[0],r[1]);}); return o; }
   function aud(){
-    if(/stridewear|resha-?wear/i.test(location.hostname))return 'him';
+    if(/stridewear|resha-?wear/i.test(location.hostname)){try{if(sessionStorage.getItem('fxProd')==='uvvac')return '';}catch(e){}return 'him';}
     var r=document.querySelector('.fx');
     if(r&&/^\/products\//.test(location.pathname)){ var a=r.getAttribute('data-aud')||''; try{sessionStorage.setItem('fxAud',a);}catch(e){} return a; }
     try{ return /^(bodysuit|slipper)$/.test(sessionStorage.getItem('fxProd')||'') ? (sessionStorage.getItem('fxAud')||'') : ''; }catch(e){ return ''; }
