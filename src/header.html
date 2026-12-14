@@ -569,6 +569,14 @@ html.fx1p-uv .product_form_checkout>p:first-of-type::before{color:#0E3B43}
 html.fx1p-uv .product_form_checkout .form_checkout_btn{background:#12867A!important;box-shadow:0 14px 28px -14px rgba(14,92,85,.85)}
 html.fx1p-uv .product_form_checkout .form_checkout_btn::after,html.fx1p-uv .fx1p-st .d{color:#D6F3EE}
 html.fx1p-uv .fx1p-st button{background:#12867A;box-shadow:0 14px 28px -12px rgba(14,92,85,.9)}
+html.fx1p-lp .fx1p-bar,html.fx1p-lp .fx1p-box,html.fx1p-lp .fx1p-save .a{background:#2A1A0E}
+html.fx1p-lp .fx1p-bar b,html.fx1p-lp .fx1p-box .h b,html.fx1p-lp .fx1p-box li::before,html.fx1p-lp .fx1p-save .a,html.fx1p-lp .fx1p-bar .it+.it::before{color:#F2B33D}
+html.fx1p-lp .fx1p-bar .t,html.fx1p-lp .fx1p-box .t{background:#F2B33D;color:#2A1A0E}
+html.fx1p-lp .fx1p-save .b{background:#FBEBCB;color:#6E430C}
+html.fx1p-lp .product_form_checkout>p:first-of-type::before{color:#2A1A0E}
+html.fx1p-lp .product_form_checkout .form_checkout_btn{background:#B8741A!important;box-shadow:0 14px 28px -14px rgba(110,67,12,.85)}
+html.fx1p-lp .product_form_checkout .form_checkout_btn::after,html.fx1p-lp .fx1p-st .d{color:#FBE3B0}
+html.fx1p-lp .fx1p-st button{background:#B8741A;box-shadow:0 14px 28px -12px rgba(110,67,12,.9)}
 
 .product_form_checkout .form_checkout_btn{animation:fx1pPulse 2.2s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.fx1p-bar .tk,.fx1p-st button,.fx1p-st button::after,.product_form_checkout .form_checkout_btn{animation:none}}
@@ -706,6 +714,26 @@ html.fxcp-lock,html.fxcp-lock body{overflow:hidden!important}
 .fxg.uv .g-box li{background:var(--gb);border-radius:12px;padding:9px 10px;font-size:14px;font-weight:600}
 .fxg.uv .g-box li::before{content:"✓";color:var(--gc);font-weight:800;margin-inline-end:6px}
 .fxg.uv .g-note{font-size:13px;color:#6B7A7C;margin-top:10px}
+/* lamp (classic-light-lamp): ثيم ليلي دافي */
+.fxg.lp{--gn:#2A1A0E;--gc:#B8741A;--gg:#F2B33D;--gb:#FBF5EA;color:#2A2018}
+.fxg.lp section{border-color:#EFE2CC}
+.fxg.lp .g-k{background:#2A1A0E;color:#FBE3B0}
+.fxg.lp .g-cta{box-shadow:0 8px 20px rgba(184,116,26,.3)}
+.fxg.lp .g-hook{background:radial-gradient(120% 90% at 50% 0%,#3A2512 0%,#140C06 70%);border:0;color:#EADBC4}
+.fxg.lp .g-hook h3{color:#fff}
+.fxg.lp .g-hook h3 b{color:#F2B33D}
+.fxg.lp .g-hook p{color:#D9C7AC}
+.fxg.lp .g-hook .q{display:grid;gap:8px;margin:12px 0 0}
+.fxg.lp .g-hook .q span{display:block;background:rgba(255,200,110,.08);border-radius:12px;padding:9px 12px;font-size:14.5px;line-height:1.6}
+.fxg.lp .g-3{display:grid;gap:10px}
+.fxg.lp .g-3>div{display:flex;gap:12px;align-items:flex-start;background:var(--gb);border-radius:14px;padding:12px}
+.fxg.lp .g-3 i{font-style:normal;flex:none;width:42px;height:42px;border-radius:12px;background:#fff;display:grid;place-items:center;font-size:22px;box-shadow:0 2px 8px rgba(42,26,14,.08)}
+.fxg.lp .g-3 b{display:block;font:800 15.5px/1.4 Alexandria,sans-serif;color:var(--gn)}
+.fxg.lp .g-3 p{font-size:14px;line-height:1.65;color:#5A4A3C}
+.fxg.lp .g-fix{background:#FBEBCB;color:#6E430C}
+.fxg.lp .g-box ul{grid-template-columns:1fr 1fr}
+.fxg.lp .g-box li{background:var(--gb);border-radius:12px;padding:9px 10px;font-size:14px;font-weight:600}
+.fxg.lp .g-box li::before{content:"✓";color:var(--gc);font-weight:800;margin-inline-end:6px}
 
 </style>
 <script>
@@ -951,7 +979,7 @@ html.fxcp-lock,html.fxcp-lock body{overflow:hidden!important}
   }
   /* ===== صفحة إتمام الطلب ===== */
   var CO={name:'باندل 5 قطع بانتي قطن Adjustable',price:'499',old:'830',img:'https://lh3.googleusercontent.com/d/1cj4V8lsdPvJmzx4i9eXbaWXp0knNOcWK=w300'};
-  function prodKey(){if(/stridewear|resha-?wear/i.test(location.hostname)){try{var q=sessionStorage.getItem('fxProd');if(q==='toe'||q==='grinder'||q==='uvvac')return q;}catch(e){}return 'slipper';}try{return sessionStorage.getItem('fxProd')||'bundle';}catch(e){return 'bundle';}}
+  function prodKey(){if(/stridewear|resha-?wear/i.test(location.hostname)){try{var q=sessionStorage.getItem('fxProd');if(q==='toe'||q==='grinder'||q==='uvvac'||q==='lamp')return q;}catch(e){}return 'slipper';}try{return sessionStorage.getItem('fxProd')||'bundle';}catch(e){return 'bundle';}}
   function cartInfo(){
     var box=document.querySelector('.checkout_cart_items_container');if(!box)return [];
     var li=[].slice.call(box.querySelectorAll('.checkout_cart_item'));
@@ -1050,15 +1078,15 @@ html.fxcp-lock,html.fxcp-lock body{overflow:hidden!important}
       eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'};
     function sv(k){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+I[k]+'</svg>';}
     b.innerHTML='<div class="hd"><div class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>'+
-      '<h1>طلبك وصلنا بنجاح!</h1><div class="sub">'+(prodKey()==='uvvac'?'شكراً إنك اختارتي مكنسة العتّة 3 في 1':prodKey()==='grinder'?'شكراً إنك اختارت المطحنة الكهربائية':prodKey()==='slipper'||prodKey()==='toe'?'شكراً إنك اختارت الشبشب الجلد الطبيعي':prodKey()==='bodysuit'?'شكراً إنك اختارتي البودي الدانتيل':'شكراً إنك اختارتي باندل الـ5 قطع')+'</div></div>'+
+      '<h1>طلبك وصلنا بنجاح!</h1><div class="sub">'+(prodKey()==='uvvac'?'شكراً إنك اختارتي مكنسة العتّة 3 في 1':prodKey()==='grinder'?'شكراً إنك اختارت المطحنة الكهربائية':prodKey()==='lamp'?'شكراً إنك اختارت الأباجورة الكلاسيكية':prodKey()==='slipper'||prodKey()==='toe'?'شكراً إنك اختارت الشبشب الجلد الطبيعي':prodKey()==='bodysuit'?'شكراً إنك اختارتي البودي الدانتيل':'شكراً إنك اختارتي باندل الـ5 قطع')+'</div></div>'+
       '<div class="call" role="note"><span class="ic">'+sv('phone')+'</span><div><b>هنكلمك خلال 24 ساعة نأكد الطلب</b>'+
       '<p>رُدّي على المكالمة <strong>حتى لو الرقم غريب</strong>، من غير التأكيد مش هنقدر نشحن الأوردر.</p></div></div>'+
       '<div class="steps"><h2>اللي هيحصل دلوقتي</h2><ol>'+
       '<li class="now"><span class="n">1</span><div><div class="t">مكالمة التأكيد</div><div class="d">خلال 24 ساعة على رقمك</div></div></li>'+
-      (/^(grinder|uvvac)$/.test(prodKey())?'<li><span class="n">2</span><div><div class="t">التجهيز والتغليف</div><div class="d">بنغلّفها كويس عشان توصلك سليمة</div></div></li>':'<li><span class="n">2</span><div><div class="t">التجهيز في تغليف سادة</div><div class="d">من غير أي اسم أو صورة على الكرتونة</div></div></li>')+
-      '<li><span class="n">3</span><div><div class="t">التوصيل لحد باب البيت</div><div class="d">'+(/^(grinder|uvvac)$/.test(prodKey())?'خلال 2 لـ 4 أيام لكل المحافظات':'والشحن مجاني لكل المحافظات')+'</div></div></li>'+
+      (/^(grinder|uvvac|lamp)$/.test(prodKey())?'<li><span class="n">2</span><div><div class="t">التجهيز والتغليف</div><div class="d">بنغلّفها كويس عشان توصلك سليمة</div></div></li>':'<li><span class="n">2</span><div><div class="t">التجهيز في تغليف سادة</div><div class="d">من غير أي اسم أو صورة على الكرتونة</div></div></li>')+
+      '<li><span class="n">3</span><div><div class="t">التوصيل لحد باب البيت</div><div class="d">'+(/^(grinder|uvvac|lamp)$/.test(prodKey())?'خلال 2 لـ 4 أيام لكل المحافظات':'والشحن مجاني لكل المحافظات')+'</div></div></li>'+
       '<li><span class="n">4</span><div><div class="t">تعاينيه وبعدين تدفعي</div><div class="d">الدفع كاش عند الاستلام</div></div></li></ol></div>'+
-      '<div class="tr"><span>'+sv('truck')+(/^(grinder|uvvac)$/.test(prodKey())?'توصيل لباب البيت':'شحن مجاني')+'</span><span>'+sv('box')+(/^(grinder|uvvac)$/.test(prodKey())?'تغليف آمن':'تغليف سادة')+'</span><span>'+sv('eye')+'معاينة قبل الدفع</span></div>'+
+      '<div class="tr"><span>'+sv('truck')+(/^(grinder|uvvac|lamp)$/.test(prodKey())?'توصيل لباب البيت':'شحن مجاني')+'</span><span>'+sv('box')+(/^(grinder|uvvac|lamp)$/.test(prodKey())?'تغليف آمن':'تغليف سادة')+'</span><span>'+sv('eye')+'معاينة قبل الدفع</span></div>'+
       '<p class="tip">خلّي موبايلك مفتوح، وجهّزي المبلغ كاش يوم التوصيل</p>';
     c.insertBefore(b,tc);
   }
@@ -1069,7 +1097,8 @@ html.fxcp-lock,html.fxcp-lock body{overflow:hidden!important}
     'leather-slipper':{p:900,o:1200,t:'عرض <b>البلاك فرايداي</b>',bar:'🔥 عرض <b>البلاك فرايداي</b>',n:'الشبشب',img:{'أسود':'1yaMdGloylu6osjf3RLMO38lhWE-j0ogT','بني':'1qqam9K34qqcpSJ3RMMDSwfBZSpzJHvru','هافان':'1Vqdl1HQNfmvzKf2cCDHbS4MVf47VMkDk','رصاصي':'12mFRJ4BEmgSV3jrQf0ZW9SjQgk9KzgfY','بيج':'1Sfm07uw4jzXbab0ygSEHyVX5oLPNZhGt'}},
     'handmade-leather-slipper':{p:600,o:850,t:'عرض <b>لفترة محدودة</b>',bar:'🔥 عرض <b>لفترة محدودة</b>',n:'الشبشب',img:{'أسود':'img/hm/black-studio','بني':'img/hm/brown-studio','بيج':'img/hm/beige-studio','رمادي':'img/hm/gray-studio'}},
     'electric-coffee-grinder':{p:500,o:830,fs:0,t:'عرض <b>لفترة محدودة</b>',bar:'🔥 عرض <b>لفترة محدودة</b>',n:'المطحنة',k:'grinder',img:{}},
-    'uv-mite-vacuum':{p:599,o:990,fs:0,f:1,th:'uv',t:'عرض <b>لفترة محدودة</b>',bar:'🔥 عرض <b>لفترة محدودة</b>',n:'المكنسة',k:'uvvac',img:{}}
+    'uv-mite-vacuum':{p:599,o:990,fs:0,f:1,th:'uv',t:'عرض <b>لفترة محدودة</b>',bar:'🔥 عرض <b>لفترة محدودة</b>',n:'المكنسة',k:'uvvac',img:{}},
+    'classic-light-lamp':{p:399,o:650,fs:0,th:'lp',t:'عرض <b>لفترة محدودة</b>',bar:'🔥 عرض <b>لفترة محدودة</b>',n:'الأباجورة',k:'lamp',img:{}}
   };
   /* f:1 = لاند موجهة للستات: نصوص العرض بصيغة المؤنث */
   function g1(k,m,f){return k&&k.f?f:m;}
