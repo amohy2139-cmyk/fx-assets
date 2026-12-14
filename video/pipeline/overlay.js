@@ -29,6 +29,11 @@ function icon(name, cx, cy, size, color, lw = 2.2) {
   if (name === 'down') { S('M12 4v15'); S('M6 13l6 6 6-6'); }
   if (name === 'loop') { S('M17 2l4 4-4 4'); S('M3 11V9a3 3 0 0 1 3-3h15'); S('M7 22l-4-4 4-4'); S('M21 13v2a3 3 0 0 1-3 3H3'); }
   if (name === 'cal') { S('M3 5h18v16H3z'); S('M3 10h18M8 3v4M16 3v4'); }
+  if (name === 'sun') { ctx.beginPath(); ctx.arc(12, 12, 4, 0, 7); ctx.stroke(); S('M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'); }
+  if (name === 'bolt') { S('M13 2L4 14h7l-1 8 9-12h-7z'); }
+  if (name === 'brush') { S('M4 20l7-7'); S('M11 13l3-3 6 6-3 3z'); S('M14 16l-2 4M17 13l4-2'); }
+  if (name === 'noplug') { S('M9 2v5M15 2v5'); S('M6 7h12v4a6 6 0 0 1-12 0z'); S('M12 17v5'); S('M3 3l18 18'); }
+  if (name === 'cup') { S('M6 4h12l-1.5 16h-9z'); S('M7 9h10'); }
   if (name === 'clock') { ctx.beginPath(); ctx.arc(12, 12, 9, 0, 7); ctx.stroke(); S('M12 7v5l3 2'); }
   ctx.restore();
 }
