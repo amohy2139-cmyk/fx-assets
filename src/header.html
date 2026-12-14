@@ -917,7 +917,7 @@ html.fxcp-lock,html.fxcp-lock body{overflow:hidden!important}
   }
   /* ===== صفحة إتمام الطلب ===== */
   var CO={name:'باندل 5 قطع بانتي قطن Adjustable',price:'499',old:'830',img:'https://lh3.googleusercontent.com/d/1cj4V8lsdPvJmzx4i9eXbaWXp0knNOcWK=w300'};
-  function prodKey(){if(/stridewear|resha-?wear/i.test(location.hostname)){try{if(sessionStorage.getItem('fxProd')==='toe')return 'toe';}catch(e){}return 'slipper';}try{return sessionStorage.getItem('fxProd')||'bundle';}catch(e){return 'bundle';}}
+  function prodKey(){if(/stridewear|resha-?wear/i.test(location.hostname)){try{var q=sessionStorage.getItem('fxProd');if(q==='toe'||q==='grinder')return q;}catch(e){}return 'slipper';}try{return sessionStorage.getItem('fxProd')||'bundle';}catch(e){return 'bundle';}}
   function cartInfo(){
     var box=document.querySelector('.checkout_cart_items_container');if(!box)return [];
     var li=[].slice.call(box.querySelectorAll('.checkout_cart_item'));
@@ -1049,7 +1049,7 @@ html.fxcp-lock,html.fxcp-lock body{overflow:hidden!important}
   function onePage(){
     if(!p1Ok)return;var f=document.querySelector('.product_form_checkout');if(!f||document.querySelector('.fx'))return;
     var c=activeCamp(),k=opc(),sv0=k.o-k.p;
-    if(k.k){try{sessionStorage.setItem('fxProd',k.k);}catch(e){}}
+    if(k.k||STRIDE){try{sessionStorage.setItem('fxProd',k.k||'slipper');}catch(e){}}
     [].forEach.call(document.querySelectorAll('.fxg .g-cta:not([data-b])'),function(a){a.dataset.b='1';a.addEventListener('click',function(e){e.preventDefault();var ff=document.querySelector('.product_form_checkout');if(!ff)return;ff.scrollIntoView({behavior:'smooth',block:'start'});var n=ff.querySelector('[name=full_name]');if(n)setTimeout(function(){try{n.focus({preventScroll:true});}catch(x){}},700);});});
     if(c&&!document.querySelector('.fx1p-bar')){var hd=document.querySelector('header');if(hd){var bar=document.createElement('div');bar.className='fx1p-bar';var IT=[k.bar+' · ينتهي خلال <span class="t" data-p1t></span>',k.p+' جنيه بدل <s>'+k.o+'</s> · وفّر '+sv0+' جنيه','🚚 شحن مجاني لكل المحافظات لفترة محدودة','💵 الدفع عند الاستلام بعد المعاينة'],one=IT.map(function(x){return '<span class="it">'+x+'</span>';}).join('');bar.innerHTML='<div class="tk">'+one+one+'</div>';hd.parentNode.insertBefore(bar,hd);}}
     var pr=document.getElementById('sale-price');
