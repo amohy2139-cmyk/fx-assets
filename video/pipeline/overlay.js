@@ -35,6 +35,11 @@ function icon(name, cx, cy, size, color, lw = 2.2) {
   if (name === 'noplug') { S('M9 2v5M15 2v5'); S('M6 7h12v4a6 6 0 0 1-12 0z'); S('M12 17v5'); S('M3 3l18 18'); }
   if (name === 'cup') { S('M6 4h12l-1.5 16h-9z'); S('M7 9h10'); }
   if (name === 'clock') { ctx.beginPath(); ctx.arc(12, 12, 9, 0, 7); ctx.stroke(); S('M12 7v5l3 2'); }
+  if (name === 'bulb') { S('M9 18h6M10 21h4'); S('M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z'); }
+  if (name === 'usb') { S('M12 2v14'); S('M9 5l3-3 3 3'); S('M12 12l-4-2V8'); S('M12 14l4-2V9'); ctx.beginPath(); ctx.arc(12, 19, 2.5, 0, 7); ctx.stroke(); }
+  if (name === 'ruler') { S('M3 17L17 3l4 4L7 21z'); S('M7 13l2 2M10 10l2 2M13 7l2 2'); }
+  if (name === 'flame') { S('M12 22c4 0 7-3 7-7 0-5-5-7-5-12-3 2-5 5-5 8-1-1-2-2-2-3-1 2-2 4-2 7 0 4 3 7 7 7z'); }
+  if (name === 'moon') { S('M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z'); }
   ctx.restore();
 }
 // simple sandal glyph (top view), w ~ size

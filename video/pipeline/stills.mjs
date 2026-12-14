@@ -3,7 +3,7 @@ import http from 'node:http';import {execFileSync} from 'node:child_process';imp
 const {chromium}=createRequire(import.meta.url)('playwright');
 const [V,ts]=process.argv.slice(2);const T=ts.split(',').map(Number);const root=process.cwd();
 const mime={'.html':'text/html','.js':'text/javascript','.json':'application/json','.ttf':'font/ttf'};
-const srv=http.createServer(async(q,r)=>{try{const f=path.join(root,decodeURIComponent(new URL(q.url,'http://x').pathname));r.writeHead(200,{'Content-Type':mime[path.extname(f)]||'application/octet-stream'});r.end(await readFile(f));}catch{r.writeHead(404);r.end();}});
+const srv=http.createServer(async(q,r)=>{try{const f=path.join(root,decodeURIComponent(new URL(q.url,'http://x').pathname));const b=await readFile(f);r.writeHead(200,{'Content-Type':mime[path.extname(f)]||'application/octet-stream'});r.end(b);}catch{r.writeHead(404);r.end();}});
 await new Promise(res=>srv.listen(0,'127.0.0.1',res));
 const br=await chromium.launch();const pg=await br.newPage({viewport:{width:540,height:960}});const errs=[];pg.on('pageerror',e=>errs.push(e.message));
 await pg.goto(`http://127.0.0.1:${srv.address().port}/src/index.html?scale=0.5&v=${V}`);await pg.waitForFunction(()=>window.__ready===true,{},{timeout:30000});
