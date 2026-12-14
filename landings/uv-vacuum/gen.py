@@ -10,4 +10,5 @@ pl={"name":"مكنسة العتة 3 في 1 لاسلكية: شفط وتعقيم U
 "quantity":100,"track_stock":False,"disable_orders_for_no_stock":False,"is_free_shipping":False,"buy_now_text":"اضغطي هنا لتأكيد الطلب",
 "is_one_page_checkout":True,"is_checkout_before_description":True,"is_skip_cart":True,"is_quantity_hidden":True,"hide_related_products":True,"is_header_hidden":False,"is_reviews_enabled":False}
 json.dump({"method":"POST","path":"products","payload":pl},open(d+'/create.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
+json.dump(pl,open(d+'/payload.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
 print('ok',P,O)
