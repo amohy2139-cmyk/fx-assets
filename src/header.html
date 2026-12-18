@@ -768,6 +768,20 @@ html.fxcp-lock,html.fxcp-lock body{overflow:hidden!important}
 .fxg.nk .g-2 p{font-size:13px;line-height:1.6;color:#6B5A64}
 .fxg.nk .g-note{font-size:13px;color:#7A6A72;margin-top:10px}
 .fxg.nk .g-care{background:var(--gb)}
+.fxg.nk .g-wr{position:relative;display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:11px 12px;border-radius:14px;background:linear-gradient(135deg,#3B1530,#6B2148);color:#fff;overflow:hidden;animation:nkW 2.6s ease-in-out infinite}
+.fxg.nk .g-wr::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,235,200,.35),transparent);animation:nkS 2.8s ease-in-out infinite}
+.fxg.nk .g-wr i{font-style:normal;flex:none;width:40px;height:40px;border-radius:50%;background:#F3C77A;color:#3B1530;display:grid;place-items:center;font-size:20px;animation:nkB 2.6s ease-in-out infinite}
+.fxg.nk .g-wr b{display:block;font:800 15.5px/1.35 Alexandria,sans-serif;color:#F3C77A}
+.fxg.nk .g-wr span{display:block;font-size:13px;line-height:1.5;color:#F6E3EB}
+@keyframes nkS{0%{left:-60%}60%,100%{left:120%}}
+@keyframes nkB{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.12) rotate(-8deg)}}
+@keyframes nkW{0%,100%{box-shadow:0 6px 16px -8px rgba(107,33,72,.6)}50%{box-shadow:0 10px 26px -6px rgba(181,71,110,.75)}}
+.fxg.nk .g-war{background:linear-gradient(160deg,#FCF3F5,#fff);border:2px solid #E9BFD0;text-align:center}
+.fxg.nk .g-war .sh{font-size:44px;line-height:1;margin:0 0 6px;display:block;animation:nkB 2.6s ease-in-out infinite}
+.fxg.nk .g-war ul{text-align:start;margin:12px 0 0}
+.fxg.nk .g-war li{background:#fff;border:1px solid #F1DDE4;border-radius:12px;padding:9px 12px;font-size:14.5px;font-weight:600}
+.fxg.nk .g-war li::before{content:"✓";color:var(--gc);font-weight:800;margin-inline-end:6px}
+@media (prefers-reduced-motion:reduce){.fxg.nk .g-wr,.fxg.nk .g-wr::after,.fxg.nk .g-wr i,.fxg.nk .g-war .sh{animation:none}}
 
 </style>
 <script>
@@ -1133,7 +1147,7 @@ html.fxcp-lock,html.fxcp-lock body{overflow:hidden!important}
     'electric-coffee-grinder':{p:500,o:830,fs:0,t:'عرض <b>لفترة محدودة</b>',bar:'🔥 عرض <b>لفترة محدودة</b>',n:'المطحنة',k:'grinder',img:{}},
     'uv-mite-vacuum':{p:599,o:990,fs:0,f:1,th:'uv',t:'عرض <b>لفترة محدودة</b>',bar:'🔥 عرض <b>لفترة محدودة</b>',n:'المكنسة',k:'uvvac',img:{}},
     'classic-light-lamp':{p:499,o:850,fs:0,th:'lp',t:'عرض <b>لفترة محدودة</b>',bar:'🔥 عرض <b>لفترة محدودة</b>',n:'الأباجورة',k:'lamp',img:{}},
-    'flower-bouquet-necklace':{p:0,o:0,fs:0,th:'nk',t:'عرض <b>لفترة محدودة</b>',bar:'💐 عرض <b>لفترة محدودة</b>',n:'السلسلة',k:'necklace',img:{'جولد':'img/nk/gold','سيلفر':'img/nk/silver'}}
+    'flower-bouquet-necklace':{p:550,o:850,th:'nk',w:'🛡️ <b>ضمان 6 شهور</b> على اللمعة والتقشير وتغيير اللون',wb:'ضمان 6 شهور على اللمعة والتقشير وتغيير اللون',t:'عرض <b>لفترة محدودة</b>',bar:'💐 عرض <b>لفترة محدودة</b>',n:'السلسلة',k:'necklace',img:{'جولد':'img/nk/gold','سيلفر':'img/nk/silver'}}
   };
   /* f:1 = لاند موجهة للستات: نصوص العرض بصيغة المؤنث */
   function g1(k,m,f){return k&&k.f?f:m;}
@@ -1152,10 +1166,10 @@ html.fxcp-lock,html.fxcp-lock body{overflow:hidden!important}
     var c=activeCamp(),k=opc(),sv0=k.o-k.p;
     if(k.k||STRIDE){try{sessionStorage.setItem('fxProd',k.k||'slipper');}catch(e){}}
     [].forEach.call(document.querySelectorAll('.fxg .g-cta:not([data-b])'),function(a){a.dataset.b='1';a.addEventListener('click',function(e){e.preventDefault();var ff=document.querySelector('.product_form_checkout');if(!ff)return;ff.scrollIntoView({behavior:'smooth',block:'start'});var n=ff.querySelector('[name=full_name]');if(n)setTimeout(function(){try{n.focus({preventScroll:true});}catch(x){}},700);});});
-    if(c&&!document.querySelector('.fx1p-bar')){var hd=document.querySelector('header');if(hd){var bar=document.createElement('div');bar.className='fx1p-bar';var IT=[k.bar+' · ينتهي خلال <span class="t" data-p1t></span>',k.p+' جنيه بدل <s>'+k.o+'</s> · '+g1(k,'وفّر','وفّري')+' '+sv0+' جنيه',(k.fs===0?'🚚 توصيل لكل محافظات مصر':'🚚 شحن مجاني لكل المحافظات لفترة محدودة'),'💵 الدفع عند الاستلام بعد المعاينة'],one=IT.map(function(x){return '<span class="it">'+x+'</span>';}).join('');bar.innerHTML='<div class="tk">'+one+one+'</div>';hd.parentNode.insertBefore(bar,hd);}}
+    if(c&&!document.querySelector('.fx1p-bar')){var hd=document.querySelector('header');if(hd){var bar=document.createElement('div');bar.className='fx1p-bar';var IT=(k.w?[k.w]:[]).concat([k.bar+' · ينتهي خلال <span class="t" data-p1t></span>',k.p+' جنيه بدل <s>'+k.o+'</s> · '+g1(k,'وفّر','وفّري')+' '+sv0+' جنيه',(k.fs===0?'🚚 توصيل لكل محافظات مصر':'🚚 شحن مجاني لكل المحافظات لفترة محدودة'),'💵 الدفع عند الاستلام بعد المعاينة']),one=IT.map(function(x){return '<span class="it">'+x+'</span>';}).join('');bar.innerHTML='<div class="tk">'+one+one+'</div>';hd.parentNode.insertBefore(bar,hd);}}
     var pr=document.getElementById('sale-price');
     if(pr&&!document.querySelector('.fx1p-save')){var row=pr.closest('.flex.items-center.gap-7')||pr.parentNode.parentNode;var sv=document.createElement('div');sv.className='fx1p-save';sv.innerHTML='<span class="a">'+g1(k,'وفّرت','وفّرتي')+' '+sv0+' جنيه</span><span class="b">'+(k.fs===0?'الدفع عند الاستلام':'شحن مجاني لفترة محدودة')+'</span>';row.insertAdjacentElement('afterend',sv);}
-    if(!f.querySelector('.fx1p-box')){var bx=document.createElement('div');bx.className='fx1p-box';bx.innerHTML='<div class="h"><span>'+k.t+'</span>'+(c?'<span class="t" data-p1t></span>':'')+'</div><ul><li>السعر '+k.p+' بدل <s>'+k.o+'</s> جنيه</li><li>'+(k.fs===0?'توصيل لباب البيت في كل المحافظات':'شحن مجاني لباب البيت بدل 80 جنيه')+'</li><li>الدفع عند الاستلام بعد ما '+g1(k,'تعاين','تعايني')+' '+k.n+'</li></ul>';f.insertBefore(bx,f.firstChild);}
+    if(!f.querySelector('.fx1p-box')){var bx=document.createElement('div');bx.className='fx1p-box';bx.innerHTML='<div class="h"><span>'+k.t+'</span>'+(c?'<span class="t" data-p1t></span>':'')+'</div><ul><li>السعر '+k.p+' بدل <s>'+k.o+'</s> جنيه</li><li>'+(k.fs===0?'توصيل لباب البيت في كل المحافظات':'شحن مجاني لباب البيت بدل 80 جنيه')+'</li><li>الدفع عند الاستلام بعد ما '+g1(k,'تعاين','تعايني')+' '+k.n+'</li>'+(k.wb?'<li>'+k.wb+'</li>':'')+'</ul>';f.insertBefore(bx,f.firstChild);}
     if(c&&!p1Iv){var tick=function(){var t=p1Time(c);[].forEach.call(document.querySelectorAll('[data-p1t]'),function(x){x.textContent=t;});};tick();p1Iv=setInterval(tick,1000);}
     if(!document.querySelector('.fx1p-st')){var st=document.createElement('div');st.className='fx1p-st';st.innerHTML='<button type="button"><span class="m">'+g1(k,'اطلب','اطلبي')+' دلوقتي بـ '+k.p+' <s>'+k.o+'</s></span><span class="d">'+(k.fs===0?g1(k,'الدفع عند الاستلام · عاين قبل ما تدفع','الدفع عند الاستلام · عايني قبل ما تدفعي'):'شحن مجاني · الدفع عند الاستلام · لفترة محدودة')+'</span></button>';document.body.appendChild(st);document.body.classList.add('fx1p-pad');
       st.querySelector('button').addEventListener('click',function(){var ff=document.querySelector('.product_form_checkout');if(!ff)return;ff.scrollIntoView({behavior:'smooth',block:'start'});var n=ff.querySelector('[name=full_name]');if(n)setTimeout(function(){try{n.focus({preventScroll:true});}catch(e){}},700);});
