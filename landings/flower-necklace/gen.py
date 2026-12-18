@@ -1,4 +1,4 @@
-# python3 -I landings/flower-necklace/gen.py <P> <O> hero,hand,gold,silver -> description.html + create.json + payload.json
+# python3 -I landings/flower-necklace/gen.py 550 850 hero,pair,gold,silver,gold-macro,silver-worn,silver-box,silver-white,silver-worn2 -> description.html + create.json + payload.json
 import json,sys,os
 d=os.path.dirname(os.path.abspath(__file__))
 P,O=int(sys.argv[1]),int(sys.argv[2]); IM=sys.argv[3].split(',')
