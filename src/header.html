@@ -577,6 +577,14 @@ html.fx1p-lp .product_form_checkout>p:first-of-type::before{color:#2A1A0E}
 html.fx1p-lp .product_form_checkout .form_checkout_btn{background:#B8741A!important;box-shadow:0 14px 28px -14px rgba(110,67,12,.85)}
 html.fx1p-lp .product_form_checkout .form_checkout_btn::after,html.fx1p-lp .fx1p-st .d{color:#FBE3B0}
 html.fx1p-lp .fx1p-st button{background:#B8741A;box-shadow:0 14px 28px -12px rgba(110,67,12,.9)}
+html.fx1p-nk .fx1p-bar,html.fx1p-nk .fx1p-box,html.fx1p-nk .fx1p-save .a{background:#3B1530}
+html.fx1p-nk .fx1p-bar b,html.fx1p-nk .fx1p-box .h b,html.fx1p-nk .fx1p-box li::before,html.fx1p-nk .fx1p-save .a,html.fx1p-nk .fx1p-bar .it+.it::before{color:#F3C77A}
+html.fx1p-nk .fx1p-bar .t,html.fx1p-nk .fx1p-box .t{background:#F3C77A;color:#3B1530}
+html.fx1p-nk .fx1p-save .b{background:#FBE6EE;color:#6B2148}
+html.fx1p-nk .product_form_checkout>p:first-of-type::before{color:#3B1530}
+html.fx1p-nk .product_form_checkout .form_checkout_btn{background:#B5476E!important;box-shadow:0 14px 28px -14px rgba(107,33,72,.85)}
+html.fx1p-nk .product_form_checkout .form_checkout_btn::after,html.fx1p-nk .fx1p-st .d{color:#FCE3EC}
+html.fx1p-nk .fx1p-st button{background:#B5476E;box-shadow:0 14px 28px -12px rgba(107,33,72,.9)}
 
 .product_form_checkout .form_checkout_btn{animation:fx1pPulse 2.2s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.fx1p-bar .tk,.fx1p-st button,.fx1p-st button::after,.product_form_checkout .form_checkout_btn{animation:none}}
@@ -734,6 +742,32 @@ html.fxcp-lock,html.fxcp-lock body{overflow:hidden!important}
 .fxg.lp .g-box ul{grid-template-columns:1fr 1fr}
 .fxg.lp .g-box li{background:var(--gb);border-radius:12px;padding:9px 10px;font-size:14px;font-weight:600}
 .fxg.lp .g-box li::before{content:"✓";color:var(--gc);font-weight:800;margin-inline-end:6px}
+.fxg.nk{--gn:#3B1530;--gc:#B5476E;--gg:#F3C77A;--gb:#FCF3F5;color:#2E1E28}
+.fxg.nk section{border-color:#F1DDE4}
+.fxg.nk .g-k{background:#3B1530;color:#FCE3EC}
+.fxg.nk .g-cta{background:linear-gradient(135deg,#3B1530,#6B2148);box-shadow:0 8px 20px rgba(107,33,72,.3)}
+.fxg.nk .g-tr span,.fxg.nk .g-chips span{border-color:#F1DDE4}
+.fxg.nk .g-hook{background:radial-gradient(120% 90% at 50% 0%,#5A1E42 0%,#1E0A17 72%);border:0;color:#F1DCE5}
+.fxg.nk .g-hook h3{color:#fff}.fxg.nk .g-hook h3 b{color:#F3C77A}
+.fxg.nk .g-hook p{color:#E3C9D4}
+.fxg.nk .g-hook .q{display:grid;gap:8px;margin:12px 0 0}
+.fxg.nk .g-hook .q span{display:block;background:rgba(255,190,215,.09);border-radius:12px;padding:9px 12px;font-size:14.5px;line-height:1.6}
+.fxg.nk .g-say{display:grid;gap:8px;margin-top:12px}
+.fxg.nk .g-say b{font:800 15px/1.4 Alexandria,sans-serif;color:var(--gn)}
+.fxg.nk .g-say span{display:block;background:var(--gb);border-inline-start:4px solid var(--gc);border-radius:10px;padding:9px 12px;font-size:15px;font-weight:600;color:#5A2340}
+.fxg.nk .g-cmp th{padding:8px;font:700 13px/1.4 Alexandria,sans-serif;color:#7A6070;border-bottom:2px solid #F1DDE4;text-align:center}
+.fxg.nk .g-cmp th:last-child{color:var(--gc)}
+.fxg.nk .g-cmp td{text-align:center;font-size:14px;width:auto;color:#7A6F74;font-weight:500}
+.fxg.nk .g-cmp td:first-child{text-align:start;color:var(--gn);font-weight:700}
+.fxg.nk .g-cmp td:last-child{background:#FCF3F5;color:var(--gn)}
+.fxg.nk .g-fix{background:#FBE6EE;color:#6B2148}
+.fxg.nk .g-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fxg.nk .g-2>div{background:var(--gb);border-radius:14px;padding:8px 8px 12px;text-align:center}
+.fxg.nk .g-2 img{margin:0 0 8px;border-radius:10px;aspect-ratio:1;object-fit:cover}
+.fxg.nk .g-2 b{display:block;font:800 16px/1.4 Alexandria,sans-serif;color:var(--gn)}
+.fxg.nk .g-2 p{font-size:13px;line-height:1.6;color:#6B5A64}
+.fxg.nk .g-note{font-size:13px;color:#7A6A72;margin-top:10px}
+.fxg.nk .g-care{background:var(--gb)}
 
 </style>
 <script>
@@ -979,7 +1013,7 @@ html.fxcp-lock,html.fxcp-lock body{overflow:hidden!important}
   }
   /* ===== صفحة إتمام الطلب ===== */
   var CO={name:'باندل 5 قطع بانتي قطن Adjustable',price:'499',old:'830',img:'https://lh3.googleusercontent.com/d/1cj4V8lsdPvJmzx4i9eXbaWXp0knNOcWK=w300'};
-  function prodKey(){if(/stridewear|resha-?wear/i.test(location.hostname)){try{var q=sessionStorage.getItem('fxProd');if(q==='toe'||q==='grinder'||q==='uvvac'||q==='lamp')return q;}catch(e){}return 'slipper';}try{return sessionStorage.getItem('fxProd')||'bundle';}catch(e){return 'bundle';}}
+  function prodKey(){if(/stridewear|resha-?wear/i.test(location.hostname)){try{var q=sessionStorage.getItem('fxProd');if(q==='toe'||q==='grinder'||q==='uvvac'||q==='lamp'||q==='necklace')return q;}catch(e){}return 'slipper';}try{return sessionStorage.getItem('fxProd')||'bundle';}catch(e){return 'bundle';}}
   function cartInfo(){
     var box=document.querySelector('.checkout_cart_items_container');if(!box)return [];
     var li=[].slice.call(box.querySelectorAll('.checkout_cart_item'));
@@ -1078,7 +1112,7 @@ html.fxcp-lock,html.fxcp-lock body{overflow:hidden!important}
       eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'};
     function sv(k){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+I[k]+'</svg>';}
     b.innerHTML='<div class="hd"><div class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>'+
-      '<h1>طلبك وصلنا بنجاح!</h1><div class="sub">'+(prodKey()==='uvvac'?'شكراً إنك اختارتي مكنسة العتّة 3 في 1':prodKey()==='grinder'?'شكراً إنك اختارت المطحنة الكهربائية':prodKey()==='lamp'?'شكراً إنك اختارت الأباجورة الكلاسيكية':prodKey()==='slipper'||prodKey()==='toe'?'شكراً إنك اختارت الشبشب الجلد الطبيعي':prodKey()==='bodysuit'?'شكراً إنك اختارتي البودي الدانتيل':'شكراً إنك اختارتي باندل الـ5 قطع')+'</div></div>'+
+      '<h1>طلبك وصلنا بنجاح!</h1><div class="sub">'+(prodKey()==='uvvac'?'شكراً إنك اختارتي مكنسة العتّة 3 في 1':prodKey()==='grinder'?'شكراً إنك اختارت المطحنة الكهربائية':prodKey()==='lamp'?'شكراً إنك اختارت الأباجورة الكلاسيكية':prodKey()==='necklace'?'شكراً إنك اختارت سلسلة البوكيه.. هتفرّحها':prodKey()==='slipper'||prodKey()==='toe'?'شكراً إنك اختارت الشبشب الجلد الطبيعي':prodKey()==='bodysuit'?'شكراً إنك اختارتي البودي الدانتيل':'شكراً إنك اختارتي باندل الـ5 قطع')+'</div></div>'+
       '<div class="call" role="note"><span class="ic">'+sv('phone')+'</span><div><b>هنكلمك خلال 24 ساعة نأكد الطلب</b>'+
       '<p>رُدّي على المكالمة <strong>حتى لو الرقم غريب</strong>، من غير التأكيد مش هنقدر نشحن الأوردر.</p></div></div>'+
       '<div class="steps"><h2>اللي هيحصل دلوقتي</h2><ol>'+
@@ -1098,7 +1132,8 @@ html.fxcp-lock,html.fxcp-lock body{overflow:hidden!important}
     'handmade-leather-slipper':{p:600,o:850,t:'عرض <b>لفترة محدودة</b>',bar:'🔥 عرض <b>لفترة محدودة</b>',n:'الشبشب',img:{'أسود':'img/hm/black-studio','بني':'img/hm/brown-studio','بيج':'img/hm/beige-studio','رمادي':'img/hm/gray-studio'}},
     'electric-coffee-grinder':{p:500,o:830,fs:0,t:'عرض <b>لفترة محدودة</b>',bar:'🔥 عرض <b>لفترة محدودة</b>',n:'المطحنة',k:'grinder',img:{}},
     'uv-mite-vacuum':{p:599,o:990,fs:0,f:1,th:'uv',t:'عرض <b>لفترة محدودة</b>',bar:'🔥 عرض <b>لفترة محدودة</b>',n:'المكنسة',k:'uvvac',img:{}},
-    'classic-light-lamp':{p:499,o:850,fs:0,th:'lp',t:'عرض <b>لفترة محدودة</b>',bar:'🔥 عرض <b>لفترة محدودة</b>',n:'الأباجورة',k:'lamp',img:{}}
+    'classic-light-lamp':{p:499,o:850,fs:0,th:'lp',t:'عرض <b>لفترة محدودة</b>',bar:'🔥 عرض <b>لفترة محدودة</b>',n:'الأباجورة',k:'lamp',img:{}},
+    'flower-bouquet-necklace':{p:0,o:0,fs:0,th:'nk',t:'عرض <b>لفترة محدودة</b>',bar:'💐 عرض <b>لفترة محدودة</b>',n:'السلسلة',k:'necklace',img:{'جولد':'img/nk/gold','سيلفر':'img/nk/silver'}}
   };
   /* f:1 = لاند موجهة للستات: نصوص العرض بصيغة المؤنث */
   function g1(k,m,f){return k&&k.f?f:m;}
