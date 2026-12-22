@@ -5,12 +5,12 @@
  "slug": "couple-sets-panty",
  "hidden": true,
  "description": "<p>بانتي حريمي 95% قطن و5% ليكرا.</p>",
- "thumb": "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/cp/f-kl-black.webp",
+ "thumb": "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@0a1fb39fdc6298b0971f29e4db152eed64182e31/img/cp/f-kl-black.webp",
  "images": [
-  "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/cp/f-kl-black.webp",
-  "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/cp/f-ic-black.webp",
-  "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/cp/f-lt-black.webp",
-  "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/cp/f-tj-black.webp"
+  "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@0a1fb39fdc6298b0971f29e4db152eed64182e31/img/cp/f-kl-black.webp",
+  "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@0a1fb39fdc6298b0971f29e4db152eed64182e31/img/cp/f-ic-black.webp",
+  "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@0a1fb39fdc6298b0971f29e4db152eed64182e31/img/cp/f-lt-black.webp",
+  "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@0a1fb39fdc6298b0971f29e4db152eed64182e31/img/cp/f-tj-black.webp"
  ],
  "quantity": 0,
  "track_stock": false,
@@ -26,19 +26,19 @@
    "props": [
     {
      "name": "القفل",
-     "value": "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/cp/f-kl-black.webp"
+     "value": "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@0a1fb39fdc6298b0971f29e4db152eed64182e31/img/cp/f-kl-black.webp"
     },
     {
      "name": "الشفايف",
-     "value": "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/cp/f-ic-black.webp"
+     "value": "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@0a1fb39fdc6298b0971f29e4db152eed64182e31/img/cp/f-ic-black.webp"
     },
     {
      "name": "البطارية",
-     "value": "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/cp/f-lt-black.webp"
+     "value": "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@0a1fb39fdc6298b0971f29e4db152eed64182e31/img/cp/f-lt-black.webp"
     },
     {
      "name": "الفار",
-     "value": "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/cp/f-tj-black.webp"
+     "value": "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@0a1fb39fdc6298b0971f29e4db152eed64182e31/img/cp/f-tj-black.webp"
     }
    ]
   },

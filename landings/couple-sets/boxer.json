@@ -5,12 +5,12 @@
  "slug": "couple-sets",
  "hidden": true,
  "description": "<div class=\"fxcp\"><p>طقم بوكسر وبانتي للمتجوزين، الرسمتين بيكمّلوا بعض. 650 جنيه للطقم كله والشحن مجاني.</p></div>",
- "thumb": "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/cp/p-kl-black.webp",
+ "thumb": "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@0a1fb39fdc6298b0971f29e4db152eed64182e31/img/cp/p-kl-black.webp",
  "images": [
-  "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/cp/p-kl-black.webp",
-  "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/cp/p-ic-black.webp",
-  "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/cp/p-lt-black.webp",
-  "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/cp/p-tj-black.webp"
+  "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@0a1fb39fdc6298b0971f29e4db152eed64182e31/img/cp/p-kl-black.webp",
+  "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@0a1fb39fdc6298b0971f29e4db152eed64182e31/img/cp/p-ic-black.webp",
+  "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@0a1fb39fdc6298b0971f29e4db152eed64182e31/img/cp/p-lt-black.webp",
+  "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@0a1fb39fdc6298b0971f29e4db152eed64182e31/img/cp/p-tj-black.webp"
  ],
  "quantity": 0,
  "track_stock": false,
@@ -26,19 +26,19 @@
    "props": [
     {
      "name": "المفتاح",
-     "value": "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/cp/m-kl-black.webp"
+     "value": "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@0a1fb39fdc6298b0971f29e4db152eed64182e31/img/cp/m-kl-black.webp"
     },
     {
      "name": "آيس كريم",
-     "value": "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/cp/m-ic-black.webp"
+     "value": "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@0a1fb39fdc6298b0971f29e4db152eed64182e31/img/cp/m-ic-black.webp"
     },
     {
      "name": "سوبر تشارجر",
-     "value": "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/cp/m-lt-black.webp"
+     "value": "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@0a1fb39fdc6298b0971f29e4db152eed64182e31/img/cp/m-lt-black.webp"
     },
     {
      "name": "القط",
-     "value": "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/cp/m-tj-black.webp"
+     "value": "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@0a1fb39fdc6298b0971f29e4db152eed64182e31/img/cp/m-tj-black.webp"
     }
    ]
   },
