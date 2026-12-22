@@ -1,0 +1,1000 @@
+{
+ "name": "بوكسر رجالي من أطقم المتجوزين",
+ "price": 325,
+ "sale_price": 0,
+ "slug": "couple-sets",
+ "hidden": true,
+ "description": "<div class=\"fxcp\"><p>طقم بوكسر وبانتي للمتجوزين، الرسمتين بيكمّلوا بعض. 650 جنيه للطقم كله والشحن مجاني.</p></div>",
+ "thumb": "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/cp/p-kl-black.webp",
+ "images": [
+  "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/cp/p-kl-black.webp",
+  "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/cp/p-ic-black.webp",
+  "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/cp/p-lt-black.webp",
+  "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/cp/p-tj-black.webp"
+ ],
+ "quantity": 0,
+ "track_stock": false,
+ "disable_orders_for_no_stock": false,
+ "is_free_shipping": true,
+ "is_skip_cart": false,
+ "hide_related_products": true,
+ "buy_now_text": "اطلب دلوقتي",
+ "variations": [
+  {
+   "name": "الرسمة",
+   "type": "image",
+   "props": [
+    {
+     "name": "المفتاح",
+     "value": "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/cp/m-kl-black.webp"
+    },
+    {
+     "name": "آيس كريم",
+     "value": "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/cp/m-ic-black.webp"
+    },
+    {
+     "name": "سوبر تشارجر",
+     "value": "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/cp/m-lt-black.webp"
+    },
+    {
+     "name": "القط",
+     "value": "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/img/cp/m-tj-black.webp"
+    }
+   ]
+  },
+  {
+   "name": "اللون",
+   "type": "text",
+   "props": [
+    {
+     "name": "أسود",
+     "value": "أسود"
+    },
+    {
+     "name": "أبيض",
+     "value": "أبيض"
+    },
+    {
+     "name": "رمادي",
+     "value": "رمادي"
+    }
+   ]
+  },
+  {
+   "name": "المقاس",
+   "type": "text",
+   "props": [
+    {
+     "name": "L",
+     "value": "L"
+    },
+    {
+     "name": "XL",
+     "value": "XL"
+    },
+    {
+     "name": "2XL",
+     "value": "2XL"
+    },
+    {
+     "name": "3XL",
+     "value": "3XL"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "price": 325,
+   "sale_price": 0,
+   "quantity": 100,
+   "variation_props": [
+    {
+     "variation": "الرسمة",
+     "variation_prop": "المفتاح"
+    },
+    {
+     "variation": "اللون",
+     "variation_prop": "أسود"
+    },
+    {
+     "variation": "المقاس",
+     "variation_prop": "L"
+    }
+   ]
+  },
+  {
+   "price": 325,
+   "sale_price": 0,
+   "quantity": 100,
+   "variation_props": [
+    {
+     "variation": "الرسمة",
+     "variation_prop": "المفتاح"
+    },
+    {
+     "variation": "اللون",
+     "variation_prop": "أسود"
+    },
+    {
+     "variation": "المقاس",
+     "variation_prop": "XL"
+    }
+   ]
+  },
+  {
+   "price": 325,
+   "sale_price": 0,
+   "quantity": 100,
+   "variation_props": [
+    {
+     "variation": "الرسمة",
+     "variation_prop": "المفتاح"
+    },
+    {
+     "variation": "اللون",
+     "variation_prop": "أسود"
+    },
+    {
+     "variation": "المقاس",
+     "variation_prop": "2XL"
+    }
+   ]
+  },
+  {
+   "price": 325,
+   "sale_price": 0,
+   "quantity": 100,
+   "variation_props": [
+    {
+     "variation": "الرسمة",
+     "variation_prop": "المفتاح"
+    },
+    {
+     "variation": "اللون",
+     "variation_prop": "أسود"
+    },
+    {
+     "variation": "المقاس",
+     "variation_prop": "3XL"
+    }
+   ]
+  },
+  {
+   "price": 325,
+   "sale_price": 0,
+   "quantity": 100,
+   "variation_props": [
+    {
+     "variation": "الرسمة",
+     "variation_prop": "المفتاح"
+    },
+    {
+     "variation": "اللون",
+     "variation_prop": "أبيض"
+    },
+    {
+     "variation": "المقاس",
+     "variation_prop": "L"
+    }
+   ]
+  },
+  {
+   "price": 325,
+   "sale_price": 0,
+   "quantity": 100,
+   "variation_props": [
+    {
+     "variation": "الرسمة",
+     "variation_prop": "المفتاح"
+    },
+    {
+     "variation": "اللون",
+     "variation_prop": "أبيض"
+    },
+    {
+     "variation": "المقاس",
+     "variation_prop": "XL"
+    }
+   ]
+  },
+  {
+   "price": 325,
+   "sale_price": 0,
+   "quantity": 100,
+   "variation_props": [
+    {
+     "variation": "الرسمة",
+     "variation_prop": "المفتاح"
+    },
+    {
+     "variation": "اللون",
+     "variation_prop": "أبيض"
+    },
+    {
+     "variation": "المقاس",
+     "variation_prop": "2XL"
+    }
+   ]
+  },
+  {
+   "price": 325,
+   "sale_price": 0,
+   "quantity": 100,
+   "variation_props": [
+    {
+     "variation": "الرسمة",
+     "variation_prop": "المفتاح"
+    },
+    {
+     "variation": "اللون",
+     "variation_prop": "أبيض"
+    },
+    {
+     "variation": "المقاس",
+     "variation_prop": "3XL"
+    }
+   ]
+  },
+  {
+   "price": 325,
+   "sale_price": 0,
+   "quantity": 100,
+   "variation_props": [
+    {
+     "variation": "الرسمة",
+     "variation_prop": "المفتاح"
+    },
+    {
+     "variation": "اللون",
+     "variation_prop": "رمادي"
+    },
+    {
+     "variation": "المقاس",
+     "variation_prop": "L"
+    }
+   ]
+  },
+  {
+   "price": 325,
+   "sale_price": 0,
+   "quantity": 100,
+   "variation_props": [
+    {
+     "variation": "الرسمة",
+     "variation_prop": "المفتاح"
+    },
+    {
+     "variation": "اللون",
+     "variation_prop": "رمادي"
+    },
+    {
+     "variation": "المقاس",
+     "variation_prop": "XL"
+    }
+   ]
+  },
+  {
+   "price": 325,
+   "sale_price": 0,
+   "quantity": 100,
+   "variation_props": [
+    {
+     "variation": "الرسمة",
+     "variation_prop": "المفتاح"
+    },
+    {
+     "variation": "اللون",
+     "variation_prop": "رمادي"
+    },
+    {
+     "variation": "المقاس",
+     "variation_prop": "2XL"
+    }
+   ]
+  },
+  {
+   "price": 325,
+   "sale_price": 0,
+   "quantity": 100,
+   "variation_props": [
+    {
+     "variation": "الرسمة",
+     "variation_prop": "المفتاح"
+    },
+    {
+     "variation": "اللون",
+     "variation_prop": "رمادي"
+    },
+    {
+     "variation": "المقاس",
+     "variation_prop": "3XL"
+    }
+   ]
+  },
+  {
+   "price": 325,
+   "sale_price": 0,
+   "quantity": 100,
+   "variation_props": [
+    {
+     "variation": "الرسمة",
+     "variation_prop": "آيس كريم"
+    },
+    {
+     "variation": "اللون",
+     "variation_prop": "أسود"
+    },
+    {
+     "variation": "المقاس",
+     "variation_prop": "L"
+    }
+   ]
+  },
+  {
+   "price": 325,
+   "sale_price": 0,
+   "quantity": 100,
+   "variation_props": [
+    {
+     "variation": "الرسمة",
+     "variation_prop": "آيس كريم"
+    },
+    {
+     "variation": "اللون",
+     "variation_prop": "أسود"
+    },
+    {
+     "variation": "المقاس",
+     "variation_prop": "XL"
+    }
+   ]
+  },
+  {
+   "price": 325,
+   "sale_price": 0,
+   "quantity": 100,
+   "variation_props": [
+    {
+     "variation": "الرسمة",
+     "variation_prop": "آيس كريم"
+    },
+    {
+     "variation": "اللون",
+     "variation_prop": "أسود"
+    },
+    {
+     "variation": "المقاس",
+     "variation_prop": "2XL"
+    }
+   ]
+  },
+  {
+   "price": 325,
+   "sale_price": 0,
+   "quantity": 100,
+   "variation_props": [
+    {
+     "variation": "الرسمة",
+     "variation_prop": "آيس كريم"
+    },
+    {
+     "variation": "اللون",
+     "variation_prop": "أسود"
+    },
+    {
+     "variation": "المقاس",
+     "variation_prop": "3XL"
+    }
+   ]
+  },
+  {
+   "price": 325,
+   "sale_price": 0,
+   "quantity": 100,
+   "variation_props": [
+    {
+     "variation": "الرسمة",
+     "variation_prop": "آيس كريم"
+    },
+    {
+     "variation": "اللون",
+     "variation_prop": "أبيض"
+    },
+    {
+     "variation": "المقاس",
+     "variation_prop": "L"
+    }
+   ]
+  },
+  {
+   "price": 325,
+   "sale_price": 0,
+   "quantity": 100,
+   "variation_props": [
+    {
+     "variation": "الرسمة",
+     "variation_prop": "آيس كريم"
+    },
+    {
+     "variation": "اللون",
+     "variation_prop": "أبيض"
+    },
+    {
+     "variation": "المقاس",
+     "variation_prop": "XL"
+    }
+   ]
+  },
+  {
+   "price": 325,
+   "sale_price": 0,
+   "quantity": 100,
+   "variation_props": [
+    {
+     "variation": "الرسمة",
+     "variation_prop": "آيس كريم"
+    },
+    {
+     "variation": "اللون",
+     "variation_prop": "أبيض"
+    },
+    {
+     "variation": "المقاس",
+     "variation_prop": "2XL"
+    }
+   ]
+  },
+  {
+   "price": 325,
+   "sale_price": 0,
+   "quantity": 100,
+   "variation_props": [
+    {
+     "variation": "الرسمة",
+     "variation_prop": "آيس كريم"
+    },
+    {
+     "variation": "اللون",
+     "variation_prop": "أبيض"
+    },
+    {
+     "variation": "المقاس",
+     "variation_prop": "3XL"
+    }
+   ]
+  },
+  {
+   "price": 325,
+   "sale_price": 0,
+   "quantity": 100,
+   "variation_props": [
+    {
+     "variation": "الرسمة",
+     "variation_prop": "آيس كريم"
+    },
+    {
+     "variation": "اللون",
+     "variation_prop": "رمادي"
+    },
+    {
+     "variation": "المقاس",
+     "variation_prop": "L"
+    }
+   ]
+  },
+  {
+   "price": 325,
+   "sale_price": 0,
+   "quantity": 100,
+   "variation_props": [
+    {
+     "variation": "الرسمة",
+     "variation_prop": "آيس كريم"
+    },
+    {
+     "variation": "اللون",
+     "variation_prop": "رمادي"
+    },
+    {
+     "variation": "المقاس",
+     "variation_prop": "XL"
+    }
+   ]
+  },
+  {
+   "price": 325,
+   "sale_price": 0,
+   "quantity": 100,
+   "variation_props": [
+    {
+     "variation": "الرسمة",
+     "variation_prop": "آيس كريم"
+    },
+    {
+     "variation": "اللون",
+     "variation_prop": "رمادي"
+    },
+    {
+     "variation": "المقاس",
+     "variation_prop": "2XL"
+    }
+   ]
+  },
+  {
+   "price": 325,
+   "sale_price": 0,
+   "quantity": 100,
+   "variation_props": [
+    {
+     "variation": "الرسمة",
+     "variation_prop": "آيس كريم"
+    },
+    {
+     "variation": "اللون",
+     "variation_prop": "رمادي"
+    },
+    {
+     "variation": "المقاس",
+     "variation_prop": "3XL"
+    }
+   ]
+  },
+  {
+   "price": 325,
+   "sale_price": 0,
+   "quantity": 100,
+   "variation_props": [
+    {
+     "variation": "الرسمة",
+     "variation_prop": "سوبر تشارجر"
+    },
+    {
+     "variation": "اللون",
+     "variation_prop": "أسود"
+    },
+    {
+     "variation": "المقاس",
+     "variation_prop": "L"
+    }
+   ]
+  },
+  {
+   "price": 325,
+   "sale_price": 0,
+   "quantity": 100,
+   "variation_props": [
+    {
+     "variation": "الرسمة",
+     "variation_prop": "سوبر تشارجر"
+    },
+    {
+     "variation": "اللون",
+     "variation_prop": "أسود"
+    },
+    {
+     "variation": "المقاس",
+     "variation_prop": "XL"
+    }
+   ]
+  },
+  {
+   "price": 325,
+   "sale_price": 0,
+   "quantity": 100,
+   "variation_props": [
+    {
+     "variation": "الرسمة",
+     "variation_prop": "سوبر تشارجر"
+    },
+    {
+     "variation": "اللون",
+     "variation_prop": "أسود"
+    },
+    {
+     "variation": "المقاس",
+     "variation_prop": "2XL"
+    }
+   ]
+  },
+  {
+   "price": 325,
+   "sale_price": 0,
+   "quantity": 100,
+   "variation_props": [
+    {
+     "variation": "الرسمة",
+     "variation_prop": "سوبر تشارجر"
+    },
+    {
+     "variation": "اللون",
+     "variation_prop": "أسود"
+    },
+    {
+     "variation": "المقاس",
+     "variation_prop": "3XL"
+    }
+   ]
+  },
+  {
+   "price": 325,
+   "sale_price": 0,
+   "quantity": 100,
+   "variation_props": [
+    {
+     "variation": "الرسمة",
+     "variation_prop": "سوبر تشارجر"
+    },
+    {
+     "variation": "اللون",
+     "variation_prop": "أبيض"
+    },
+    {
+     "variation": "المقاس",
+     "variation_prop": "L"
+    }
+   ]
+  },
+  {
+   "price": 325,
+   "sale_price": 0,
+   "quantity": 100,
+   "variation_props": [
+    {
+     "variation": "الرسمة",
+     "variation_prop": "سوبر تشارجر"
+    },
+    {
+     "variation": "اللون",
+     "variation_prop": "أبيض"
+    },
+    {
+     "variation": "المقاس",
+     "variation_prop": "XL"
+    }
+   ]
+  },
+  {
+   "price": 325,
+   "sale_price": 0,
+   "quantity": 100,
+   "variation_props": [
+    {
+     "variation": "الرسمة",
+     "variation_prop": "سوبر تشارجر"
+    },
+    {
+     "variation": "اللون",
+     "variation_prop": "أبيض"
+    },
+    {
+     "variation": "المقاس",
+     "variation_prop": "2XL"
+    }
+   ]
+  },
+  {
+   "price": 325,
+   "sale_price": 0,
+   "quantity": 100,
+   "variation_props": [
+    {
+     "variation": "الرسمة",
+     "variation_prop": "سوبر تشارجر"
+    },
+    {
+     "variation": "اللون",
+     "variation_prop": "أبيض"
+    },
+    {
+     "variation": "المقاس",
+     "variation_prop": "3XL"
+    }
+   ]
+  },
+  {
+   "price": 325,
+   "sale_price": 0,
+   "quantity": 100,
+   "variation_props": [
+    {
+     "variation": "الرسمة",
+     "variation_prop": "سوبر تشارجر"
+    },
+    {
+     "variation": "اللون",
+     "variation_prop": "رمادي"
+    },
+    {
+     "variation": "المقاس",
+     "variation_prop": "L"
+    }
+   ]
+  },
+  {
+   "price": 325,
+   "sale_price": 0,
+   "quantity": 100,
+   "variation_props": [
+    {
+     "variation": "الرسمة",
+     "variation_prop": "سوبر تشارجر"
+    },
+    {
+     "variation": "اللون",
+     "variation_prop": "رمادي"
+    },
+    {
+     "variation": "المقاس",
+     "variation_prop": "XL"
+    }
+   ]
+  },
+  {
+   "price": 325,
+   "sale_price": 0,
+   "quantity": 100,
+   "variation_props": [
+    {
+     "variation": "الرسمة",
+     "variation_prop": "سوبر تشارجر"
+    },
+    {
+     "variation": "اللون",
+     "variation_prop": "رمادي"
+    },
+    {
+     "variation": "المقاس",
+     "variation_prop": "2XL"
+    }
+   ]
+  },
+  {
+   "price": 325,
+   "sale_price": 0,
+   "quantity": 100,
+   "variation_props": [
+    {
+     "variation": "الرسمة",
+     "variation_prop": "سوبر تشارجر"
+    },
+    {
+     "variation": "اللون",
+     "variation_prop": "رمادي"
+    },
+    {
+     "variation": "المقاس",
+     "variation_prop": "3XL"
+    }
+   ]
+  },
+  {
+   "price": 325,
+   "sale_price": 0,
+   "quantity": 100,
+   "variation_props": [
+    {
+     "variation": "الرسمة",
+     "variation_prop": "القط"
+    },
+    {
+     "variation": "اللون",
+     "variation_prop": "أسود"
+    },
+    {
+     "variation": "المقاس",
+     "variation_prop": "L"
+    }
+   ]
+  },
+  {
+   "price": 325,
+   "sale_price": 0,
+   "quantity": 100,
+   "variation_props": [
+    {
+     "variation": "الرسمة",
+     "variation_prop": "القط"
+    },
+    {
+     "variation": "اللون",
+     "variation_prop": "أسود"
+    },
+    {
+     "variation": "المقاس",
+     "variation_prop": "XL"
+    }
+   ]
+  },
+  {
+   "price": 325,
+   "sale_price": 0,
+   "quantity": 100,
+   "variation_props": [
+    {
+     "variation": "الرسمة",
+     "variation_prop": "القط"
+    },
+    {
+     "variation": "اللون",
+     "variation_prop": "أسود"
+    },
+    {
+     "variation": "المقاس",
+     "variation_prop": "2XL"
+    }
+   ]
+  },
+  {
+   "price": 325,
+   "sale_price": 0,
+   "quantity": 100,
+   "variation_props": [
+    {
+     "variation": "الرسمة",
+     "variation_prop": "القط"
+    },
+    {
+     "variation": "اللون",
+     "variation_prop": "أسود"
+    },
+    {
+     "variation": "المقاس",
+     "variation_prop": "3XL"
+    }
+   ]
+  },
+  {
+   "price": 325,
+   "sale_price": 0,
+   "quantity": 100,
+   "variation_props": [
+    {
+     "variation": "الرسمة",
+     "variation_prop": "القط"
+    },
+    {
+     "variation": "اللون",
+     "variation_prop": "أبيض"
+    },
+    {
+     "variation": "المقاس",
+     "variation_prop": "L"
+    }
+   ]
+  },
+  {
+   "price": 325,
+   "sale_price": 0,
+   "quantity": 100,
+   "variation_props": [
+    {
+     "variation": "الرسمة",
+     "variation_prop": "القط"
+    },
+    {
+     "variation": "اللون",
+     "variation_prop": "أبيض"
+    },
+    {
+     "variation": "المقاس",
+     "variation_prop": "XL"
+    }
+   ]
+  },
+  {
+   "price": 325,
+   "sale_price": 0,
+   "quantity": 100,
+   "variation_props": [
+    {
+     "variation": "الرسمة",
+     "variation_prop": "القط"
+    },
+    {
+     "variation": "اللون",
+     "variation_prop": "أبيض"
+    },
+    {
+     "variation": "المقاس",
+     "variation_prop": "2XL"
+    }
+   ]
+  },
+  {
+   "price": 325,
+   "sale_price": 0,
+   "quantity": 100,
+   "variation_props": [
+    {
+     "variation": "الرسمة",
+     "variation_prop": "القط"
+    },
+    {
+     "variation": "اللون",
+     "variation_prop": "أبيض"
+    },
+    {
+     "variation": "المقاس",
+     "variation_prop": "3XL"
+    }
+   ]
+  },
+  {
+   "price": 325,
+   "sale_price": 0,
+   "quantity": 100,
+   "variation_props": [
+    {
+     "variation": "الرسمة",
+     "variation_prop": "القط"
+    },
+    {
+     "variation": "اللون",
+     "variation_prop": "رمادي"
+    },
+    {
+     "variation": "المقاس",
+     "variation_prop": "L"
+    }
+   ]
+  },
+  {
+   "price": 325,
+   "sale_price": 0,
+   "quantity": 100,
+   "variation_props": [
+    {
+     "variation": "الرسمة",
+     "variation_prop": "القط"
+    },
+    {
+     "variation": "اللون",
+     "variation_prop": "رمادي"
+    },
+    {
+     "variation": "المقاس",
+     "variation_prop": "XL"
+    }
+   ]
+  },
+  {
+   "price": 325,
+   "sale_price": 0,
+   "quantity": 100,
+   "variation_props": [
+    {
+     "variation": "الرسمة",
+     "variation_prop": "القط"
+    },
+    {
+     "variation": "اللون",
+     "variation_prop": "رمادي"
+    },
+    {
+     "variation": "المقاس",
+     "variation_prop": "2XL"
+    }
+   ]
+  },
+  {
+   "price": 325,
+   "sale_price": 0,
+   "quantity": 100,
+   "variation_props": [
+    {
+     "variation": "الرسمة",
+     "variation_prop": "القط"
+    },
+    {
+     "variation": "اللون",
+     "variation_prop": "رمادي"
+    },
+    {
+     "variation": "المقاس",
+     "variation_prop": "3XL"
+    }
+   ]
+  }
+ ]
+}

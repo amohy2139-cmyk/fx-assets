@@ -1,0 +1,18 @@
+#!/usr/bin/env python3
+"""gen.py [ref] -> boxer.json / panty.json (EO product payloads). One set = 1 boxer line + 1 panty line in the same order, 325+325=650."""
+import json,sys,os
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+ref=sys.argv[1] if len(sys.argv)>1 else 'main'
+U=f'https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@{ref}/img/cp/'
+K=['kl','ic','lt','tj'];C=[('أسود','black'),('أبيض','white'),('رمادي','grey')]
+X={'boxer':dict(n='بوكسر رجالي من أطقم المتجوزين',slug='couple-sets',m='m',d=['المفتاح','آيس كريم','سوبر تشارجر','القط'],s=['L','XL','2XL','3XL'],sku='Lan061'),
+   'panty':dict(n='بانتي حريمي من أطقم المتجوزين',slug='couple-sets-panty',m='f',d=['القفل','الشفايف','البطارية','الفار'],s=['M','L','XL','2XL','3XL'],sku='Lan062')}
+for k,x in X.items():
+    v=[{'name':'الرسمة','type':'image','props':[{'name':d,'value':f'{U}{x["m"]}-{K[i]}-black.webp'} for i,d in enumerate(x['d'])]},
+       {'name':'اللون','type':'text','props':[{'name':c[0],'value':c[0]} for c in C]},
+       {'name':'المقاس','type':'text','props':[{'name':s,'value':s} for s in x['s']]}]
+    vs=[{'price':325,'sale_price':0,'quantity':100,'variation_props':[{'variation':'الرسمة','variation_prop':d},{'variation':'اللون','variation_prop':c[0]},{'variation':'المقاس','variation_prop':s}]} for d in x['d'] for c in C for s in x['s']]
+    img=[f'{U}p-{a}-black.webp' for a in K] if k=='boxer' else [f'{U}f-{a}-black.webp' for a in K]
+    desc='<div class="fxcp"><p>طقم بوكسر وبانتي للمتجوزين، الرسمتين بيكمّلوا بعض. 650 جنيه للطقم كله والشحن مجاني.</p></div>' if k=='boxer' else '<p>بانتي حريمي 95% قطن و5% ليكرا.</p>'
+    json.dump({'name':x['n'],'price':325,'sale_price':0,'slug':x['slug'],'hidden':True,'description':desc,'thumb':img[0],'images':img,'quantity':0,'track_stock':False,'disable_orders_for_no_stock':False,'is_free_shipping':True,'is_skip_cart':False,'hide_related_products':True,'buy_now_text':'اطلب دلوقتي','variations':v,'variants':vs},open(k+'.json','w'),ensure_ascii=False,indent=1)
+    print(k,len(vs))
