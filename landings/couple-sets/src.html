@@ -69,6 +69,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 .miss{background:#ffe1e3;margin-inline:-16px;padding-inline:16px;border-radius:0}.miss h3 span{color:#a80d2b;font-weight:700}
 .mix{background:#fff3d9;border:2px solid var(--gold);border-radius:14px;padding:10px 14px;margin-top:14px}
 .mix button{color:#a80d2b;font-weight:700;text-decoration:underline}
+.priv{display:flex;gap:12px;align-items:center;margin:18px 0 0;padding:12px 14px;border-radius:14px;background:#f3dcd3;color:var(--wine);font-size:15px;line-height:1.55}.priv svg{width:26px;height:26px;flex:none}#has .priv{margin:0 0 14px}
 .trust{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px}.trust li{display:flex;gap:10px;align-items:center}.trust svg{width:24px;height:24px;color:var(--red);flex:none}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
 .card{background:#fff;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line)}
@@ -115,6 +116,7 @@ input,select{width:100%;min-height:52px;border:2px solid var(--wine);border-radi
 <div id="szs"></div><p class="siznote">لو الوزن بين مقاسين، خدوا المقاس الأكبر.</p>
 <details class="guide"><summary>جدول المقاسات</summary><table><thead><tr><th>الوزن (كجم)</th><th>البانتي</th><th>البوكسر</th><th>عرض الوسط (سم)</th></tr></thead><tbody id="gt"></tbody></table><p>مقاس M للبانتي بس. الوزن تقريبي وممكن يختلف حسب طبيعة الجسم.</p></details>
 <button class="cta" data-add style="margin-top:20px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2M12 12v5M9.5 14.5h5"/></svg>أضف الطقم للسلة، 650 جنيه</button>
+<div class="priv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span><b>خصوصيتكم تهمّنا.</b> الطلب بيوصل في كرتونة سادة، من غير أي كتابة عليها.</span></div>
 <ul class="trust"><li><svg viewBox="0 0 24 24"><path d="M3 7h18v11H3zM3 11h18M7 15h3"/></svg>الشحن مجاني، والدفع كاش عند الاستلام</li><li><svg viewBox="0 0 24 24"><path d="M12 21C5 16 3 12 3 8.5a4.5 4.5 0 0 1 9-1 4.5 4.5 0 0 1 9 1C21 12 19 16 12 21z"/></svg>قطعتين في الطقم، وكل قطعة بمقاسها</li></ul></div></div>
 <section class="pad" id="all" style="padding-block:30px"><h2>كل الأطقم</h2><div class="cards" id="cards"></div></section>
 <section class="fab"><h2>ناعم من أول لمسة</h2><ul><li>95% قطن و5% ليكرا، للقطعتين.</li><li>قماش معالج بتقنية الكولنج عشان الراحة في الحر.</li><li>معالج ضد البكتيريا والانكماش.</li></ul></section>
@@ -122,7 +124,7 @@ input,select{width:100%;min-height:52px;border:2px solid var(--wine);border-radi
 </main>
 <div class="buybar" id="bar" hidden><div><span><b id="barn"></b><small id="bars"></small></span><button class="cta" data-add>أضف للسلة</button></div></div>
 <dialog id="dlg" aria-labelledby="dt"><div class="dh"><h2 id="dt">السلة</h2><button id="x" aria-label="اقفل السلة">×</button></div>
-<div class="pad" id="v1"><div id="items"></div><div id="has"><div class="ship"><span>الشحن</span><b>مجاني</b></div><div class="tot"><span>الإجمالي</span><span id="tt"></span></div><button class="cta" id="chk">كمّل الطلب</button></div><button class="sec" id="more">ضيف طقم كمان</button></div>
+<div class="pad" id="v1"><div id="items"></div><div id="has"><div class="ship"><span>الشحن</span><b>مجاني</b></div><div class="tot"><span>الإجمالي</span><span id="tt"></span></div><div class="priv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span><b>خصوصيتكم تهمّنا.</b> الطلب بيوصل في كرتونة سادة، من غير أي كتابة عليها.</span></div><button class="cta" id="chk">كمّل الطلب</button></div><button class="sec" id="more">ضيف طقم كمان</button></div>
 <form class="pad" id="v2" novalidate hidden><p id="sumt" style="font-weight:600"></p>
 <label for="name">الاسم<input id="name" autocomplete="name"></label>
 <label for="phone">رقم الموبايل<input id="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01xxxxxxxxx" dir="ltr" style="text-align:right"></label>
