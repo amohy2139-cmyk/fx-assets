@@ -10,7 +10,7 @@ css=s[s.index('<style>')+7:s.index('</style>')]
 body=s[s.index('</style></head><body>')+21:s.index('<script>\n{')]
 js=s[s.index('<script>\n{')+10:s.rindex('}\n</script>')] if '}\n</script>' in s else s[s.index('<script>\n{')+10:s.rindex('}')]
 css=sub(':root{',':host{',css)
-css=re.sub(r'\nhtml\{[^}]*\}','',css);css=sub('html{scroll-behavior:auto}','',css);css=sub('\nbody{','\n.w{',css)
+css=re.sub(r'\nhtml\{[^}]*\}','',css);css=sub('html{scroll-behavior:auto}','',css);css=sub('\nbody{','\n.w{all:initial;display:block;',css)
 css+='#shop,#all{scroll-margin-top:60px}'
 # order goes through EasyOrders' own checkout, so the demo form and success screen are dropped
 body=re.sub(r'<form class="pad" id="v2".*?</form>','',body,flags=re.S);body=re.sub(r'<div class="bye" id="v3".*?</div>','',body,flags=re.S)
