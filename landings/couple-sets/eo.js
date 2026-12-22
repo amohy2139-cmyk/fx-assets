@@ -24,4 +24,6 @@ const track=v=>{const id=(crypto.randomUUID?crypto.randomUUID():String(Date.now(
  try{window.ttq&&ttq.track('AddToCart',{contents:[{content_id:BOX,content_type:'product',content_name:'أطقم المتجوزين',quantity:1,price:v}],value:v,currency:'EGP'},{event_id:id})}catch(e){}};
 function start(mount){
  if(!document.getElementById('fxcsf')){const l=document.createElement('link');l.id='fxcsf';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700&family=Aref+Ruqaa:wght@700&display=swap';document.head.appendChild(l)}
- const go=()=>{const h=document.querySelector('.fxcs');if(h&&!h.shadowRoot)mount(h)};go();window.__fxcsScan=go}
+ const go=()=>{const h=document.querySelector('.fxcs');if(h&&!h.shadowRoot)mount(h)};go();window.__fxcsScan=go;
+ /* React may re-render the description after hydration, so keep checking */
+ setInterval(go,400);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go)}
