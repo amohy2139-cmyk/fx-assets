@@ -22,15 +22,17 @@ a=js.index("$('#gov').innerHTML");b=js.index("const io=new Inter");js=js[:a]+js[
 js=js[:js.index("const hot=window")]
 js=js.replace("$('#back').onclick=()=>open(0);","")
 js=re.sub(r"\$\('#v1'\)\.hidden=S\.view!==0;.*?`:'';","",js,flags=re.S)
+js=js.replace("same?same.q++:S.cart.push({...c,q:1});","same?same.q++:S.cart.push({...c,q:1});track(PR);");assert 'track(PR)' in js
 js=js.replace("$('#chk').onclick=()=>open(1)","$('#chk').onclick=goCheckout")
 js=js.replace("$=q=>document.querySelector(q),$$=q=>document.querySelectorAll(q)","$=q=>R.querySelector(q),$$=q=>R.querySelectorAll(q)")
 assert '$=q=>R.' in js
 js+=r"""
 const SK='fxcp';addEventListener('pagehide',()=>{try{sessionStorage.setItem(SK,JSON.stringify({...S,open:false}))}catch(e){}});
 try{const d=JSON.parse(sessionStorage.getItem(SK)||'null');if(d&&d.v===3)S={...S,...d,open:false,view:0}}catch(e){}
+addEventListener('pageshow',()=>{const b=$('#chk');b.disabled=false;b.textContent='كمّل الطلب'});
 S.who={'#zoj':'him','#zoja':'her'}[location.hash]||S.who;shop();cart();
 async function goCheckout(){const b=$('#chk');if(b.disabled)return;b.disabled=true;b.textContent='ثانية واحدة…';
- try{await window.__fxcpCheckout(S.cart.flatMap(s=>[{p:'boxer',design:P[s.h].b,color:C[s.hc][1],size:s.hs,q:s.q},{p:'panty',design:P[s.f].p,color:C[s.fc][1],size:s.fs,q:s.q}]))}
+ try{await window.__fxcpCheckout(S.cart.flatMap(s=>[{p:'boxer',design:P[s.h].b,color:C[s.hc][1],size:s.hs,q:s.q},{p:'panty',design:P[s.f].p,color:C[s.fc][1],size:s.fs,q:s.q}]),{who:S.who,sets:S.cart.map(s=>({n:nm(s),b:`بوكسر ${C[s.hc][1]} ${s.hs} + بانتي ${C[s.fc][1]} ${s.fs}`,q:s.q,m:mi(s),f:fi(s)}))})}
  catch(e){console.error('fxcp',e);b.disabled=false;b.textContent='كمّل الطلب';let m=$('#chke');if(!m){m=document.createElement('p');m.id='chke';m.className='err';m.setAttribute('role','alert');b.after(m)}m.textContent='حصلت مشكلة ومقدرناش نفتح صفحة الطلب. جرّبوا تاني.'}}
 """
 eo=open('eo.js',encoding='utf-8').read()
