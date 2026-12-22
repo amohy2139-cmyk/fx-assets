@@ -4,7 +4,7 @@
  "sale_price": 0,
  "slug": "couple-sets",
  "hidden": true,
- "description": "<style>#__next :not(:has(.fxcp)):not(.fxcp):not(.fxcp *):not([class*=toast]){display:none!important}#__next :has(.fxcp){display:block!important;padding:0!important;margin:0!important;max-width:none!important;width:auto!important;transform:none!important;overflow:visible!important;border:0!important;box-shadow:none!important}body{background:#1b060b!important}.fxcp{min-height:100vh;color:#fbf1ea;font:600 18px/1.7 Tahoma,sans-serif;text-align:center}.fxcp>p{padding:40vh 24px 0;margin:0}</style><div class=\"fxcp\"><p>طقم بوكسر وبانتي للمتجوزين، الرسمتين بيكمّلوا بعض. 650 جنيه للطقم كله والشحن مجاني.</p></div>",
+ "description": "<style>#__next :not(:has(.fxcs)):not(.fxcs):not(.fxcs *):not([class*=toast]){display:none!important}#__next :has(.fxcs){display:block!important;padding:0!important;margin:0!important;max-width:none!important;width:auto!important;transform:none!important;overflow:visible!important;border:0!important;box-shadow:none!important}body{background:#1b060b!important}.fxcs{min-height:100vh;color:#fbf1ea;font:600 18px/1.7 Tahoma,sans-serif;text-align:center}.fxcs>p{padding:40vh 24px 0;margin:0}</style><div class=\"fxcs\"><p>طقم بوكسر وبانتي للمتجوزين، الرسمتين بيكمّلوا بعض. 650 جنيه للطقم كله والشحن مجاني.</p></div>",
  "thumb": "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@0a1fb39fdc6298b0971f29e4db152eed64182e31/img/cp/p-kl-black.webp",
  "images": [
   "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@0a1fb39fdc6298b0971f29e4db152eed64182e31/img/cp/p-kl-black.webp",

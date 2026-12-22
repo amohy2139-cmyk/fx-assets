@@ -1056,7 +1056,7 @@ html.fxcp-lock,html.fxcp-lock body{overflow:hidden!important}
   function getCO(){
     var it=cartInfo();
     if(!it.length)return null;
-    if(it.every(function(x){return /^couple-sets(-panty)?$/.test(x.sl);})){var cp={};try{sessionStorage.setItem('fxProd','couple');cp=JSON.parse(sessionStorage.getItem('fxcpSets')||'{}');}catch(e){}
+    if(it.every(function(x){return /^couple-sets(-panty)?$/.test(x.sl);})){var cp={};try{sessionStorage.setItem('fxProd','couple');cp=JSON.parse(sessionStorage.getItem('fxcsSets')||'{}');}catch(e){}
       return {multi:true,couple:cp.sets||[],sig:'cp'+it.map(function(x){return x.sl+':'+x.q}).join('|')};}
     if(it.length>1)return {multi:true,sig:it.map(function(x){return x.sl+':'+x.q}).join('|')};
     var x=it[0],sig=x.sl+':'+x.q,isBody=/bodysuit|بودي/.test(x.sl+' '+x.nm),isToe=/toe|صباع/.test(x.sl+' '+x.nm),isSl=!isToe&&/slipper|شبشب/.test(x.sl+' '+x.nm);
@@ -1182,11 +1182,11 @@ html.fxcp-lock,html.fxcp-lock body{overflow:hidden!important}
     var vg=document.querySelector('.image_variation');
     if(vg&&!vg.parentNode.dataset.p1){vg.parentNode.dataset.p1='1';vg.parentNode.addEventListener('click',function(){setTimeout(p1Color,60);setTimeout(p1Color,300);});setTimeout(p1Color,300);}
   }
-  /* لاند أطقم المتجوزين: ملف منفصل cp.js من نفس نسخة fx.js، بيتحمّل بس لو الصفحة فيها .fxcp */
+  /* لاند أطقم المتجوزين: ملف منفصل cp.js من نفس نسخة fx.js، بيتحمّل بس لو الصفحة فيها .fxcs */
   var FXSRC=(document.currentScript||{}).src||'';
   function couple(){
-    if(!document.querySelector('.fxcp'))return;
-    if(window.__fxcp){if(window.__fxcpScan)window.__fxcpScan();return;}
+    if(!document.querySelector('.fxcs'))return;
+    if(window.__fxcs){if(window.__fxcsScan)window.__fxcsScan();return;}
     if(document.querySelector('script[data-cp]'))return;
     var s=document.createElement('script');s.setAttribute('data-cp','1');s.src=(/fx\.js/.test(FXSRC)?FXSRC.replace(/fx\.js.*$/,''):'https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@main/')+'cp.js';document.head.appendChild(s);
   }
@@ -1274,7 +1274,7 @@ html.fxcp-lock,html.fxcp-lock body{overflow:hidden!important}
   function isGift(){var r=document.querySelector('.fx');if(r&&/^\/products\//.test(location.pathname))return r.getAttribute('data-product')==='bodysuit';try{return sessionStorage.getItem('fxProd')==='bodysuit';}catch(e){return false;}}
   function conv(t){ if(!t||!/[؀-ۿ]/.test(t))return t; var o=t; RX.forEach(function(r){o=o.replace(r[0],r[1]);}); if(isGift())RXG.forEach(function(r){o=o.replace(r[0],r[1]);}); return o; }
   function aud(){
-    if(/stridewear|resha-?wear/i.test(location.hostname)){try{var fp=sessionStorage.getItem('fxProd');if(fp==='uvvac')return '';if(fp==='couple'&&(JSON.parse(sessionStorage.getItem('fxcpSets')||'{}').who==='her'))return '';}catch(e){}return 'him';}
+    if(/stridewear|resha-?wear/i.test(location.hostname)){try{var fp=sessionStorage.getItem('fxProd');if(fp==='uvvac')return '';if(fp==='couple'&&(JSON.parse(sessionStorage.getItem('fxcsSets')||'{}').who==='her'))return '';}catch(e){}return 'him';}
     var r=document.querySelector('.fx');
     if(r&&/^\/products\//.test(location.pathname)){ var a=r.getAttribute('data-aud')||''; try{sessionStorage.setItem('fxAud',a);}catch(e){} return a; }
     try{ return /^(bodysuit|slipper)$/.test(sessionStorage.getItem('fxProd')||'') ? (sessionStorage.getItem('fxAud')||'') : ''; }catch(e){ return ''; }
