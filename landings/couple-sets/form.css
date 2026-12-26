@@ -1,0 +1,12 @@
+/* EO's own order form, shown inside the landing (light DOM) */
+.fx1p-bar,.fx1p-st,.fxcs .fx1p-box{display:none!important}
+.fxcs .product_form_checkout{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;max-width:none!important;direction:rtl;text-align:right;color:#2a0810;font:400 16px/1.6 Alexandria,Tahoma,sans-serif;scroll-margin-top:76px}
+.fxcs .product_form_checkout>svg,.fxcs .product_form_checkout dl,.fxcs .product_form_checkout .in-product-quantity-counter{display:none!important}
+.fxcs .product_form_checkout>p:first-of-type{padding:0;margin:0 0 4px}
+.fxcs .product_form_checkout>p:first-of-type::before{content:"اكتبوا بياناتكم ونكلمكم نأكد الأوردر"!important;font:700 18px/1.5 Alexandria,Tahoma,sans-serif!important;color:#2a0810!important}
+.fxcs .product_form_checkout input,.fxcs .product_form_checkout select{border:2px solid #4a0f1d!important;border-radius:12px!important;background-color:#fff!important;min-height:54px;font-size:16px!important;color:#2a0810}
+.fxcs .product_form_checkout input::placeholder{color:#6d5a56}
+.fxcs .product_form_checkout input:focus,.fxcs .product_form_checkout select:focus{outline:3px solid #f0b465!important;outline-offset:1px}
+.fxcs .product_form_checkout .form_checkout_btn{background:#d3143a!important;box-shadow:0 5px 0 #8f0a25!important;margin-top:18px;width:100%}
+.fxcs .product_form_checkout .form_checkout_btn::before{content:var(--fxcta,"اطلب دلوقتي")!important}
+.fxcs .product_form_checkout .form_checkout_btn::after{content:"شحن مجاني، والدفع كاش عند الاستلام"!important;color:#fff!important;font-size:13px!important}
