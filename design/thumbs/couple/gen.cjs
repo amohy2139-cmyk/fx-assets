@@ -10,7 +10,7 @@ const set='طقم بوكسر ليه وبانتي ليها';
 const V={
  v1:{c:['#ffd27d','#2a0610'],h:ph('k1',7.7,2,.5,.6,0,960,560)+ph('k1',9.0,1.75,.47,.5,960,960,470)+'<div class="ln" style="top:954px"></div>'+tag('ليه','right:50px;top:610px')+tag('ليها','left:50px;top:1470px')+head('المفتاح معاه','والقفل معاها',795)},
  v2:{c:['#ffd27d','#2a0610'],h:ph('k1',3.12,1.75,.46,.5,0,1920,1130)+'<div class="sh"></div>'+lights+head('هدية راس السنة','مش ورود ولا شوكولاتة',330)+chip(set,1430)},
- v3:{c:['#ffd21f','#241a00'],h:ph('l1',7.2,1.3,.54,.3,0,960,800)+ph('k1',6.2,1.55,.55,.56,960,370,195)+ph('t2',8.15,1,.5,.54,1330,590,385)+'<div class="ln" style="top:954px"></div><div class="ln" style="top:1324px"></div>'+head('أنهي طقم','شبهكم؟ 😂',290)},
+ v3:{c:['#ffd21f','#241a00'],h:ph('l1',7.2,1.15,.54,.3,0,900,770)+ph('k1',6.2,1.35,.55,.56,900,340,180)+ph('t2',8.15,1,.5,.54,1240,680,370)+'<div class="ln" style="top:894px"></div><div class="ln" style="top:1234px"></div>'+head('أنهي طقم','شبهكم؟ 😂',290)},
  v4:{c:['#ffd21f','#241a00'],h:ph('l1',1.42,1,.5,.42,0,960,325)+ph('l1',9.9,2.3,.5,.68,960,960,450)+'<div class="ln" style="top:954px"></div>'+head('هو الشاحن','وهي البطارية',812)},
  v5:{c:['#ff9a4d','#2e0d04'],h:ph('i2',4.8,1,.5,.5,0,1920,960)+'<div class="sh2"></div>'+lights+head('هدية راس السنة لمراتك','بلاش المكررة',1355)}};
 const css=`@font-face{font-family:A;src:url(/f/alexandria-arabic-wght-normal.woff2);font-weight:100 900;unicode-range:U+0600-06FF}@font-face{font-family:A;src:url(/f/alexandria-latin-wght-normal.woff2);font-weight:100 900}
