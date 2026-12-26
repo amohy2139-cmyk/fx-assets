@@ -6,10 +6,10 @@ const P=[
 {k:'tj',n:'طقم القط والفار',b:'القط',p:'الفار',y:'هو بيجري، وهي بتضحك عليه.'}];
 const C=[['black','أسود','#17171a'],['white','أبيض','#fff'],['grey','رمادي','#96989e']];
 const PR=650,egp=n=>n.toLocaleString('en-US')+' جنيه',FS=[['M','50-60',36],['L','60-70',38],['XL','70-80',40],['2XL','80-90',42],['3XL','90-95',44]],HS=FS.slice(1);
-const NEW=()=>({v:4,who:null,h:0,f:0,hc:0,fc:0,hs:null,fs:null,q:1,g:0,miss:false,cart:[]});
+const NEW=()=>({v:5,who:null,h:0,f:0,hc:0,fc:0,hs:null,fs:null,q:1,g:0,miss:false});
 let S=NEW();
-/* the order = saved sets + the set being picked now, once both sizes are chosen */
-const full=()=>!!(S.hs&&S.fs),part=()=>!full()&&!!(S.hs||S.fs),cur=()=>({h:S.h,f:S.f,hc:S.hc,fc:S.fc,hs:S.hs,fs:S.fs,q:S.q}),all=()=>full()?[...S.cart,cur()]:S.cart;
+/* the order = the set being picked, once both sizes are chosen (one design per order, any quantity) */
+const full=()=>!!(S.hs&&S.fs),cur=()=>({h:S.h,f:S.f,hc:S.hc,fc:S.fc,hs:S.hs,fs:S.fs,q:S.q}),all=()=>full()?[cur()]:[];
 const T=(m,f)=>S.who==='her'?f:m,ok=()=>S.h===S.f;
 const mi=s=>`${B}/m-${P[s.h].k}-${C[s.hc][0]}.webp`,fi=s=>`${B}/f-${P[s.f].k}-${C[s.fc][0]}.webp`;
 const nm=s=>s.h===s.f?P[s.h].n:`طقم مكس: ${P[s.h].b} مع ${P[s.f].p}`,cnt=()=>all().reduce((a,b)=>a+b.q,0);
@@ -28,11 +28,11 @@ function shop(){const y=ok(),two=y&&S.hc===S.fc;if(!two)S.g=0;
  $('#barn').textContent=nm(S);$('#bars').textContent=egp(PR)+'، شحن مجاني';
  $('#hero').classList.toggle('him',S.who==='him');$('#hero').classList.toggle('her',S.who==='her');save()}
 function cart(){const n=cnt(),L=all();$('#cnt').textContent=n;
- $('#items').innerHTML=L.map((s,i)=>{const now=full()&&i===L.length-1;return `<div class="li"><div class="im"><img src="${mi(s)}" alt=""><img src="${fi(s)}" alt=""></div><div><b>${nm(s)}</b><small>بوكسر ${C[s.hc][1]}، مقاس ${s.hs}</small><small>بانتي ${C[s.fc][1]}، مقاس ${s.fs}</small><b>${egp(PR*s.q)}</b><div class="qt"><button data-q="1" data-i="${i}" aria-label="زوّد">+</button><span>${s.q}</span><button data-q="-1" data-i="${i}" aria-label="قلّل" ${s.q<2?'disabled':''}>−</button>${now?'<button class="edit" data-e>غيّر الاختيار</button>':`<button class="rm" data-i="${i}" data-q="0">شيل</button>`}</div></div></div>`}).join('')+(full()?'':`<button class="pick" data-e>${S.cart.length?(part()?'كمّلوا مقاسات الطقم الجديد':'اختاروا مقاسات طقم كمان لو عايزين'):'اختاروا المقاسين الأول عشان الطقم يتضاف هنا'}</button>`);
- $('#more').hidden=!full();$('#tt').textContent=egp(PR*(n||1));
+ $('#items').innerHTML=L.map(s=>`<div class="li"><div class="im"><img src="${mi(s)}" alt=""><img src="${fi(s)}" alt=""></div><div><b>${nm(s)}</b><small>بوكسر ${C[s.hc][1]}، مقاس ${s.hs}</small><small>بانتي ${C[s.fc][1]}، مقاس ${s.fs}</small><b>${egp(PR*s.q)}</b><div class="qt"><button data-q="1" aria-label="زوّد">+</button><span>${s.q}</span><button data-q="-1" aria-label="قلّل" ${s.q<2?'disabled':''}>−</button><button class="edit" data-e>غيّر الاختيار</button></div></div></div>`).join('')+(full()?'':`<button class="pick" data-e>اختاروا المقاسين الأول عشان الطقم يتضاف هنا</button>`);
+ $('#tt').textContent=egp(PR*(n||1));
  host.style.setProperty('--fxcta',`"اطلب ${n===2?'الطقمين':n>2?'الـ '+n+' أطقم':'الطقم'} بـ ${egp(PR*(n||1))}"`);save()}
 /* false = something is still missing; takes them to it */
-function ready(){if(full()||(S.cart.length&&!part()))return true;S.miss=true;shop();const f=S.who==='her'?['fs','hs']:['hs','fs'];$('#o-'+f.find(k=>!S[k])).scrollIntoView({block:'center'});return false}
+function ready(){if(full())return true;S.miss=true;shop();const f=S.who==='her'?['fs','hs']:['hs','fs'];$('#o-'+f.find(k=>!S[k])).scrollIntoView({block:'center'});return false}
 let told=false;const picked=()=>{cart();if(full()&&!told){told=true;track(PR)}};
 const keep=(b,box)=>{const d=b.dataset;shop();$(`${box} [data-k="${d.k}"]${d.s?`[data-s="${d.s}"]`:`[data-i="${d.i}"]`}`)?.focus({preventScroll:true})};
 $$('[data-w]').forEach(b=>b.onclick=()=>{S.who=b.dataset.w;shop();setTimeout(()=>$('#shop').scrollIntoView(),matchMedia('(prefers-reduced-motion:reduce)').matches?0:500)});
@@ -45,13 +45,12 @@ $('#cards').innerHTML=P.map((x,i)=>`<div class="card"><div class="im"><img src="
 $('#cards').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const i=+b.dataset.c;S.h=S.f=i;S.hc=S.fc=i%2?2:0;S.g=0;shop();cart();$('#shop').scrollIntoView()};
 const toOrder=()=>$('#order').scrollIntoView();
 $('#cartb').onclick=toOrder;$('#buy').onclick=()=>{if(ready())(host.querySelector('.product_form_checkout')||$('#order')).scrollIntoView({block:'start'})};
-$('#more').onclick=()=>{const c=cur(),same=S.cart.find(s=>Object.keys(c).every(k=>k==='q'||s[k]===c[k]));same?same.q+=c.q:S.cart.push(c);Object.assign(S,{hs:null,fs:null,q:1,miss:false});told=false;shop();cart();$('#shop').scrollIntoView()};
 $('#items').onclick=e=>{const b=e.target.closest('button');if(!b)return;if('e' in b.dataset){(full()?$('#shop'):$('#szs')).scrollIntoView();return}
- const i=+b.dataset.i,q=+b.dataset.q,s=S.cart[i]||S;if(!q)S.cart.splice(i,1);else s.q=Math.max(1,s.q+q);cart()};
+ S.q=Math.max(1,S.q+ +b.dataset.q);cart()};
 /* sticky bar: hidden on the hero and while the order section is on screen */
 const seen={},io=new IntersectionObserver(es=>{es.forEach(e=>seen[e.target.id]=e.isIntersecting);$('#bar').hidden=!!(seen.hero||seen.order)},{rootMargin:'-120px 0px -80px'});io.observe($('#hero'));io.observe($('#order'));
 
-try{const d=JSON.parse(sessionStorage.getItem(SK)||'null');if(d&&d.v===4)S={...S,...d}}catch(e){}
+try{const d=JSON.parse(sessionStorage.getItem(SK)||'null');if(d&&d.v===5)S={...S,...d}}catch(e){}
 S.who={'#zoj':'him','#zoja':'her'}[location.hash]||S.who;told=full();shop();cart();
 const say=t=>{$('#msg').hidden=!t;$('#msg').textContent=t||''};
 order.now={ready,

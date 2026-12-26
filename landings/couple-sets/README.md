@@ -7,3 +7,4 @@
 - `gen.py <image sha> <cp.js sha>` rebuilds boxer.json / panty.json; PATCH needs the full payload. The page pins cp.js by sha, so after a change: build, push, gen, push, PATCH.
 - Rollback to the checkout-page version: PATCH with boxer.json from b24f7e210ad3c8adb6523bc67941055be48400e0.
 - `fx.js` loads cp.js only on pages with `.fxcs` (`.fxcp` is the coupon popup), and `onePage()` skips them.
+- One design per order (Ahmed, 2026-12-26: no "add another set" button); quantity +/- repeats the same set.
