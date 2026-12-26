@@ -17,6 +17,9 @@
  "disable_orders_for_no_stock": false,
  "is_free_shipping": true,
  "is_skip_cart": false,
+ "is_one_page_checkout": false,
+ "is_checkout_before_description": false,
+ "is_quantity_hidden": true,
  "hide_related_products": true,
  "buy_now_text": "اطلب دلوقتي",
  "variations": [
