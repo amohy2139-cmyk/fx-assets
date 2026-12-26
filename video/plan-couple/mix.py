@@ -41,7 +41,8 @@ for i,s in enumerate(P['shots'][1:]):
 for k,t in P['sfx']:put(k,t,.8)
 w=wave.open(out+'.fx.wav','wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(R);w.writeframes((np.clip(fx[:n]*.55,-1,1)*32767).astype('<i2').tobytes());w.close()
 vo=glob.glob(f"{vod}/*{P['vo']}*")[0];m,off,vol=P['mus'];e=P.get('voEnd',99)
-fc=(f"[1:a]atrim=0:{e},asetpts=PTS-STARTPTS,afade=t=out:st={min(e,D)-.08}:d=0.08,highpass=f=70,apad,atrim=0:{D},asplit[v][k];"
+cut=P.get('cut');sel=f"aselect='not(between(t,{cut[0]},{cut[1]}))',asetpts=N/SR/TB," if cut else ''
+fc=(f"[1:a]atrim=0:{e},asetpts=PTS-STARTPTS,{sel}afade=t=out:st={min(e,D)-.08}:d=0.08,highpass=f=70,apad,atrim=0:{D},asplit[v][k];"
 f"[2:a]atrim={off}:{off+D},asetpts=PTS-STARTPTS,aresample={R},volume={vol*1.7},afade=t=in:d=0.05,afade=t=out:st={D-.9}:d=0.9[m0];[m0][k]sidechaincompress=threshold=.03:ratio=5:attack=15:release=350[m];"
 f"[v][m][3:a]amix=inputs=3:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=9,aresample={R},aformat=channel_layouts=stereo[a]")
 subprocess.run(['ffmpeg','-v','error','-y','-i',vid,'-i',vo,'-stream_loop','2','-i',f'{musd}/{m}.mp3','-i',out+'.fx.wav','-filter_complex',fc,'-map','0:v','-map','[a]','-c:v','copy','-c:a','aac','-b:a','192k','-movflags','+faststart','-t',str(D),out],check=True)
