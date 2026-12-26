@@ -48,10 +48,12 @@ const track=v=>{const id=(crypto.randomUUID?crypto.randomUUID():String(Date.now(
  try{window.snaptr&&snaptr('track','ADD_CART',{currency:'EGP',price:v,item_ids:[BOX],event_id:id})}catch(e){}
  try{window.ttq&&ttq.track('AddToCart',{contents:[{content_id:BOX,content_type:'product',content_name:'أطقم المتجوزين',quantity:1,price:v}],value:v,currency:'EGP'},{event_id:id})}catch(e){}};
 /* bring EO's form into the landing's order section; only once React has taken it over, or hydration breaks */
-let t0=0;
+let t0=0,kept=null;
 function moveForm(h){
  const f=[...document.querySelectorAll('.product_form_checkout')].find(x=>!h.contains(x)),was=h.querySelector('.product_form_checkout');
- if(f&&Object.keys(f).some(k=>k.startsWith('__reactProps'))){if(was)was.remove();f.slot='form';h.appendChild(f);order.now.formIn();return}
+ if(f&&Object.keys(f).some(k=>k.startsWith('__reactProps'))){if(was)was.remove();kept=f;f.slot='form';h.appendChild(f);order.now.formIn();return}
+ /* EO re-wrote the description and took .fxcs, with the form in it, off the page: React still owns that form, so put it back */
+ if(!f&&!was&&kept&&!kept.isConnected){window.__fxcsBack=(window.__fxcsBack||0)+1;h.appendChild(kept);order.now.formIn();return}
  if(!was&&document.readyState==='complete'){t0=t0||Date.now();if(Date.now()-t0>6000)order.now.noForm()}}
 function start(mount){
  if(!document.getElementById('fxcsf')){const l=document.createElement('link');l.id='fxcsf';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700&family=Aref+Ruqaa:wght@700&display=swap';document.head.appendChild(l);
