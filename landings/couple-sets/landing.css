@@ -95,3 +95,21 @@ footer{background:var(--dark);color:#fbeee6;padding:18px 16px 26px;font-size:14p
 .qt .edit{width:auto;border:0;font-size:15px}
 #order .err{margin:0 0 12px}
 #chk{margin-top:14px}
+/* add-ons in the order section */
+.up{margin-top:20px;padding:16px 12px 12px;border-radius:18px;background:var(--cream);border:1px solid var(--line)}
+.up h3{font-size:19px;line-height:1.45;padding-inline:4px}.up>p{font-size:15px;margin-top:2px;padding-inline:4px}
+.up h4{margin:14px 4px 8px;font-size:16px;line-height:1.5;color:var(--wine)}
+.ux{margin-top:8px;background:#fff;border:2px solid var(--line);border-radius:14px;overflow:hidden}
+.ux.on{border-color:var(--wine)}
+.ux .r{display:grid;grid-template-columns:76px 1fr auto;gap:10px;padding:8px;align-items:center}
+.ux .ph{height:92px;width:76px;border-radius:10px;overflow:hidden;background:#fff;border:1px solid var(--line);position:relative;display:grid;place-items:center}
+.ux .ph img{width:100%;height:100%;object-fit:contain}.ux .ph.cv img{object-fit:cover}.ux .ph.rd{background:#f3e4dc}
+.ux .ph svg{position:absolute;bottom:3px;left:3px;width:22px;height:22px;padding:4px;border-radius:50%;background:rgba(74,15,29,.85);color:#fff}
+.ux b.n{display:block;font-size:16px;line-height:1.4}.ux small{display:block;font-size:13px;line-height:1.5}
+.ux .pr{display:block;font-size:17px;color:#a80d2b;line-height:1.45}
+.ux .add{min-width:66px;min-height:46px;padding:0 10px;border-radius:12px;font-weight:700;font-size:15px;background:var(--red);color:#fff}
+.ux .rm{min-width:66px;min-height:46px;padding:0 10px;border-radius:12px;font-weight:700;font-size:15px;border:2px solid var(--wine);color:var(--wine)}
+.ux .big{padding:0 8px 8px}.ux .big img{width:100%;max-height:440px;object-fit:contain;border-radius:10px;background:#fff}.ux .big.rd img{background:#f3e4dc}
+.ux .set{padding:0 10px 12px}.ux .set .col{margin:2px 0 10px}.ux .set p{font-weight:600;font-size:15px;margin:0 0 8px}
+.sum .ln{display:flex;justify-content:space-between;gap:12px;font-size:15px;padding-top:8px}
+.up .skip{display:block;width:100%;margin-top:8px;font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:4px;color:var(--wine)}

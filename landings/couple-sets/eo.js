@@ -1,8 +1,8 @@
 /* EasyOrders side of the landing.
-   One set = two EO products, but EO's one-page form can only order the product it sits on. So the form is EO's own (validation, captcha,
+   One set = two EO products, each add-on is one more, but EO's one-page form can only order the product it sits on. So the form is EO's own (validation, captcha,
    pixels, thanks page), and its request is turned into the checkout page's request: all pieces go in the guest cart, then the cart is ordered. */
-const API='https://api.easy-orders.net/api/v1/cart-items',SLUG={boxer:'couple-sets',panty:'couple-sets-panty'},BOX='8df3ad01-8016-46fe-a264-774e3ff6c734',BOXP=325;
-const prods={};
+const API='https://api.easy-orders.net/api/v1/cart-items',SLUG={boxer:'couple-sets',panty:'couple-sets-panty','x-gown':'couple-gown','x-floral':'couple-floral','x-lace':'couple-lace','x-boxer':'couple-boxer'},BOX='8df3ad01-8016-46fe-a264-774e3ff6c734',BOXP=325;
+const prods={},dead=new Set(); /* dead: add-ons whose product didn't load */
 function product(k){return prods[k]=prods[k]||fetch('/products/'+SLUG[k]).then(r=>{if(!r.ok)throw Error('product '+r.status);return r.text()}).then(t=>{
  const p=JSON.parse(new DOMParser().parseFromString(t,'text/html').getElementById('__NEXT_DATA__').textContent).props.pageProps.product;
  if(!p||!(p.variants||[]).length)throw Error('no variants');return p}).catch(e=>{delete prods[k];throw e})}
@@ -12,9 +12,9 @@ const order={now:null}; /* the mounted landing's view of the order */
 async function fill(){
  const g=guest();if(!g)throw Error('no guest id');
  const lines=order.now.lines();if(!lines.length)throw Error('empty order');
- const P={boxer:await product('boxer'),panty:await product('panty')},sum={};
- lines.forEach(l=>{const want=[l.design,l.color,l.size],v=P[l.p].variants.find(v=>want.every((x,i)=>v.variation_props.some(q=>q.variation===['الرسمة','اللون','المقاس'][i]&&q.variation_prop===x)));
-  if(!v)throw Error('variant '+want);(sum[v.id]=sum[v.id]||{product_id:P[l.p].id,variant_id:v.id,quantity:0,guest_id:g,metadata:{}}).quantity+=l.q});
+ const P={},sum={};await Promise.all([...new Set(lines.map(l=>l.p))].map(async k=>{P[k]=await product(k)}));
+ lines.forEach(l=>{const v=P[l.p].variants.find(v=>Object.entries(l.v).every(([n,x])=>v.variation_props.some(q=>q.variation===n&&q.variation_prop===x)));
+  if(!v)throw Error('variant '+l.p+' '+Object.values(l.v));(sum[v.id]=sum[v.id]||{product_id:P[l.p].id,variant_id:v.id,quantity:0,guest_id:g,metadata:{}}).quantity+=l.q});
  const url='/guest?guest_id='+g+'&limit=100&join=product.variants.variationProps';
  /* the whole cart gets ordered, so anything left from before (ours or another product) must go first */
  for(const o of (await req(url)).filter(x=>x.quantity>0))await req('/'+o.id,'PATCH',{quantity:0});
