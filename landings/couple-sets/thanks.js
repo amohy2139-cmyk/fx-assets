@@ -4,11 +4,11 @@ const API='https://api.easy-orders.net/api/v1/',PR=650,HOURS=3;
 const COL=[['black','أسود','#17171a'],['white','أبيض','#fff'],['grey','رمادي','#96989e']];
 /* from(his boxer size, her panty size) = the add-on size to start from, by weight; null = don't offer it */
 const ADD={
-gown:{n:'قميص نوم ستان',d:'ستان ودانتيل على الصدر',ph:2,w:'f',pr:340,c:[['red','أحمر','#c4101c'],['white','أبيض','#fff']],sz:[['L','65-75'],['XL','75-85'],['2XL','85-100']],from:(h,f)=>({L:'L',XL:'XL','2XL':'2XL','3XL':'2XL'})[f]},
-floral:{n:'قميص نوم ورد',d:'شيفون بدانتيل أبيض',ph:3,w:'f',pr:349,sz:[['مقاس واحد','60-100']],from:(h,f)=>f==='M'?null:'مقاس واحد'},
-lace:{n:'طقم لانجيري 3 قطع',d:'روب ستان وبرا وأندر، أبيض',ph:5,w:'f',pr:499,sz:[['L','70-82'],['XL','82-94'],['2XL','94-105']],from:(h,f)=>({XL:'L','2XL':'XL','3XL':'XL'})[f]},
-boxer:{n:'بوكسر سادة',d:'قطن وليكرا، من غير رسمة',ph:1,w:'m',pr:269,c:COL,sz:[['L','60-70'],['XL','70-80'],['2XL','80-90'],['3XL','90-95']],from:h=>h}};
-/* ph = how many photos: x-<key>[-colour]-1..n.webp, and -t.webp for the row */
+gown:{n:'قميص نوم ستان',f:['ستان مستورد ناعم','دانتيل على الصدر','حمالة متحركة'],ph:2,pr:340,c:[['red','أحمر','#c4101c'],['white','أبيض','#fff']],sz:[['L','65-75'],['XL','75-85'],['2XL','85-100']],from:(h,f)=>({L:'L',XL:'XL','2XL':'2XL','3XL':'2XL'})[f]},
+floral:{n:'قميص نوم ورد',f:['شيفون خفيف مطبوع','أطراف دانتيل أبيض','لحد وزن 100 كيلو'],ph:3,pr:349,sz:[['مقاس واحد','60-100']],from:(h,f)=>f==='M'?null:'مقاس واحد'},
+lace:{n:'طقم لانجيري 3 قطع',f:['روب ستان مستورد','برا دانتيل','أندر دانتيل'],ph:5,pr:499,sz:[['L','70-82'],['XL','82-94'],['2XL','94-105']],from:(h,f)=>({XL:'L','2XL':'XL','3XL':'XL'})[f]},
+boxer:{n:'بوكسر رجالي سادة',f:['قطن 95% وليكرا','تقنية كولنج للحر','أستك مريح'],ph:1,pr:269,c:COL,sz:[['L','60-70'],['XL','70-80'],['2XL','80-90'],['3XL','90-95']],from:h=>h}};
+/* f = why it's worth the price, facts from the supplier's sheet. ph = how many photos: x-<key>[-colour]-1..n.webp, and -t.webp for the row */
 const egp=n=>n.toLocaleString('en-US')+' جنيه',load=(k,d)=>{try{return JSON.parse(sessionStorage.getItem(k))||d}catch(e){return d}},store=(k,v)=>{try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const mp=(n,x)=>{try{window.fxMp&&window.fxMp(n,x)}catch(e){}},wait=ms=>new Promise(r=>setTimeout(r,ms));
 const getOrder=async id=>{const r=await fetch(API+'orders/public/'+id);if(!r.ok)throw Error('order '+r.status);const j=await r.json(),o=j.data||j;if(!(+o.total_cost>0))throw Error('order without total');return o};
@@ -41,7 +41,7 @@ window.__fxcsThanks=function(box,before){
  const size=/بوكسر (\S+) (\S+) \+ بانتي (\S+) (\S+)/.exec(m.sets[0].b)||[],[,hc,hs,,fs]=size;
  const X={};for(const k in ADD){const s=hs&&ADD[k].from(hs,fs);if(s)X[k]={on:false,s,c:k==='boxer'?Math.max(0,COL.findIndex(c=>c[1]===hc)):0}}
  const K=Object.keys(X),on=()=>K.filter(k=>X[k].on),sum=a=>a.reduce((t,i)=>t+i.pr,0);
- const pic=(k,i)=>`${B}/x-${k}${ADD[k].c?'-'+ADD[k].c[X[k].c][0]:''}-${i}.webp`,img=k=>pic(k,'t'),who=k=>ADD[k].w==='f'?(m.who==='her'?'ليكي':'ليها'):(m.who==='him'?'ليك':'ليه');
+ const pic=(k,i)=>`${B}/x-${k}${ADD[k].c?'-'+ADD[k].c[X[k].c][0]:''}-${i}.webp`,img=k=>pic(k,'t'),feats=k=>`<ul class=\"ft\">${ADD[k].f.map(x=>`<li>${x}</li>`).join('')}</ul>`;
  const item=k=>({k,n:ADD[k].n,pr:ADD[k].pr,color:ADD[k].c?ADD[k].c[X[k].c][1]:'',size:X[k].s,im:img(k)}),ds=i=>[i.color,i.size==='مقاس واحد'?i.size:'مقاس '+i.size].filter(Boolean).join('، ');
  const offer=()=>K.length&&!st.done&&order&&order.status!=='created'&&!(Date.now()-Date.parse(order.created_at)>HOURS*36e5);
  const opt=k=>{const p=ADD[k],x=X[k];return(p.c?`<div class="ch">${p.c.map((c,i)=>`<button data-k="${k}" data-c="${i}" aria-pressed="${x.c===i}"><i style="background:${c[2]}"></i>${c[1]}</button>`).join('')}</div>`:'')+(p.sz.length>1?`<div class="ch z">${p.sz.map(z=>`<button data-k="${k}" data-s="${z[0]}" aria-pressed="${x.s===z[0]}">${z[0]}<small>${z[1]} كجم</small></button>`).join('')}</div>`:'<p class="one1">مقاس واحد، من 60 لـ 100 كيلو</p>')};
@@ -56,7 +56,7 @@ window.__fxcsThanks=function(box,before){
   ${st.unsure?'<p class="warn" role="alert">طلبكم الأساسي متسجّل. بس مقدرناش نتأكد إن الإضافة نزلت عليه، فقولولنا عليها في مكالمة التأكيد.</p>':''}
   <div class="call">${PHONE}<span><b>هنكلمكم خلال 24 ساعة نأكد الطلب</b>ردّوا حتى لو الرقم غريب، وبعدها بنشحنه على طول.</span></div></section>
   ${show?`<div class="tear"></div><section class="rc two"><span class="tag">اختياري، لأصحاب الطلب بس</span><h2>تحبوا تزوّدوا حاجة في نفس الكرتونة؟</h2><p>أسعار خاصة مع طلبكم، في الصفحة دي بس، ومن غير شحن زيادة.</p>
-  ${K.map(k=>`<div class="ln"><button class="ph" data-zoom="${k}" aria-label="كبّروا صورة ${ADD[k].n}"><img src="${img(k)}" alt=""><i>${LENS}</i></button><button class="m" role="checkbox" aria-checked="${X[k].on}" data-tg="${k}"><span class="tx">${ADD[k].n}<small>${who(k)}${X[k].on?'، '+ds(item(k)):''}</small><span class="pr">+ ${egp(ADD[k].pr)}</span></span><span class="ck">${tick()}</span></button>${X[k].on?`<div class="op">${opt(k)}</div>`:''}</div>`).join('')}
+  ${K.map(k=>`<div class="ln"><button class="ph" data-zoom="${k}" aria-label="كبّروا صورة ${ADD[k].n}"><img src="${img(k)}" alt=""><i>${LENS}</i></button><button class="m" role="checkbox" aria-checked="${X[k].on}" data-tg="${k}"><span class="tx">${ADD[k].n}${feats(k)}${X[k].on?`<small>${ds(item(k))}</small>`:''}<span class="pr">+ ${egp(ADD[k].pr)}</span></span><span class="ck">${tick()}</span></button>${X[k].on?`<div class="op">${opt(k)}</div>`:''}</div>`).join('')}
   ${bad?`<p class="warn" role="alert">${bad}</p>`:''}
   ${n?`<div class="nw"><div><span>الإضافة</span><span>+ ${egp(sum(g.map(item)))}</span></div><div><span>الإجمالي الجديد</span><span data-n>${egp(total+sum(g.map(item)))}</span></div></div><button class="cta" data-add ${busy?'disabled':''}>${busy?'ثانية واحدة…':`ضيفوا ${word(n)} على طلبنا`}</button><button class="no lt" data-no ${busy?'disabled':''}>لا، سيبوا الطلب زي ما هو</button>`:'<button class="no" data-no>لا شكرًا، طلبنا تمام كده</button>'}</section>`:''}</div>`}
  const finish=()=>{st.done=true;store(KEY,st);draw();host.scrollIntoView()};
@@ -64,7 +64,7 @@ window.__fxcsThanks=function(box,before){
  let zk='';const zoom=()=>{const k=zk,p=ADD[k],n=p.ph,each=f=>Array.from({length:n},(_,i)=>f(i)).join('');dlg.setAttribute('aria-label',p.n);
   dlg.innerHTML=`<button class="x" data-x aria-label="اقفل"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="sl" tabindex="0" aria-label="صور ${p.n}">${each(i=>`<img src="${pic(k,i+1)}" alt="${p.n}، صورة ${i+1} من ${n}">`)}</div>
   ${n>1?`<div class="tb">${each(i=>`<button data-i="${i}" aria-label="صورة ${i+1}" aria-current="${!i}"><img src="${pic(k,i+1)}" alt=""></button>`)}</div>`:''}
-  <div class="bt"><div class="nm"><span>${p.n}<small>${p.d}</small></span><span class="pr">+ ${egp(p.pr)}</span></div>${p.c?`<div class="ch">${p.c.map((c,i)=>`<button data-c="${i}" aria-pressed="${X[k].c===i}"><i style="background:${c[2]}"></i>${c[1]}</button>`).join('')}</div>`:''}<button class="cta" data-pick>${X[k].on?'تمام، ارجعوا للفاتورة':'اختاروا دي'}</button></div>`;
+  <div class="bt"><div class="nm"><span>${p.n}</span><span class="pr">+ ${egp(p.pr)}</span></div>${feats(k)}${p.c?`<div class="ch">${p.c.map((c,i)=>`<button data-c="${i}" aria-pressed="${X[k].c===i}"><i style="background:${c[2]}"></i>${c[1]}</button>`).join('')}</div>`:''}<button class="cta" data-pick>${X[k].on?'تمام، ارجعوا للفاتورة':'اختاروا دي'}</button></div>`;
   const sl=dlg.querySelector('.sl'),tb=[...dlg.querySelectorAll('.tb button')];sl.onscroll=()=>{const i=Math.round(Math.abs(sl.scrollLeft)/sl.clientWidth);tb.forEach((b,j)=>b.setAttribute('aria-current',i===j))}};
  dlg.onclick=e=>{if(e.target===dlg)return dlg.close();const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if('x' in d)return dlg.close();
