@@ -52,14 +52,3 @@ dialog::backdrop{background:rgba(27,6,11,.86)}
 .ft{list-style:none;margin:4px 0 0;padding:0;font-weight:400;font-size:14px;line-height:1.6}.ft li{position:relative;padding-inline-start:20px}
 .ft li::before{content:"";position:absolute;right:0;top:5px;width:13px;height:13px;background:#b9822f;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
 .bt .ft{margin:0;font-size:15px}
-/* the sheet */
-.sh{margin:auto auto 0;max-height:94dvh;border-radius:20px 20px 0 0;overscroll-behavior:contain}
-.sh[open]{animation:up .38s cubic-bezier(.2,.8,.3,1)}.sh::backdrop{background:rgba(27,6,11,.62)}
-@keyframes up{from{transform:translateY(100%)}}@media(prefers-reduced-motion:reduce){.sh[open]{animation:none}}
-.okl{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--ok);color:#fff;font-weight:700;font-size:15px;padding:8px 16px}.okl svg{width:20px;stroke-width:3.4}
-.ps{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;height:clamp(170px,36dvh,340px);background:#f4e8e2}.ps::-webkit-scrollbar{display:none}
-.ps img{height:100%;width:auto;flex:none;max-width:none}
-.sb{padding:10px 16px 0;display:grid;gap:8px}.sb p:not(.warn){font-size:15px;margin-top:-8px}.sb .ft{display:flex;flex-wrap:wrap;column-gap:14px;margin:0}.sb .warn{margin:0}
-.szl{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;margin:-6px 0}.szl button{text-decoration:underline;font-weight:700;padding:0 4px}
-.sf{position:sticky;bottom:0;background:#fff;padding:6px 16px 10px}.sf .cta{margin:0;min-height:56px}.sf .no{border:0;min-height:48px;margin-top:8px}
-#sht{outline:0}
