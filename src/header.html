@@ -786,6 +786,13 @@ html.fxcp-lock,html.fxcp-lock body{overflow:hidden!important}
 .fxg.nk .g-war li::before{content:"✓";color:var(--gc);font-weight:800;margin-inline-end:6px}
 @media (prefers-reduced-motion:reduce){.fxg.nk .g-wr,.fxg.nk .g-wr::after,.fxg.nk .g-wr i,.fxg.nk .g-war .sh{animation:none}}
 
+/* الطلب ما اتبعتش: رسالة واضحة فوق زرار الطلب (fxOrd) */
+.fxord{direction:rtl;text-align:right;margin:14px 0 12px;padding:13px 15px;border-radius:14px;border:2px solid #D92D20;background:#FEF3F2;color:#7A1A12;font:500 15px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif}
+.fxord b{display:block;font-weight:700;font-size:16px;color:#B42318}
+.fxord p{margin:2px 0 0;font-size:15px}
+.fxord button{display:block;width:100%;min-height:48px;margin-top:10px;border:0;border-radius:12px;background:#B42318;color:#fff;font:700 16px/1.3 "IBM Plex Sans Arabic",Tahoma,sans-serif;cursor:pointer}
+.fxord button:focus-visible{outline:3px solid #7A1A12;outline-offset:2px}
+.fxord-bad{border-color:#D92D20!important;box-shadow:0 0 0 3px rgba(217,45,32,.15)!important}
 </style>
 <script>
 (function(){
@@ -1473,5 +1480,86 @@ html.fxcp-lock,html.fxcp-lock body{overflow:hidden!important}
   })();
   setInterval(function(){keep();thanksLog();assign();},2500);
   window.fxCoupon={show:function(){shown=false;try{sessionStorage.removeItem(SS);}catch(e){}var g=st.g,d=st.d;st={g:g,d:d};save();show('manual');},state:function(){return st;},group:function(){return AB;},apply:apply};
+})();
+/* ===== fxOrd: الطلب ما يضيعش (2026-12-28) =====
+   EO logs a "missed order" whenever a submit fails. This block, on every order form:
+   1. cleans the phone numbers, and drops an incomplete optional second number instead of letting it stop the order;
+   2. says next to the button that the order was not sent, and why;
+   3. when EO or the network refuses the order, offers "send again" (EO itself wrongly says "you reached the order limit"). */
+(function(){
+  var FORMS='.product_form_checkout form,#checkout-form',BTN='#checkout-form .checkout_button button,.product_form_checkout button[type=submit],.product_form_checkout .form_checkout_btn';
+  var LIMIT='لقد وصلت إلى الحد الأقصى للطلبات التي يمكنك إنشاؤها',NOTSENT='الطلب لسه ما اتبعتش',UNSURE='ما وصلناش تأكيد للطلب',lastFail=0,lastMsg=NOTSENT,lastLog='';
+  function mp(n,x){try{window.fxMp&&window.fxMp(n,x);}catch(e){}}
+  function clean(v){
+    v=String(v||'').replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632;}).replace(/[۰-۹]/g,function(c){return c.charCodeAt(0)-1776;}).replace(/\D/g,'');
+    v=v.replace(/^(?:00)?20(?=0?1[0125]\d{8}$)/,'');
+    return /^1[0125]\d{8}$/.test(v)?'0'+v:v;
+  }
+  var good=function(v){return /^01[0125]\d{8}$/.test(v);};
+  function put(el,v){
+    if(el.value===v)return;
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(el,v);
+    el.dispatchEvent(new Event('input',{bubbles:true}));
+  }
+  function formOf(t){return t&&t.closest&&(t.closest(FORMS)||((t=t.closest('.product_form_checkout'))&&t.querySelector('form')));}
+  function clear(f){[].forEach.call(document.querySelectorAll('.fxord'),function(x){x.remove();});if(f)[].forEach.call(f.querySelectorAll('.fxord-bad'),function(x){x.classList.remove('fxord-bad');});}
+  function box(f,lines,retry,title){
+    clear(f);var b=f.querySelector('.form_checkout_btn')||f.querySelector('.checkout_button')||f.querySelector('button[type=submit]');if(!b)return null;
+    var d=document.createElement('div');d.className='fxord';d.setAttribute('role','alert');
+    var h=document.createElement('b');h.textContent=title||NOTSENT;d.appendChild(h);
+    lines.forEach(function(t){var p=document.createElement('p');p.textContent=t;d.appendChild(p);});
+    if(retry){var r=document.createElement('button');r.type='button';r.textContent='إعادة إرسال الطلب';r.addEventListener('click',function(){var s=f.querySelector(BTN)||document.querySelector(BTN);clear(f);if(s)s.click();});d.appendChild(r);}
+    b.parentNode.insertBefore(d,b);return d;
+  }
+  /* true = stop the submit here. EO still gets the ones it refuses itself, so it keeps logging the customer's number for a call back */
+  function check(f){
+    var q=function(n){return f.querySelector('[name='+n+']');},ph=q('phone'),alt=q('phone_alt'),nm=q('full_name'),ad=q('address'),bad=[],msg=[],stop=false,v;
+    if(!ph)return false;
+    if(alt&&alt.value){v=clean(alt.value);if(!good(v)){v='';mp('Order Alt Phone Dropped');}put(alt,v);}
+    if(ph.value){v=clean(ph.value);put(ph,v);}else v='';
+    if(nm&&nm.value.trim().length<3){bad.push(nm);msg.push('الاسم مكتوب ناقص.');}
+    if(!good(v)){bad.push(ph);stop=v.length>=11;
+      msg.push(!v?'رقم الموبايل فاضي، ومن غيره مش هنعرف نأكد الطلب.':v.length!==11?'رقم الموبايل لازم يكون 11 رقم. المكتوب '+v.length+' رقم.':'رقم الموبايل مش مظبوط. لازم يبدأ بـ 010 أو 011 أو 012 أو 015.');}
+    if(ad&&ad.value.trim().length<3){bad.push(ad);msg.push('العنوان مكتوب ناقص.');}
+    if(!bad.length){clear(f);lastLog='';return false;}
+    box(f,msg);bad.forEach(function(x){x.classList.add('fxord-bad');});
+    var k=bad.map(function(x){return x.name;}).join();if(k!==lastLog){lastLog=k;mp('Order Invalid',{fields:k,phone_len:v.length});}
+    if(stop)setTimeout(function(){try{bad[0].focus({preventScroll:true});}catch(e){}bad[0].scrollIntoView({behavior:'smooth',block:'center'});},0);
+    return stop;
+  }
+  function guard(e){
+    var t=e.target;if(!t||!t.closest)return;
+    if(e.type==='click'&&!t.closest(BTN))return;
+    var f=formOf(t);if(f&&check(f)){e.preventDefault();e.stopImmediatePropagation();}
+  }
+  document.addEventListener('click',guard,true);document.addEventListener('submit',guard,true);
+  document.addEventListener('input',function(e){if(e.isTrusted&&e.target.classList&&e.target.classList.contains('fxord-bad')){e.target.classList.remove('fxord-bad');var f=formOf(e.target);if(f&&!f.querySelector('.fxord-bad'))clear(f);}},true);
+
+  function failed(status,code){
+    /* no response: the order may have arrived, so don't claim it was not sent */
+    lastMsg=status?NOTSENT:UNSURE;lastFail=status===429?0:Date.now();mp('Order Failed',{status:status,code:code||''});
+    /* the couple-sets landing adds its own second way to order (its "كمّل الطلب" button) under the form */
+    var cs=!!document.querySelector('.fxcs'),lim=status===429||code==='PHONE_ORDER_DAILY_LIMIT_REACHED',blk=code==='BLOCKED_PHONE';
+    var f=document.querySelector(FORMS);if(!f)return;
+    var m=!status?'النت قطع قبل ما يوصلنا رد. البيانات لسه مكتوبة زي ما هي.':blk?'الرقم ده مش مقبول عندنا. ممكن تجربة رقم تاني.':lim?'وصلنا قبل كده طلبات من نفس الموبايل أو نفس النت. ممكن المحاولة تاني بعد شوية.':'حصلت مشكلة عندنا والبيانات لسه مكتوبة زي ما هي.';
+    if(cs&&!blk&&!lim)m+=' ممكن المتابعة من زرار "كمّل الطلب" تحت.';
+    setTimeout(function(){var d=box(f,[m],!cs&&!blk,lastMsg);if(d)d.scrollIntoView({behavior:'smooth',block:'center'});},60);
+  }
+  var open=XMLHttpRequest.prototype.open;
+  XMLHttpRequest.prototype.open=function(m,u){
+    if(/^post$/i.test(m)&&/\/orders\/guest(\/single)?(\?|$)/.test(String(u))){
+      var x=this,seen=false,once=function(s,c){if(!seen){seen=true;failed(s,c);}};
+      x.addEventListener('load',function(){var j={};try{j=JSON.parse(x.responseText)||{};}catch(e){}
+        if(x.status>=400)once(x.status,j.tenant_reason||j.error_code);
+        else if(j.status==='created')mp('Order Blocked By EO');});
+      ['error','timeout','abort'].forEach(function(t){x.addEventListener(t,function(){once(0);});});
+    }
+    return open.apply(this,arguments);
+  };
+  /* EO shows its "order limit" text for every failure: say what really happened */
+  new MutationObserver(function(){
+    if(Date.now()-lastFail>8000)return;
+    [].forEach.call(document.querySelectorAll('[role=status]'),function(t){var w=document.createTreeWalker(t,4),n;while(n=w.nextNode())if(n.data===LIMIT)n.data=lastMsg;});
+  }).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
 })();
 </script>

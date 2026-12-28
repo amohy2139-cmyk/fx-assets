@@ -178,3 +178,10 @@ Notes:
 - Currently live on **bejama** (paused store, used for testing): products created 2026-12-10 — `atahadak` (53d2e661-bbba-4699-a992-779e5bc92e91), `30-nights`, `last-night-2026`, `full-collection`. Prices are placeholders (199/149/149, bundle 349 instead of 497); keep `data.js` in sync with EO prices.
 - beyna store itself: n8n gateway `AoecGQM7zOLsVJr5` (credential "EasyOrders API - beyna"); API returned "Store not active or has over due" until the store is activated.
 - EO digital products: `is_digital:true` via API fails with "invalid digital type" — set the product as digital and upload the PDF from the dashboard. PDFs never go in this repo (it is public via jsDelivr).
+
+## الطلبات المفقودة: بلوك fxOrd في src/header.html (2026-12-28)
+- إيزي أوردر بيسجّل "طلب مفقود" لما الإرسال يفشل: خانة قصيرة، أو رقم تاني (اختياري) ناقص، أو أي عطل سيرفر/نت.
+- البلوك شغال على كل الفورمات (one-page و`/checkout`): بينضّف الرقم (عربي، مسافات، +20)، بيمسح الرقم التاني لو ناقص، بيوقف الرقم اللي 11 خانة أو أكتر ومش موبايل مصري، وبيكتب فوق الزرار "الطلب لسه ما اتبعتش" والسبب. الرقم الأقصر بيعدي لإيزي أوردر عشان يفضل يتسجل مفقود ونكلمه.
+- عند فشل السيرفر/النت: زرار "إعادة إرسال الطلب"، وفي أطقم المتجوزين بيوجّه لزرار "كمّل الطلب". لو مفيش رد خالص العنوان "ما وصلناش تأكيد للطلب" لأن الطلب ممكن يكون وصل.
+- Mixpanel (من غير بيانات شخصية): `Order Invalid`, `Order Failed`, `Order Alt Phone Dropped`, `Order Blocked By EO`.
+- في الـ mock: الكابتشا لازم ترد على `turnstile:reset` بتوكن جديد، و`cart-items` لازم يرجّع `price` و`product`، وإلا إيزي أوردر بيفضّي السلة في `/checkout`.
