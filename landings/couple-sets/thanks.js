@@ -6,7 +6,7 @@ const COL=[['black','أسود','#17171a'],['white','أبيض','#fff'],['grey','�
 const ADD={
 gown:{n:'قميص نوم ستان',f:['ستان مستورد ناعم','دانتيل على الصدر','حمالة متحركة'],ph:2,pr:340,c:[['red','أحمر','#c4101c'],['white','أبيض','#fff']],sz:[['L','65-75'],['XL','75-85'],['2XL','85-100']],from:(h,f)=>({L:'L',XL:'XL','2XL':'2XL','3XL':'2XL'})[f]},
 floral:{n:'قميص نوم ورد',f:['شيفون خفيف مطبوع','أطراف دانتيل أبيض','لحد وزن 100 كيلو'],ph:3,pr:349,sz:[['مقاس واحد','60-100']],from:(h,f)=>f==='M'?null:'مقاس واحد'},
-lace:{n:'طقم لانجيري 3 قطع',f:['روب ستان مستورد','برا دانتيل','أندر دانتيل'],ph:5,pr:499,sz:[['L','70-82'],['XL','82-94'],['2XL','94-105']],from:(h,f)=>({XL:'L','2XL':'XL','3XL':'XL'})[f]},
+lace:{n:'طقم لانجيري 4 قطع',f:['روب ستان مستورد','حزام للروب','برا وأندر دانتيل'],ph:5,pr:499,sz:[['L','70-82'],['XL','82-94'],['2XL','94-105']],from:(h,f)=>({XL:'L','2XL':'XL','3XL':'XL'})[f]},
 boxer:{n:'بوكسر رجالي سادة',f:['قطن 95% وليكرا','تقنية كولنج للحر','أستك مريح'],ph:1,pr:269,c:COL,sz:[['L','60-70'],['XL','70-80'],['2XL','80-90'],['3XL','90-95']],from:h=>h}};
 /* f = why it's worth the price, facts from the supplier's sheet. ph = how many photos: x-<key>[-colour]-1..n.webp, and -t.webp for the row */
 const egp=n=>n.toLocaleString('en-US')+' جنيه',load=(k,d)=>{try{return JSON.parse(sessionStorage.getItem(k))||d}catch(e){return d}},store=(k,v)=>{try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}};

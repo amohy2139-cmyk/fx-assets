@@ -7,7 +7,7 @@ C={'أحمر':'red','أبيض':'white','أسود':'black','رمادي':'grey'}
 # key: slug, name, price, colors, sizes   (Vendoor code)
 X={'gown':('couple-gown','قميص نوم ستان',340,['أحمر','أبيض'],['L','XL','2XL']),              # Lan038
    'floral':('couple-floral','قميص نوم ورد',349,[],['مقاس واحد']),                            # Lan050
-   'lace':('couple-lace','طقم لانجيري 3 قطع أبيض',499,[],['L','XL','2XL']),                   # Lan037, white
+   'lace':('couple-lace','طقم لانجيري 4 قطع أبيض',499,[],['L','XL','2XL']),                   # Lan037, white
    'boxer':('couple-boxer','بوكسر رجالي سادة',269,['أسود','أبيض','رمادي'],['L','XL','2XL','3XL'])} # Lan052
 for k,(slug,name,price,cs,ss) in X.items():
     img=[f'{U}x-{k}-{C[c]}.webp' for c in cs] or [f'{U}x-{k}.webp']
