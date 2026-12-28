@@ -1,0 +1,78 @@
+/* The page after a couple-set order: a receipt that says the order is placed, then an optional add-on for the same order.
+   Data: fxcsSets (written by eo.js when the order is sent) + EO's own public order endpoint. No fxcsSets = fx.js shows the usual page. */
+const LIVE=false; /* false: the add-on part shows only on a phone that opened a page with ?up=1. The receipt always shows. */
+const API='https://api.easy-orders.net/api/v1/',PR=650,HOURS=3;
+const COL=[['black','أسود','#17171a'],['white','أبيض','#fff'],['grey','رمادي','#96989e']];
+/* from(his boxer size, her panty size) = the add-on size to start from, by weight; null = don't offer it */
+const ADD={
+gown:{n:'قميص نوم ستان',w:'f',pr:340,c:[['red','أحمر','#c4101c'],['white','أبيض','#fff']],sz:[['L','65-75'],['XL','75-85'],['2XL','85-100']],from:(h,f)=>({L:'L',XL:'XL','2XL':'2XL','3XL':'2XL'})[f]},
+floral:{n:'قميص نوم ورد',w:'f',pr:349,sz:[['مقاس واحد','60-100']],from:(h,f)=>f==='M'?null:'مقاس واحد'},
+lace:{n:'طقم لانجيري 3 قطع',w:'f',pr:499,sz:[['L','70-82'],['XL','82-94'],['2XL','94-105']],from:(h,f)=>({XL:'L','2XL':'XL','3XL':'XL'})[f]},
+boxer:{n:'بوكسر سادة',w:'m',pr:269,c:COL,sz:[['L','60-70'],['XL','70-80'],['2XL','80-90'],['3XL','90-95']],from:h=>h}};
+const egp=n=>n.toLocaleString('en-US')+' جنيه',load=(k,d)=>{try{return JSON.parse(sessionStorage.getItem(k))||d}catch(e){return d}},store=(k,v)=>{try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const mp=(n,x)=>{try{window.fxMp&&window.fxMp(n,x)}catch(e){}},wait=ms=>new Promise(r=>setTimeout(r,ms));
+const getOrder=async id=>{const r=await fetch(API+'orders/public/'+id);if(!r.ok)throw Error('order '+r.status);const j=await r.json(),o=j.data||j;if(!(+o.total_cost>0))throw Error('order without total');return o};
+const product=async k=>{const r=await fetch('/products/couple-'+k);if(!r.ok)throw Error('product '+r.status);
+ return JSON.parse(new DOMParser().parseFromString(await r.text(),'text/html').getElementById('__NEXT_DATA__').textContent).props.pageProps.product};
+async function line(it,id,guest){const p=await product(it.k),v=p.variants.find(v=>[it.color,it.size].filter(Boolean).every(x=>v.variation_props.some(q=>q.variation_prop===x)));
+ if(!v)throw Error('no variant');const price=v.sale_price||v.price;if(price!==it.pr)throw Error('price changed');
+ return {product:p,quantity:1,variant_id:v.id,guest_id:guest,price,custom_price:price,product_id:p.id,in_cart:true,order_id:id}}
+/* what EO's own cross-sell page sends. The order total, read before and after, decides what we tell the customer. */
+async function send(id,items){
+ const guest=JSON.parse(localStorage.getItem('guest-id')).state.guestId;if(!guest)throw Error('no guest id');
+ const before=await getOrder(id),lines=await Promise.all(items.map(i=>line(i,id,guest)));let sent=0;
+ for(const l of lines){let r=null;try{r=await fetch(API+'cart-items/guest/cross-sell/'+id,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(l)})}catch(e){}
+  if(!r||!r.ok){console.error('fxcs add-on',r&&r.status);break}sent++}
+ let up=0;const sum=n=>items.slice(0,n).reduce((a,i)=>a+i.pr,0);
+ for(let t=0;t<4;t++){try{up=(await getOrder(id)).total_cost-before.total_cost}catch(e){up=NaN}if(up===sum(items.length)||(up===sum(sent)&&sent<items.length&&t))break;await wait(700)}
+ if(sent)fetch('/api/excel',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({orderId:id,storeId:before.store_id})}).catch(()=>{});
+ const n=[...items.keys(),items.length].find(n=>sum(n)===up);
+ return n===undefined||n<sent?{sure:false}:{sure:true,added:items.slice(0,n)}}
+const tick=c=>`<svg class="${c||''}" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>`;
+const PHONE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>';
+/* true = the receipt is on the page */
+window.__fxcsThanks=function(box,before){
+ const id=(location.search.match(/order_id=([\w-]+)/)||[])[1],m=load('fxcsSets',{});if(!id||!(m.sets||[]).length)return false;
+ if(!document.getElementById('fxcsf')){const l=document.createElement('link');l.id='fxcsf';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700&family=Aref+Ruqaa:wght@700&display=swap';document.head.appendChild(l)}
+ const host=document.createElement('div');host.className='fxty fxcst';box.insertBefore(host,before);const el=host.attachShadow({mode:'open'});
+ el.innerHTML='<style>'+CSS+'</style><div class="w" dir="rtl"></div>';const w=el.querySelector('.w');
+ const KEY='fxcsUp-'+id,st=load(KEY,{done:false,got:[],unsure:false});let order=null,busy=false,bad='';
+ const size=/بوكسر (\S+) (\S+) \+ بانتي (\S+) (\S+)/.exec(m.sets[0].b)||[],[,hc,hs,,fs]=size;
+ const X={};for(const k in ADD){const s=hs&&ADD[k].from(hs,fs);if(s)X[k]={on:false,s,c:k==='boxer'?Math.max(0,COL.findIndex(c=>c[1]===hc)):0}}
+ const K=Object.keys(X),on=()=>K.filter(k=>X[k].on),sum=a=>a.reduce((t,i)=>t+i.pr,0);
+ const img=k=>`${B}/x-${k}${ADD[k].c?'-'+ADD[k].c[X[k].c][0]:''}.webp`,who=k=>ADD[k].w==='f'?(m.who==='her'?'ليكي':'ليها'):(m.who==='him'?'ليك':'ليه');
+ const item=k=>({k,n:ADD[k].n,pr:ADD[k].pr,color:ADD[k].c?ADD[k].c[X[k].c][1]:'',size:X[k].s,im:img(k)}),ds=i=>[i.color,i.size==='مقاس واحد'?i.size:'مقاس '+i.size].filter(Boolean).join('، ');
+ let test=false;try{test=localStorage.getItem('fxup')==='1'}catch(e){}
+ const offer=()=>(LIVE||test)&&K.length&&!st.done&&order&&order.status!=='created'&&!(Date.now()-Date.parse(order.created_at)>HOURS*36e5);
+ const opt=k=>{const p=ADD[k],x=X[k];return(p.c?`<div class="ch">${p.c.map((c,i)=>`<button data-k="${k}" data-c="${i}" aria-pressed="${x.c===i}"><i style="background:${c[2]}"></i>${c[1]}</button>`).join('')}</div>`:'')+(p.sz.length>1?`<div class="ch z">${p.sz.map(z=>`<button data-k="${k}" data-s="${z[0]}" aria-pressed="${x.s===z[0]}">${z[0]}<small>${z[1]} كجم</small></button>`).join('')}</div>`:'<p class="one1">مقاس واحد، من 60 لـ 100 كيلو</p>')};
+ function draw(){
+  const sets=m.sets.reduce((a,s)=>a+s.q*PR,0),got=st.got,total=order?order.total_cost:sets+sum(got),off=sets+sum(got)-total,no=order&&order.short_id,show=offer(),g=on(),n=g.length,word=n=>n===1?'القطعة':n===2?'القطعتين':`الـ ${n} قطع`;
+  w.innerHTML=`<header class="top">${tick('k')}<h1>طلبكم اتسجّل خلاص</h1><p>${got.length?`و${word(got.length)} ${got.length===1?'اتضافت':'اتضافوا'} عليه.`:'وصلنا، ومش محتاجين تطلبوا تاني.'}</p></header>
+  <div class="in"><section class="rc one ${show?'':'solo'}"><div class="nr"><span>${no?`طلب رقم <b>${no}</b>`:'<b>فاتورة طلبكم</b>'}</span><span class="st">تم الطلب</span></div>
+  ${m.sets.map(s=>`<div class="it"><span><img src="${s.m}" alt=""><img src="${s.f}" alt=""></span><span>${s.n}${s.q>1?` × ${s.q}`:''}<small>${s.b.replace(' + ','، ')}</small></span><span class="p">${egp(s.q*PR)}</span></div>`).join('')}
+  ${got.map(i=>`<div class="it"><img src="${i.im}" alt=""><span>${i.n}<small>${ds(i)}</small></span><span class="p">${egp(i.pr)}</span></div>`).join('')}
+  ${off>0?`<div class="dis"><span>الخصم</span><span>${egp(off)} −</span></div>`:''}
+  <div class="sum"><span>الإجمالي</span><span data-t>${egp(total)}</span></div><p class="fr">الدفع كاش عند الاستلام، والشحن مجاني في كرتونة سادة.</p>
+  ${st.unsure?'<p class="warn" role="alert">طلبكم الأساسي متسجّل. بس مقدرناش نتأكد إن الإضافة نزلت عليه، فقولولنا عليها في مكالمة التأكيد.</p>':''}
+  <div class="call">${PHONE}<span><b>هنكلمكم خلال 24 ساعة نأكد الطلب</b>ردّوا حتى لو الرقم غريب، وبعدها بنشحنه على طول.</span></div></section>
+  ${show?`<div class="tear"></div><section class="rc two"><span class="tag">اختياري، لأصحاب الطلب بس</span><h2>تحبوا تزوّدوا حاجة في نفس الكرتونة؟</h2><p>أسعار خاصة مع طلبكم، في الصفحة دي بس، ومن غير شحن زيادة.</p>
+  ${K.map(k=>`<div class="ln"><button class="m" role="checkbox" aria-checked="${X[k].on}" data-tg="${k}"><span class="ck">${tick()}</span><img src="${img(k)}" alt=""><span>${ADD[k].n}<small>${who(k)}${X[k].on?'، '+ds(item(k)):''}</small></span><span class="pr">+ ${egp(ADD[k].pr)}</span></button>${X[k].on?`<div class="op">${opt(k)}</div>`:''}</div>`).join('')}
+  ${bad?`<p class="warn" role="alert">${bad}</p>`:''}
+  ${n?`<div class="nw"><div><span>الإضافة</span><span>+ ${egp(sum(g.map(item)))}</span></div><div><span>الإجمالي الجديد</span><span data-n>${egp(total+sum(g.map(item)))}</span></div></div><button class="cta" data-add ${busy?'disabled':''}>${busy?'ثانية واحدة…':`ضيفوا ${word(n)} على طلبنا`}</button><button class="no lt" data-no ${busy?'disabled':''}>لا، سيبوا الطلب زي ما هو</button>`:'<button class="no" data-no>لا شكرًا، طلبنا تمام كده</button>'}</section>`:''}</div>`}
+ const finish=()=>{st.done=true;store(KEY,st);draw();host.scrollIntoView()};
+ w.onclick=async e=>{const b=e.target.closest('button');if(!b||busy)return;const d=b.dataset;let q='';
+  if('no' in d){mp('Upsell Declined');return finish()}
+  if('add' in d){const items=on().map(item);busy=true;bad='';draw();
+   try{const r=await send(id,items);busy=false;order=await getOrder(id).catch(()=>order);
+    if(!r.sure){st.unsure=true;mp('Upsell Unsure',{items:items.map(i=>i.k).join()});return finish()}
+    st.got=st.got.concat(r.added);r.added.forEach(i=>X[i.k].on=false);
+    if(r.added.length)mp('Upsell Added',{items:r.added.map(i=>i.k).join(),value:sum(r.added),order_id:id});
+    if(r.added.length===items.length)return finish();
+    if(r.added.length){r.added.forEach(i=>K.splice(K.indexOf(i.k),1));store(KEY,st)}
+    throw Error('not added')}
+   catch(x){console.error('fxcs add-on',x);busy=false;mp('Upsell Failed');bad='الإضافة ما نزلتش، جرّبوا تاني أو قولولنا عليها في المكالمة. طلبكم الأساسي متسجّل.';draw();return}}
+  if(d.tg){X[d.tg].on=!X[d.tg].on;bad='';q=`[data-tg=${d.tg}]`}else if(d.c!=null){X[d.k].c=+d.c;q=`[data-k=${d.k}][data-c="${d.c}"]`}else if(d.s){X[d.k].s=d.s;q=`[data-k=${d.k}][data-s="${d.s}"]`}
+  draw();if(q)w.querySelector(q)?.focus({preventScroll:true})};
+ draw();
+ getOrder(id).then(o=>{order=o;draw();if(offer())mp('Upsell Shown')}).catch(e=>console.warn('fxcs',e));
+ return true};

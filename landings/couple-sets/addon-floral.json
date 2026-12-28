@@ -1,0 +1,47 @@
+{
+ "name": "قميص نوم ورد",
+ "price": 349,
+ "sale_price": 0,
+ "slug": "couple-floral",
+ "hidden": false,
+ "description": "<script>location.replace(\"/products/couple-sets\")</script><p>قميص نوم ورد</p>",
+ "thumb": "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@2edc4fb93c127ad4503e0ca25d36b64f58917516/img/cp/x-floral.webp",
+ "images": [
+  "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@2edc4fb93c127ad4503e0ca25d36b64f58917516/img/cp/x-floral.webp"
+ ],
+ "quantity": 0,
+ "track_stock": false,
+ "disable_orders_for_no_stock": false,
+ "is_free_shipping": true,
+ "is_skip_cart": false,
+ "is_one_page_checkout": false,
+ "is_checkout_before_description": false,
+ "is_quantity_hidden": true,
+ "hide_related_products": true,
+ "buy_now_text": "اطلب دلوقتي",
+ "variations": [
+  {
+   "name": "المقاس",
+   "type": "text",
+   "props": [
+    {
+     "name": "مقاس واحد",
+     "value": "مقاس واحد"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "price": 349,
+   "sale_price": 0,
+   "quantity": 100,
+   "variation_props": [
+    {
+     "variation": "المقاس",
+     "variation_prop": "مقاس واحد"
+    }
+   ]
+  }
+ ]
+}
