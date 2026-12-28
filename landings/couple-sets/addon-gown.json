@@ -1,0 +1,149 @@
+{
+ "name": "قميص نوم ستان",
+ "price": 340,
+ "sale_price": 0,
+ "slug": "couple-gown",
+ "hidden": false,
+ "description": "<script>location.replace(\"/products/couple-sets\")</script><p>قميص نوم ستان</p>",
+ "thumb": "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@2edc4fb93c127ad4503e0ca25d36b64f58917516/img/cp/x-gown-red.webp",
+ "images": [
+  "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@2edc4fb93c127ad4503e0ca25d36b64f58917516/img/cp/x-gown-red.webp",
+  "https://cdn.jsdelivr.net/gh/amohy2139-cmyk/fx-assets@2edc4fb93c127ad4503e0ca25d36b64f58917516/img/cp/x-gown-white.webp"
+ ],
+ "quantity": 0,
+ "track_stock": false,
+ "disable_orders_for_no_stock": false,
+ "is_free_shipping": true,
+ "is_skip_cart": false,
+ "is_one_page_checkout": false,
+ "is_checkout_before_description": false,
+ "is_quantity_hidden": true,
+ "hide_related_products": true,
+ "buy_now_text": "اطلب دلوقتي",
+ "variations": [
+  {
+   "name": "اللون",
+   "type": "text",
+   "props": [
+    {
+     "name": "أحمر",
+     "value": "أحمر"
+    },
+    {
+     "name": "أبيض",
+     "value": "أبيض"
+    }
+   ]
+  },
+  {
+   "name": "المقاس",
+   "type": "text",
+   "props": [
+    {
+     "name": "L",
+     "value": "L"
+    },
+    {
+     "name": "XL",
+     "value": "XL"
+    },
+    {
+     "name": "2XL",
+     "value": "2XL"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "price": 340,
+   "sale_price": 0,
+   "quantity": 100,
+   "variation_props": [
+    {
+     "variation": "اللون",
+     "variation_prop": "أحمر"
+    },
+    {
+     "variation": "المقاس",
+     "variation_prop": "L"
+    }
+   ]
+  },
+  {
+   "price": 340,
+   "sale_price": 0,
+   "quantity": 100,
+   "variation_props": [
+    {
+     "variation": "اللون",
+     "variation_prop": "أحمر"
+    },
+    {
+     "variation": "المقاس",
+     "variation_prop": "XL"
+    }
+   ]
+  },
+  {
+   "price": 340,
+   "sale_price": 0,
+   "quantity": 100,
+   "variation_props": [
+    {
+     "variation": "اللون",
+     "variation_prop": "أحمر"
+    },
+    {
+     "variation": "المقاس",
+     "variation_prop": "2XL"
+    }
+   ]
+  },
+  {
+   "price": 340,
+   "sale_price": 0,
+   "quantity": 100,
+   "variation_props": [
+    {
+     "variation": "اللون",
+     "variation_prop": "أبيض"
+    },
+    {
+     "variation": "المقاس",
+     "variation_prop": "L"
+    }
+   ]
+  },
+  {
+   "price": 340,
+   "sale_price": 0,
+   "quantity": 100,
+   "variation_props": [
+    {
+     "variation": "اللون",
+     "variation_prop": "أبيض"
+    },
+    {
+     "variation": "المقاس",
+     "variation_prop": "XL"
+    }
+   ]
+  },
+  {
+   "price": 340,
+   "sale_price": 0,
+   "quantity": 100,
+   "variation_props": [
+    {
+     "variation": "اللون",
+     "variation_prop": "أبيض"
+    },
+    {
+     "variation": "المقاس",
+     "variation_prop": "2XL"
+    }
+   ]
+  }
+ ]
+}
