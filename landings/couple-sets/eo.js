@@ -7,10 +7,12 @@ function product(k){return prods[k]=prods[k]||fetch('/products/'+SLUG[k]).then(r
  const p=JSON.parse(new DOMParser().parseFromString(t,'text/html').getElementById('__NEXT_DATA__').textContent).props.pageProps.product;
  if(!p||!(p.variants||[]).length)throw Error('no variants');return p}).catch(e=>{delete prods[k];throw e})}
 const req=async(u,m,b)=>{const r=await fetch(API+u,{method:m||'GET',headers:b?{'Content-Type':'application/json'}:{},body:b?JSON.stringify(b):undefined});if(!r.ok)throw Error('cart '+r.status);return r.json()};
-const guest=()=>{try{return JSON.parse(localStorage.getItem('guest-id')).state.guestId||''}catch(e){return''}};
+/* some in-app browsers block storage: EO's id is then lost, so use one of our own (the id is any uuid made in the browser) */
+let own='';const uuid=()=>crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
+const guest=()=>{try{const g=JSON.parse(localStorage.getItem('guest-id')).state.guestId;if(g)return g}catch(e){}return own=own||uuid()};
 const order={now:null}; /* the mounted landing's view of the order */
 async function fill(){
- const g=guest();if(!g)throw Error('no guest id');
+ const g=guest();
  const lines=order.now.lines();if(!lines.length)throw Error('empty order');
  const P={boxer:await product('boxer'),panty:await product('panty')},sum={};
  lines.forEach(l=>{const want=[l.design,l.color,l.size],v=P[l.p].variants.find(v=>want.every((x,i)=>v.variation_props.some(q=>q.variation===['الرسمة','اللون','المقاس'][i]&&q.variation_prop===x)));
@@ -40,7 +42,7 @@ function hook(){
    this.addEventListener('load',()=>{if(this.status>=200&&this.status<300){remember();order.now.done()}else order.now.failed('refused')});
    for(const t of['error','timeout'])this.addEventListener(t,()=>order.now.failed('net'));
    send.call(this,JSON.stringify(d))
-  })().catch(e=>{console.error('fxcs',e);order.now.failed();this.dispatchEvent(new ProgressEvent('error'))})};
+  })().catch(e=>{console.error('fxcs',e);try{window.fxMp&&fxMp('Order Cart Error',{why:String(e&&e.message||e).slice(0,120)})}catch(x){}order.now.failed();this.dispatchEvent(new ProgressEvent('error'))})};
  /* no order before both sizes are chosen */
  for(const t of['click','submit'])addEventListener(t,e=>{const f=e.target;if(order.now&&f.closest&&f.closest('.fxcs .product_form_checkout '+(t==='click'?'button[type=submit]':'form'))&&!order.now.ready()){e.preventDefault();e.stopImmediatePropagation()}},true);
  addEventListener('focusin',e=>{if(e.target.closest&&e.target.closest('.fxcs .product_form_checkout')){product('boxer').catch(()=>{});product('panty').catch(()=>{})}})}
