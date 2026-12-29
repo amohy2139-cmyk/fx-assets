@@ -1,7 +1,7 @@
 /* EasyOrders side of the landing.
    One set = two EO products, but EO's one-page form can only order the product it sits on. So the form is EO's own (validation, captcha,
    pixels, thanks page), and its request is turned into the checkout page's request: all pieces go in the guest cart, then the cart is ordered. */
-const API='https://api.easy-orders.net/api/v1/cart-items',SLUG={boxer:'couple-sets',panty:'couple-sets-panty'},BOX='8df3ad01-8016-46fe-a264-774e3ff6c734',BOXP=325;
+const API='https://api.easy-orders.net/api/v1/cart-items',SLUG={boxer:'couple-sets',panty:'couple-sets-panty'},BOX='8df3ad01-8016-46fe-a264-774e3ff6c734',BOXP=375;
 const prods={};
 function product(k){return prods[k]=prods[k]||fetch('/products/'+SLUG[k]).then(r=>{if(!r.ok)throw Error('product '+r.status);return r.text()}).then(t=>{
  const p=JSON.parse(new DOMParser().parseFromString(t,'text/html').getElementById('__NEXT_DATA__').textContent).props.pageProps.product;

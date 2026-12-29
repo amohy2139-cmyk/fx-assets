@@ -5,7 +5,7 @@ const P=[
 {k:'lt',n:'طقم الشاحن',b:'سوبر تشارجر',p:'البطارية',y:'بطاريتها خلصت، والشاحن وصل.'},
 {k:'tj',n:'طقم القط والفار',b:'القط',p:'الفار',y:'هو بيجري، وهي بتضحك عليه.'}];
 const C=[['black','أسود','#17171a'],['white','أبيض','#fff'],['grey','رمادي','#96989e']];
-const PR=650,egp=n=>n.toLocaleString('en-US')+' جنيه',FS=[['M','50-60',36],['L','60-70',38],['XL','70-80',40],['2XL','80-90',42],['3XL','90-95',44]],HS=FS.slice(1);
+const PR=750,egp=n=>n.toLocaleString('en-US')+' جنيه',FS=[['M','50-60',36],['L','60-70',38],['XL','70-80',40],['2XL','80-90',42],['3XL','90-95',44]],HS=FS.slice(1);
 const NEW=()=>({v:5,who:null,h:0,f:0,hc:0,fc:0,hs:null,fs:null,q:1,g:0,miss:false});
 let S=NEW();
 /* the order = the set being picked, once both sizes are chosen (one design per order, any quantity) */
@@ -55,7 +55,7 @@ S.who={'#zoj':'him','#zoja':'her'}[location.hash]||S.who;told=full();shop();cart
 const say=t=>{$('#msg').hidden=!t;$('#msg').textContent=t||''};
 order.now={ready,
  lines:()=>all().flatMap(s=>[{p:'boxer',design:P[s.h].b,color:C[s.hc][1],size:s.hs,q:s.q},{p:'panty',design:P[s.f].p,color:C[s.fc][1],size:s.fs,q:s.q}]),
- meta:()=>({who:S.who,sets:all().map(s=>({n:nm(s),b:`بوكسر ${C[s.hc][1]} ${s.hs} + بانتي ${C[s.fc][1]} ${s.fs}`,q:s.q,m:mi(s),f:fi(s)}))}),
+ meta:()=>({who:S.who,sets:all().map(s=>({n:nm(s),b:`بوكسر ${C[s.hc][1]} ${s.hs} + بانتي ${C[s.fc][1]} ${s.fs}`,q:s.q,pr:PR,m:mi(s),f:fi(s)}))}),
  total:()=>PR*cnt(),
  formIn:()=>{$('#chk').hidden=true;say('')},
  noForm:()=>{$('#chk').hidden=false},

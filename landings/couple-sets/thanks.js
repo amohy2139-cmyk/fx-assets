@@ -1,7 +1,7 @@
 /* The page after a couple-set order: a receipt that says the order is placed, then an optional add-on for the same order.
    The confirmation stays short so the first add-on shows without scrolling. No pop-up here: Ahmed rejected it.
    Data: fxcsSets (written by eo.js when the order is sent) + EO's own public order endpoint. No fxcsSets = fx.js shows the usual page. */
-const API='https://api.easy-orders.net/api/v1/',PR=650,HOURS=3;
+const API='https://api.easy-orders.net/api/v1/',PR=s=>s.pr||650,HOURS=3;
 const COL=[['black','أسود','#17171a'],['white','أبيض','#fff'],['grey','رمادي','#96989e']];
 /* from(his boxer size, her panty size) = the add-on size to start from, by weight; null = don't offer it */
 const ADD={
@@ -9,6 +9,7 @@ gown:{n:'قميص نوم ستان',f:['ستان مستورد ناعم','دانت
 floral:{n:'قميص نوم ورد',f:['شيفون خفيف مطبوع','أطراف دانتيل أبيض','لحد وزن 100 كيلو'],ph:3,pr:349,sz:[['مقاس واحد','60-100']],from:(h,f)=>f==='M'?null:'مقاس واحد'},
 lace:{n:'طقم لانجيري 4 قطع',f:['روب ستان مستورد','حزام للروب','برا وأندر دانتيل'],ph:5,pr:499,sz:[['L','70-82'],['XL','82-94'],['2XL','94-105']],from:(h,f)=>({XL:'L','2XL':'XL','3XL':'XL'})[f]},
 boxer:{n:'بوكسر رجالي سادة',f:['قطن 95% وليكرا','تقنية كولنج للحر','أستك مريح'],ph:1,pr:269,c:COL,sz:[['L','60-70'],['XL','70-80'],['2XL','80-90'],['3XL','90-95']],from:h=>h}};
+/* PR: the set price is saved with the order (landing.js); orders from before 2026-12-29 have none and were 650 */
 /* f = why it's worth the price, facts from the supplier's sheet. ph = how many photos: x-<key>[-colour]-1..n.webp, and -t.webp for the row */
 const egp=n=>n.toLocaleString('en-US')+' جنيه',load=(k,d)=>{try{return JSON.parse(sessionStorage.getItem(k))||d}catch(e){return d}},store=(k,v)=>{try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const mp=(n,x)=>{try{window.fxMp&&window.fxMp(n,x)}catch(e){}},wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -49,13 +50,13 @@ window.__fxcsThanks=function(box,before){
  const io='IntersectionObserver'in window&&new IntersectionObserver(a=>{if(!seen&&a.some(e=>e.isIntersecting)){seen=true;mp('Upsell Seen')}},{threshold:.6});
  const watch=()=>{const f=w.querySelector('.ln');if(io&&!seen){io.disconnect();if(f)io.observe(f)}};
  function draw(){
-  const sets=m.sets.reduce((a,s)=>a+s.q*PR,0),got=st.got,total=order?order.total_cost:sets+sum(got),off=sets+sum(got)-total,no=order&&order.short_id,show=offer(),g=on(),n=g.length,word=n=>n===1?'القطعة':n===2?'القطعتين':`الـ ${n} قطع`;
+  const sets=m.sets.reduce((a,s)=>a+s.q*PR(s),0),got=st.got,total=order?order.total_cost:sets+sum(got),off=sets+sum(got)-total,no=order&&order.short_id,show=offer(),g=on(),n=g.length,word=n=>n===1?'القطعة':n===2?'القطعتين':`الـ ${n} قطع`;
   const open=det===null?!show||got.length>0:det;
   w.innerHTML=`<header class="top">${tick('k')}<div><h1>طلبكم اتسجّل خلاص</h1><p>${got.length?`و${word(got.length)} ${got.length===1?'اتضافت':'اتضافوا'} عليه.`:'وصلنا، ومش محتاجين تطلبوا تاني.'}</p></div></header>
   <div class="in"><section class="rc one ${show?'':'solo'}"><div class="call">${PHONE}<span><b>هنكلمكم خلال 24 ساعة نأكد الطلب</b>ردّوا حتى لو الرقم غريب.</span></div>
   ${st.unsure?'<p class="warn" role="alert">طلبكم الأساسي متسجّل. بس مقدرناش نتأكد إن الإضافة نزلت عليه، فقولولنا عليها في مكالمة التأكيد.</p>':''}
   <details ${open?'open':''}><summary><span>${no?`طلب رقم <b>${no}</b>`:'<b>فاتورة طلبكم</b>'}<small>التفاصيل</small></span><b data-t>${egp(total)}</b></summary>
-  ${m.sets.map(s=>`<div class="it"><span><img src="${s.m}" alt=""><img src="${s.f}" alt=""></span><span>${s.n}${s.q>1?` × ${s.q}`:''}<small>${s.b.replace(' + ','، ')}</small></span><span class="p">${egp(s.q*PR)}</span></div>`).join('')}
+  ${m.sets.map(s=>`<div class="it"><span><img src="${s.m}" alt=""><img src="${s.f}" alt=""></span><span>${s.n}${s.q>1?` × ${s.q}`:''}<small>${s.b.replace(' + ','، ')}</small></span><span class="p">${egp(s.q*PR(s))}</span></div>`).join('')}
   ${got.map(i=>`<div class="it"><img src="${i.im}" alt=""><span>${i.n}<small>${ds(i)}</small></span><span class="p">${egp(i.pr)}</span></div>`).join('')}
   ${off>0?`<div class="dis"><span>الخصم</span><span>${egp(off)} −</span></div>`:''}
   <p class="fr">الدفع كاش عند الاستلام، والشحن مجاني في كرتونة سادة.</p></details></section>
